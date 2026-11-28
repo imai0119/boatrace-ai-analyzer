@@ -1,0 +1,42 @@
+
+name: Official Boat Race Data Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Download date (YYYYMMDD)"
+        required: true
+        default: "20261127"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  official-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download official K and B files
+        run: |
+          python scripts/collect_official.py "${{ inputs.target_date }}"
+
+      - name: Save downloaded files
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-data-test
+          path: |
+            data/raw/official/
+            data/logs/official_collect.jsonl
+          if-no-files-found: warn
+          retention-days: 7
