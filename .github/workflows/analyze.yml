@@ -3,13 +3,6 @@ name: Boat Race Daily Analysis
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'scripts/**'
-      - 'data/raw/**'
-      - '.github/workflows/analyze.yml'
-  schedule:
-    - cron: '17 21 * * *'
 
 permissions:
   contents: write
