@@ -128,6 +128,14 @@ def main():
             {"boat": row["entry"], "score": row["score"]}
             for row in ranked if row["entry"] != 6
         ][:2]
+        ranked_boats = [
+            {
+                "boat": row["entry"],
+                "score": row["score"],
+                "rank": i + 1
+            }
+            for i, row in enumerate(ranked)
+        ]        
         preview6 = boat6.get("preview") or {}
         output_rows.append({
             "date": race["date"],
@@ -141,6 +149,7 @@ def main():
             "decision": decision,
             "grade": grade,
             "partner_candidates": partners,
+            "ranked_boats": ranked_boats,
             "metric_coverage": coverage,
         })
 
