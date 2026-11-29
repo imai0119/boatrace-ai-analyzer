@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-29T16:02:26.506089+09:00",
+  "source_recommendation_generated_at": "2026-11-29T15:56:55.977903+09:00",
+  "source_files_read": 1,
+  "recommendation_races": 168,
+  "matched_races_with_results": 168,
+  "unmatched_races": 0,
+  "groups": {
+    "候補": {
+      "race_count": 28,
+      "boat6_top3_count": 21,
+      "boat6_top3_rate_percent": 75.0,
+      "place": {
+        "races": 28,
+        "stake_yen_per_race": 100,
+        "total_cost_yen": 2800,
+        "hit_races": 7,
+        "hit_rate_percent": 25.0,
+        "payout_yen": 1970,
+        "net_yen": -830,
+        "roi_percent": 70.36
+      },
+      "quinella_place": {
+        "races": 28,
+        "stake_yen_per_race": 500,
+        "total_cost_yen": 14000,
+        "hit_races": 21,
+        "hit_rate_percent": 75.0,
+        "payout_yen": 15640,
+        "net_yen": 1640,
+        "roi_percent": 111.71
+      }
+    },
+    "慎重候補": {
+      "race_count": 23,
+      "boat6_top3_count": 7,
+      "boat6_top3_rate_percent": 30.43,
+      "place": {
+        "races": 23,
+        "stake_yen_per_race": 100,
+        "total_cost_yen": 2300,
+        "hit_races": 4,
+        "hit_rate_percent": 17.39,
+        "payout_yen": 1950,
+        "net_yen": -350,
+        "roi_percent": 84.78
+      },
+      "quinella_place": {
+        "races": 23,
+        "stake_yen_per_race": 500,
+        "total_cost_yen": 11500,
+        "hit_races": 7,
+        "hit_rate_percent": 30.43,
+        "payout_yen": 7710,
+        "net_yen": -3790,
+        "roi_percent": 67.04
+      }
+    },
+    "見送り": {
+      "race_count": 117,
+      "boat6_top3_count": 21,
+      "boat6_top3_rate_percent": 17.95,
+      "place": {
+        "races": 117,
+        "stake_yen_per_race": 100,
+        "total_cost_yen": 11700,
+        "hit_races": 5,
+        "hit_rate_percent": 4.27,
+        "payout_yen": 4500,
+        "net_yen": -7200,
+        "roi_percent": 38.46
+      },
+      "quinella_place": {
+        "races": 117,
+        "stake_yen_per_race": 500,
+        "total_cost_yen": 58500,
+        "hit_races": 21,
+        "hit_rate_percent": 17.95,
+        "payout_yen": 36030,
+        "net_yen": -22470,
+        "roi_percent": 61.59
+      }
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "実際の購入履歴ではなく仮想検証です。",
+    "結果データがないレースは集計から除外します。",
+    "複勝は6号艇に各100円の購入を想定します。",
+    "拡連複は6号艇絡み5点を各100円で購入した想定です。",
+    "複数日分のデータを蓄積してから判断してください。"
+  ]
+}
