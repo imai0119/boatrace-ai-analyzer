@@ -1,0 +1,135 @@
+{
+  "generated_at": "2026-11-30T04:10:49.133481+09:00",
+  "history_files": 1,
+  "unique_recommendation_races": 168,
+  "matched_races": 168,
+  "unmatched_races": 0,
+  "groups": {
+    "候補": {
+      "race_count": 28,
+      "boat6_top3_count": 21,
+      "boat6_top3_rate_percent": 75.0,
+      "place": {
+        "races": 28,
+        "cost_yen": 2800,
+        "hit_races": 7,
+        "hit_rate_percent": 25.0,
+        "payout_yen": 1970,
+        "net_yen": -830,
+        "roi_percent": 70.36
+      },
+      "quinella_place": {
+        "races": 28,
+        "cost_yen": 14000,
+        "hit_races": 21,
+        "hit_rate_percent": 75.0,
+        "payout_yen": 15640,
+        "net_yen": 1640,
+        "roi_percent": 111.71
+      }
+    },
+    "慎重候補": {
+      "race_count": 23,
+      "boat6_top3_count": 7,
+      "boat6_top3_rate_percent": 30.43,
+      "place": {
+        "races": 23,
+        "cost_yen": 2300,
+        "hit_races": 4,
+        "hit_rate_percent": 17.39,
+        "payout_yen": 1950,
+        "net_yen": -350,
+        "roi_percent": 84.78
+      },
+      "quinella_place": {
+        "races": 23,
+        "cost_yen": 11500,
+        "hit_races": 7,
+        "hit_rate_percent": 30.43,
+        "payout_yen": 7710,
+        "net_yen": -3790,
+        "roi_percent": 67.04
+      }
+    },
+    "見送り": {
+      "race_count": 117,
+      "boat6_top3_count": 21,
+      "boat6_top3_rate_percent": 17.95,
+      "place": {
+        "races": 117,
+        "cost_yen": 11700,
+        "hit_races": 5,
+        "hit_rate_percent": 4.27,
+        "payout_yen": 4500,
+        "net_yen": -7200,
+        "roi_percent": 38.46
+      },
+      "quinella_place": {
+        "races": 117,
+        "cost_yen": 58500,
+        "hit_races": 21,
+        "hit_rate_percent": 17.95,
+        "payout_yen": 36030,
+        "net_yen": -22470,
+        "roi_percent": 61.59
+      }
+    },
+    "全体": {
+      "race_count": 168,
+      "boat6_top3_count": 49,
+      "boat6_top3_rate_percent": 29.17,
+      "place": {
+        "races": 168,
+        "cost_yen": 16800,
+        "hit_races": 16,
+        "hit_rate_percent": 9.52,
+        "payout_yen": 8420,
+        "net_yen": -8380,
+        "roi_percent": 50.12
+      },
+      "quinella_place": {
+        "races": 168,
+        "cost_yen": 84000,
+        "hit_races": 49,
+        "hit_rate_percent": 29.17,
+        "payout_yen": 59380,
+        "net_yen": -24620,
+        "roi_percent": 70.69
+      }
+    }
+  },
+  "daily": {
+    "2026-11-27": {
+      "race_count": 168,
+      "boat6_top3_count": 49,
+      "boat6_top3_rate_percent": 29.17,
+      "place": {
+        "races": 168,
+        "cost_yen": 16800,
+        "hit_races": 16,
+        "hit_rate_percent": 9.52,
+        "payout_yen": 8420,
+        "net_yen": -8380,
+        "roi_percent": 50.12
+      },
+      "quinella_place": {
+        "races": 168,
+        "cost_yen": 84000,
+        "hit_races": 49,
+        "hit_rate_percent": 29.17,
+        "payout_yen": 59380,
+        "net_yen": -24620,
+        "roi_percent": 70.69
+      }
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "実際の購入履歴ではなく仮想検証です。",
+    "同一レースは最初に保存された判定を採用します。",
+    "履歴保存前の過去判定は復元できません。",
+    "複勝は6号艇100円、拡連複は6号艇絡み5点各100円の想定です。",
+    "結果がないレースは集計対象外です。",
+    "6号艇の着順を集計し、6コース進入とは区別します。"
+  ]
+}
