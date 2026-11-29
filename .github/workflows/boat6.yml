@@ -2,8 +2,9 @@
 name: Boat 6 Race Data
 
 on:
-  
   workflow_dispatch:
+  schedule:
+    - cron: "0 23 * * *"
 
 permissions:
   contents: write
@@ -31,9 +32,15 @@ jobs:
 
       - name: Analyze boat 6 data
         run: python scripts/analyze_boat6.py
+      
+      - name: Analyze boat 6 recommendations
+        run: python scripts/analyze_boat6_recommendations.py
 
+      - name: Archive recommendation history
+        run: python scripts/archive_boat6_recommendations.py
+      
       - name: Save analysis results
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update boat 6 race analysis data"
-          file_pattern: "data/races/*.json data/boat6_analysis.json"
+          file_pattern: "data/races/*.json data/boat6_analysis.json data/boat6_recommendations.json data/recommendation_history/*.json"
