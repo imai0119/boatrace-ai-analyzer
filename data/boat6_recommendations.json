@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T05:22:36.696526+09:00",
+  "generated_at": "2026-11-30T08:30:48.388900+09:00",
   "source_files": 2,
   "races_scored": 312,
   "candidate_count": 60,
@@ -15644,15 +15644,15 @@
       "race_number": 1,
       "title": "RVパークで快適 あらたえの湯なるみ丸杯競走",
       "subtitle": "とるならなると",
-      "boat6_course_number": null,
-      "boat6_score": 43.5,
+      "boat6_course_number": 6,
+      "boat6_score": 40.0,
       "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 82.4
+          "score": 85.0
         },
         {
           "boat": 5,
@@ -15662,7 +15662,7 @@
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 82.4,
+          "score": 85.0,
           "rank": 1
         },
         {
@@ -15672,22 +15672,22 @@
         },
         {
           "boat": 2,
-          "score": 54.1,
+          "score": 52.0,
           "rank": 3
         },
         {
           "boat": 6,
-          "score": 43.5,
+          "score": 40.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 31.8,
+          "boat": 4,
+          "score": 36.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 28.2,
+          "boat": 3,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -15697,7 +15697,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
