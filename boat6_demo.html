@@ -13,6 +13,80 @@ button{border:0;border-radius:9px;background:var(--a);color:#06251d;font-weight:
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.empty{text-align:center;padding:18px;color:var(--muted)}
 .legal p,.legal li{font-size:13px;color:#d4deea}.legal a{color:#85d9ff;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
 @media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.controls{grid-template-columns:repeat(4,1fr)}}
+
+/* 号艇カード・買い目表示 */
+.boat-strip{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:6px;
+  margin:10px 0;
+}
+.boat-chip{
+  background:#26364d;
+  border:1px solid #42536b;
+  border-radius:9px;
+  padding:8px 2px;
+  text-align:center;
+}
+.boat-chip b{
+  display:block;
+  font-size:20px;
+  line-height:1.3;
+}
+.boat-chip span{
+  font-size:10px;
+  color:#a9b7c9;
+}
+.boat-chip.axis{
+  background:#246db6;
+  border-color:#54a5ef;
+}
+.combo-list{
+  display:grid;
+  gap:6px;
+  margin-top:10px;
+}
+.combo-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  background:#141f30;
+  border-radius:8px;
+  padding:8px;
+}
+.combo-numbers{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.combo-number{
+  min-width:27px;
+  padding:4px;
+  text-align:center;
+  border-radius:6px;
+  background:#26364d;
+  font-size:15px;
+  font-weight:800;
+}
+.combo-number.axis{background:#246db6}
+.combo-total{
+  border-top:1px solid #42536b;
+  margin-top:12px;
+  padding-top:10px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:800;
+}
+.total-panel{
+  background:#172b3b;
+  border:1px solid #54d6b0;
+  border-radius:11px;
+  padding:14px;
+  margin-top:15px;
+}
+.total-panel b{font-size:22px;color:#54d6b0}
+
 </style>
 <main>
 <header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
