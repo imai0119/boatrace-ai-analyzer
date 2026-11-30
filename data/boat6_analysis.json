@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-11-30T08:30:48.303215+09:00",
+  "generated_at": "2026-11-30T12:24:42.844513+09:00",
   "files_read": 2,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 166,
+  "total_starts": 201,
   "overall": {
-    "starts": 166,
+    "starts": 201,
     "win_count": 3,
-    "top2_count": 16,
-    "top3_count": 49,
-    "win_rate": 1.81,
-    "top2_rate": 9.64,
-    "top3_rate": 29.52
+    "top2_count": 17,
+    "top3_count": 57,
+    "win_rate": 1.49,
+    "top2_rate": 8.46,
+    "top3_rate": 28.36
   },
   "by_venue": [
     {
-      "venue": "戸田",
-      "starts": 12,
-      "win_count": 1,
-      "top2_count": 3,
-      "top3_count": 6,
-      "win_rate": 8.33,
+      "venue": "多摩川",
+      "starts": 4,
+      "win_count": 0,
+      "top2_count": 1,
+      "top3_count": 2,
+      "win_rate": 0.0,
       "top2_rate": 25.0,
       "top3_rate": 50.0
     },
     {
       "venue": "江戸川",
-      "starts": 12,
+      "starts": 15,
       "win_count": 1,
       "top2_count": 2,
-      "top3_count": 5,
-      "win_rate": 8.33,
-      "top2_rate": 16.67,
-      "top3_rate": 41.67
+      "top3_count": 7,
+      "win_rate": 6.67,
+      "top2_rate": 13.33,
+      "top3_rate": 46.67
     },
     {
       "venue": "宮島",
@@ -45,14 +45,24 @@
       "top3_rate": 41.67
     },
     {
-      "venue": "尼崎",
-      "starts": 11,
+      "venue": "戸田",
+      "starts": 16,
+      "win_count": 1,
+      "top2_count": 3,
+      "top3_count": 6,
+      "win_rate": 6.25,
+      "top2_rate": 18.75,
+      "top3_rate": 37.5
+    },
+    {
+      "venue": "唐津",
+      "starts": 20,
       "win_count": 0,
       "top2_count": 1,
-      "top3_count": 4,
+      "top3_count": 7,
       "win_rate": 0.0,
-      "top2_rate": 9.09,
-      "top3_rate": 36.36
+      "top2_rate": 5.0,
+      "top3_rate": 35.0
     },
     {
       "venue": "常滑",
@@ -85,6 +95,16 @@
       "top3_rate": 33.33
     },
     {
+      "venue": "尼崎",
+      "starts": 15,
+      "win_count": 0,
+      "top2_count": 1,
+      "top3_count": 4,
+      "win_rate": 0.0,
+      "top2_rate": 6.67,
+      "top3_rate": 26.67
+    },
+    {
       "venue": "桐生",
       "starts": 12,
       "win_count": 0,
@@ -95,16 +115,6 @@
       "top3_rate": 25.0
     },
     {
-      "venue": "鳴門",
-      "starts": 12,
-      "win_count": 0,
-      "top2_count": 1,
-      "top3_count": 3,
-      "win_rate": 0.0,
-      "top2_rate": 8.33,
-      "top3_rate": 25.0
-    },
-    {
       "venue": "若松",
       "starts": 12,
       "win_count": 0,
@@ -112,16 +122,6 @@
       "top3_count": 3,
       "win_rate": 0.0,
       "top2_rate": 0.0,
-      "top3_rate": 25.0
-    },
-    {
-      "venue": "唐津",
-      "starts": 12,
-      "win_count": 0,
-      "top2_count": 1,
-      "top3_count": 3,
-      "win_rate": 0.0,
-      "top2_rate": 8.33,
       "top3_rate": 25.0
     },
     {
@@ -145,6 +145,16 @@
       "top3_rate": 16.67
     },
     {
+      "venue": "鳴門",
+      "starts": 20,
+      "win_count": 0,
+      "top2_count": 1,
+      "top3_count": 3,
+      "win_rate": 0.0,
+      "top2_rate": 5.0,
+      "top3_rate": 15.0
+    },
+    {
       "venue": "びわこ",
       "starts": 12,
       "win_count": 1,
@@ -153,11 +163,21 @@
       "win_rate": 8.33,
       "top2_rate": 8.33,
       "top3_rate": 8.33
+    },
+    {
+      "venue": "浜名湖",
+      "starts": 4,
+      "win_count": 0,
+      "top2_count": 0,
+      "top3_count": 0,
+      "win_rate": 0.0,
+      "top2_rate": 0.0,
+      "top3_rate": 0.0
     }
   ],
   "by_actual_course": {
     "2": {
-      "starts": 3,
+      "starts": 4,
       "win_count": 0,
       "top2_count": 0,
       "top3_count": 0,
@@ -175,31 +195,31 @@
       "top3_rate": 100.0
     },
     "4": {
-      "starts": 2,
+      "starts": 3,
       "win_count": 0,
       "top2_count": 1,
-      "top3_count": 2,
+      "top3_count": 3,
       "win_rate": 0.0,
-      "top2_rate": 50.0,
+      "top2_rate": 33.33,
       "top3_rate": 100.0
     },
     "5": {
-      "starts": 12,
+      "starts": 15,
       "win_count": 1,
       "top2_count": 4,
-      "top3_count": 6,
-      "win_rate": 8.33,
-      "top2_rate": 33.33,
-      "top3_rate": 50.0
+      "top3_count": 8,
+      "win_rate": 6.67,
+      "top2_rate": 26.67,
+      "top3_rate": 53.33
     },
     "6": {
-      "starts": 148,
+      "starts": 178,
       "win_count": 2,
-      "top2_count": 11,
-      "top3_count": 40,
-      "win_rate": 1.35,
-      "top2_rate": 7.43,
-      "top3_rate": 27.03
+      "top2_count": 12,
+      "top3_count": 45,
+      "win_rate": 1.12,
+      "top2_rate": 6.74,
+      "top3_rate": 25.28
     }
   },
   "records": [
@@ -2194,6 +2214,426 @@
       "racer_number": 4812,
       "racer_name": "西野 雄貴",
       "source_file": "20261127.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 2,
+      "venue": "戸田",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4565,
+      "racer_name": "西村 豪洋",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 2,
+      "venue": "戸田",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 5,
+      "racer_number": 3620,
+      "racer_name": "信濃 由行",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 2,
+      "venue": "戸田",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4847,
+      "racer_name": "佐藤 隆太郎",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 2,
+      "venue": "戸田",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 5060,
+      "racer_name": "数原 魁",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 3,
+      "venue": "江戸川",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 5,
+      "racer_number": 5419,
+      "racer_name": "櫻井 隼",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 3,
+      "venue": "江戸川",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 3,
+      "racer_number": 5070,
+      "racer_name": "中島 航",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 3,
+      "venue": "江戸川",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 3,
+      "racer_number": 3952,
+      "racer_name": "中澤 和志",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 5,
+      "venue": "多摩川",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 2,
+      "racer_number": 4460,
+      "racer_name": "後藤 翔之",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 5,
+      "venue": "多摩川",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 3566,
+      "racer_name": "川添 英正",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 5,
+      "venue": "多摩川",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4186,
+      "racer_name": "小川 時光",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 5,
+      "venue": "多摩川",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 3,
+      "racer_number": 3412,
+      "racer_name": "鈴木 博",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 6,
+      "venue": "浜名湖",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 3973,
+      "racer_name": "崎 利仁",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 6,
+      "venue": "浜名湖",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5475,
+      "racer_name": "乾 仁平",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 6,
+      "venue": "浜名湖",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4478,
+      "racer_name": "櫻本 あゆみ",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 6,
+      "venue": "浜名湖",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5102,
+      "racer_name": "原田 雄次",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 13,
+      "venue": "尼崎",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 5107,
+      "racer_name": "松本 真広",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 13,
+      "venue": "尼崎",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 4704,
+      "racer_name": "河野 大",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 13,
+      "venue": "尼崎",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4837,
+      "racer_name": "酒井 陽祐",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 13,
+      "venue": "尼崎",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 4085,
+      "racer_name": "荻野 裕介",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5477,
+      "racer_name": "中井 海仁",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 2,
+      "place_number": 4,
+      "racer_number": 4874,
+      "racer_name": "池田 奈津美",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5055,
+      "racer_name": "眞鳥 章太",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5453,
+      "racer_name": "久保 翔耶",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 5,
+      "entry_number": 6,
+      "course_number": 5,
+      "place_number": 4,
+      "racer_number": 3470,
+      "racer_name": "新田 芳美",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 6,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 3562,
+      "racer_name": "山下 和彦",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 7,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 4540,
+      "racer_name": "相原 利章",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 8,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 4435,
+      "racer_name": "服部 達哉",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5448,
+      "racer_name": "福田 柊人",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 5343,
+      "racer_name": "小林 礼央",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 3,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 5,
+      "racer_number": 4329,
+      "racer_name": "小松 卓司",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 4,
+      "entry_number": 6,
+      "course_number": 4,
+      "place_number": 3,
+      "racer_number": 3744,
+      "racer_name": "徳増 秀樹",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 5,
+      "entry_number": 6,
+      "course_number": 5,
+      "place_number": 3,
+      "racer_number": 4524,
+      "racer_name": "深谷 知博",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 6,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 5,
+      "racer_number": 4637,
+      "racer_name": "中田 友也",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 7,
+      "entry_number": 6,
+      "course_number": 5,
+      "place_number": 3,
+      "racer_number": 4314,
+      "racer_name": "青木 幸太郎",
+      "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-11-30",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 8,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 3,
+      "racer_number": 4661,
+      "racer_name": "中島 昂章",
+      "source_file": "20261130.json"
     }
   ],
   "errors": [],
@@ -2202,8 +2642,8 @@
     "results_found": 312,
     "result_racers_found": 312,
     "boat6_found": 312,
-    "valid_places": 166,
-    "excluded_places": 146
+    "valid_places": 201,
+    "excluded_places": 111
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
