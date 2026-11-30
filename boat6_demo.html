@@ -1,154 +1,47 @@
 <!doctype html>
-<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>BOAT RACE AI ANALYZER</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081923"><title>BOAT RACE AI ANALYZER</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--p:#141f30;--line:#29384d;--muted:#a9b7c9;--txt:#f3f6fb;--a:#54d6b0;--w:#f5c56b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2c,#090f19 55%);color:var(--txt);font:15px/1.55 system-ui,-apple-system,sans-serif}main{max-width:900px;margin:auto;padding:18px 14px 45px}
-header{padding:12px 4px}.eyebrow{color:var(--a);font-size:12px;letter-spacing:.14em;font-weight:800}h1{font-size:25px;margin:4px 0}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:12px 0 7px}
-.panel{background:var(--p);border:1px solid var(--line);border-radius:15px;padding:16px;margin:13px 0}.muted,.small,label{color:var(--muted)}.muted,.small{font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:10px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:12px;margin-bottom:5px}select,input{width:100%;padding:10px;border-radius:9px;border:1px solid #40516a;background:#0b1524;color:var(--txt);font:inherit}
-button{border:0;border-radius:9px;background:var(--a);color:#06251d;font-weight:800;padding:11px 15px;font:inherit;margin-top:12px}.pill{border:1px solid #42536b;border-radius:99px;padding:2px 8px;font-size:11px;color:var(--muted);margin-left:6px}.grade{color:var(--a);font-weight:800}
-.notice{border-left:3px solid var(--w);padding:9px 11px;background:#282316;border-radius:7px;color:#f4e5c5;font-size:13px}.group{background:#0d1726;border-radius:11px;padding:10px;margin:10px 0}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.empty{text-align:center;padding:18px;color:var(--muted)}
-.legal p,.legal li{font-size:13px;color:#d4deea}.legal a{color:#85d9ff;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
-@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.controls{grid-template-columns:repeat(4,1fr)}}
-
-/* 号艇カード・買い目表示 */
-.boat-strip{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:6px;
-  margin:10px 0;
-}
-.boat-chip{
-  background:#26364d;
-  border:1px solid #42536b;
-  border-radius:9px;
-  padding:8px 2px;
-  text-align:center;
-}
-.boat-chip b{
-  display:block;
-  font-size:20px;
-  line-height:1.3;
-}
-.boat-chip span{
-  font-size:10px;
-  color:#a9b7c9;
-}
-.boat-chip.axis{
-  background:#246db6;
-  border-color:#54a5ef;
-}
-.combo-list{
-  display:grid;
-  gap:6px;
-  margin-top:10px;
-}
-.combo-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:6px;
-  background:#141f30;
-  border-radius:8px;
-  padding:8px;
-}
-.combo-numbers{
-  display:flex;
-  align-items:center;
-  gap:4px;
-}
-.combo-number{
-  min-width:27px;
-  padding:4px;
-  text-align:center;
-  border-radius:6px;
-  background:#26364d;
-  font-size:15px;
-  font-weight:800;
-}
-.combo-number.axis{background:#246db6}
-.combo-total{
-  border-top:1px solid #42536b;
-  margin-top:12px;
-  padding-top:10px;
-  display:flex;
-  justify-content:space-between;
-  font-weight:800;
-}
-.total-panel{
-  background:#172b3b;
-  border:1px solid #54d6b0;
-  border-radius:11px;
-  padding:14px;
-  margin-top:15px;
-}
-.total-panel b{font-size:22px;color:#54d6b0}
-
-</style>
-<main>
-<header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
-<section class="panel"><h2>分析サマリー</h2><div class="stats">
-<div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
+:root{color-scheme:dark;--line:#294654;--muted:#a9c0c9;--txt:#f4fbfc;--mint:#48e0bd;--gold:#f4c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#174b50 0,transparent 34%),linear-gradient(160deg,#081923,#07111d 70%);color:var(--txt);font:15px/1.6 system-ui,-apple-system,sans-serif}
+main{max-width:960px;margin:auto;padding:18px 14px 50px}header{position:relative;overflow:hidden;padding:26px 20px;margin-bottom:16px;border:1px solid #32616a;border-radius:22px;background:linear-gradient(125deg,#124b4c,#102b42 70%);box-shadow:0 14px 35px #0005}header:after{content:"6";position:absolute;right:14px;top:-36px;font-size:155px;font-weight:900;color:#ffffff0d}
+.eyebrow{color:var(--mint);font-size:11px;letter-spacing:.18em;font-weight:900}h1{font-size:26px;line-height:1.2;margin:8px 0}h2{font-size:18px;margin:0 0 15px;display:flex;align-items:center;gap:9px}h2:before{content:"";width:4px;height:20px;border-radius:8px;background:var(--mint)}h3{font-size:16px;margin:18px 0 9px}
+.panel{background:linear-gradient(145deg,#122938,#0e1e2b);border:1px solid var(--line);border-radius:19px;padding:17px;margin:14px 0;box-shadow:0 12px 28px #0002}.muted,.small,label{color:var(--muted)}.muted,.small{font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#0a1b27;border:1px solid #2a4a57;border-radius:15px;padding:14px}.stat b{display:block;font-size:25px;color:#f5ffff}.stat span{font-size:12px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:12px;margin-bottom:6px;font-weight:700}select,input{width:100%;min-height:46px;padding:11px 12px;border-radius:12px;border:1px solid #355466;background:#091a27;color:var(--txt);font:inherit}
+button{width:100%;border:0;border-radius:13px;background:linear-gradient(100deg,#48e0bd,#70e6c4);color:#06251f;font-weight:900;padding:13px 16px;font:inherit;margin-top:14px}.pill{display:inline-block;border:1px solid #466477;border-radius:99px;padding:2px 9px;font-size:11px;color:#bcd1dc;margin-left:7px}.grade{color:var(--mint);font-weight:900}
+.notice{border:1px solid #795f32;border-left:4px solid var(--gold);padding:11px 13px;background:#302918;border-radius:12px;color:#ffedc7;font-size:13px}.group{background:#091a27;border:1px solid #203d4c;border-radius:15px;padding:13px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:11px 7px;border-bottom:1px solid #284452;text-align:left}th{color:var(--muted);font-size:12px}td:last-child,th:last-child{text-align:right;font-weight:800}.empty{text-align:center;padding:22px;color:var(--muted)}.total{background:linear-gradient(120deg,#123d3d,#102a3a);border:1px solid var(--mint);border-radius:15px;padding:14px;margin-top:14px}.total strong{font-size:23px;color:var(--mint)}
+.legal p,.legal li{font-size:13px;color:#d4e1e7}.legal a{color:#75d8ed;overflow-wrap:anywhere}@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.controls{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main>
+<header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>🏁 BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
+<section class="panel"><h2>分析サマリー</h2><div class="stats"><div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
 <section class="panel"><h2>レース・買い目設定</h2><div class="controls">
 <div><label>判定</label><select id="gradeFilter"><option value="all">すべて</option><option value="candidate">候補 A・B</option><option value="cautious">慎重候補 C</option><option value="skip">見送り</option></select></div>
 <div><label>対象レース</label><select id="raceSelect"><option value="">レースを選択</option></select></div>
 <div><label>予算（円・100円単位）</label><input id="budget" type="number" min="100" step="100" value="1000"></div>
-<div><label>3連単の相手艇数</label><select id="partners"><option value="2">上位2艇（6点）</option><option value="3" selected>上位3艇（18点）</option><option value="4">上位4艇（36点）</option><option value="5">上位5艇（60点）</option></select></div></div>
-<div class="controls" style="margin-top:10px"><div><label>表示する買い方</label><select id="betMode"><option value="all">3連単＋複勝＋拡連複</option><option value="trifecta">3連単のみ</option><option value="place">複勝＋拡連複</option></select></div>
-<div><label>3連単の配分</label><select id="positionMix"><option value="203545">1着20%・2着35%・3着45%</option><option value="333334">各位置ほぼ均等</option><option value="453520">1着45%・2着35%・3着20%</option></select></div></div>
-<button id="refresh">データを再読込</button><p class="small">最低購入額は1点100円として計算。予算不足時は点数を減らすか予算を増やしてください。</p></section>
+<div><label>3連単の相手艇数</label><select id="partners"><option value="2" selected>上位2艇（6点）</option><option value="3">上位3艇（18点）</option><option value="4">上位4艇（36点）</option><option value="5">上位5艇（60点）</option></select></div></div>
+<div class="controls" style="margin-top:12px"><div><label>表示する買い方</label><select id="betMode"><option value="all">3連単＋複勝＋拡連複</option><option value="trifecta">3連単のみ</option><option value="place">複勝＋拡連複</option></select></div><div><label>3連単の配分</label><select id="positionMix"><option value="203545">1着20%・2着35%・3着45%</option><option value="333334">各位置ほぼ均等</option><option value="453520">1着45%・2着35%・3着20%</option></select></div></div>
+<button id="refresh">データを再読込</button><p class="small">1点100円単位。予算を超える場合は必要金額を表示します。</p></section>
 <section class="panel"><h2>選択レースの買い目案</h2><div id="raceInfo" class="empty">データを読み込んでレースを選択してください。</div><div id="tickets"></div></section>
-<section class="panel legal"><h2>ご利用上の重要な注意事項</h2><div class="notice">本ツールはデータ分析・予想検討を補助するものであり、舟券の購入を推奨・指示するものではありません。的中、払戻金、利益または投資回収を保証しません。</div>
-<ul>
-<li><b>20歳未満の方は舟券を購入できません。</b></li><li>生活費・借入金・必要な支払いに充てる資金は使用せず、余裕資金の範囲内でご利用ください。損失を取り戻そうとして購入額や回数を増やさないでください。</li>
-<li>出走表、展示情報、気象・水面状況、選手情報、オッズ、発売状況等は変動します。購入前に必ず公式の最新情報をご自身で確認してください。</li>
-<li>判定・スコア・買い目は独自の計算結果であり、的中確率を示すものではありません。過去成績は将来の結果を保証しません。</li>
-<li>データの遅延・欠損・誤り、通信障害、入力間違い等により損害が生じる可能性があります。法令上免責が認められない場合を除き、提供者は責任を負いません。</li>
-<li>本ツールは舟券の購入・投票・入金・精算を行いません。利用者ご本人が公式投票サービス等で内容を確認し、ご自身の判断と責任で手続きしてください。</li>
-<li>本ツールはBOAT RACE振興会、各ボートレース場、テレボート等の公式機関・サービスとは提携・協賛・承認関係にありません。</li></ul>
-<p><b>データについて：</b>表示数値は取得できたデータの範囲に限られます。対象レース数・集計期間・更新日時・欠損状況を確認してください。</p>
-<p><b>有料販売について：</b>販売ページには販売者情報、価格、支払方法、提供時期、返品・キャンセル条件、問い合わせ先等を、販売方法に応じて事前に明示してください。的中・利益を保証する表現や、根拠のない勝率表示は行わないでください。</p>
-<p class="small">この注意事項は本ツール向けに作成した案内文であり、BOAT RACE公式規約の転載ではありません。公開・有料販売前に、実際の機能・販売方法に応じて専門家へ確認してください。</p>
-<h3>公式情報の確認先</h3><p><a href="https://www.boatrace.jp/owpc/pc/extra/enjoy/guide/faq/buy_ticket/f_05_01.html" target="_blank" rel="noopener">BOAT RACE公式：舟券は20歳以上から購入</a></p>
-<p><a href="https://register.mbrace.or.jp/kyotei/smbc/smbckouzaent" target="_blank" rel="noopener">BOAT RACE公式：インターネット投票の案内・注意</a></p>
-<p><a href="https://www.no-trouble.caa.go.jp/what/mailorder/" target="_blank" rel="noopener">消費者庁：通信販売のルール</a></p></section>
-<footer class="small" style="text-align:center;padding:12px">BOAT RACE AI ANALYZER · Independent data analysis tool</footer>
-</main>
+<section class="panel legal"><h2>ご利用上の重要な注意事項</h2><div class="notice">本ツールはデータ分析・予想検討を補助するものであり、舟券の購入を推奨・指示するものではありません。的中、払戻金、利益または投資回収を保証しません。</div><ul><li><b>20歳未満の方は舟券を購入できません。</b></li><li>生活費・借入金・必要な支払いに充てる資金は使用せず、余裕資金の範囲内でご利用ください。</li><li>出走表、展示情報、気象・水面状況、選手情報、オッズ、発売状況等は変動します。購入前に必ず公式の最新情報をご自身で確認してください。</li><li>判定・スコア・買い目は独自の計算結果であり、的中確率を示すものではありません。過去成績は将来の結果を保証しません。</li><li>データの遅延・欠損・誤り、通信障害、入力間違い等により損害が生じる可能性があります。</li><li>本ツールは舟券の購入・投票・入金・精算を行いません。</li><li>本ツールはBOAT RACE振興会等の公式機関・サービスとは提携・協賛・承認関係にありません。</li></ul><p><b>データについて：</b>表示数値は取得できたデータの範囲に限られます。対象レース数・集計期間・更新日時・欠損状況を確認してください。</p><p><a href="https://www.boatrace.jp/" target="_blank" rel="noopener">BOAT RACE公式サイト</a></p></section>
+<footer class="small" style="text-align:center;padding:12px">BOAT RACE AI ANALYZER · Independent data analysis tool</footer></main>
 <script>
-let recs=[],analysis={};const $=id=>document.getElementById(id),num=v=>Number.isFinite(Number(v))?Number(v):0, yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
-function grade(r){
-  let s=[r.grade,r.decision].filter(Boolean).join(" ").toLowerCase();
-  if(/見送り|skip/.test(s))return "見送り";
-  if(/慎重|cautious|(^|[^a-z])c([^a-z]|$)/.test(s))return "慎重候補C";
-  if(/候補|candidate|(^|[^a-z])[ab]([^a-z]|$)/.test(s))return "候補A・B";
-  return "判定なし";
-}
-function ranks(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:Array.isArray(r.boat_scores)?r.boat_scores:Array.isArray(r.partner_candidates)?r.partner_candidates:[];return a.map(x=>({boat:num(x.boat??x.entry),score:num(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((x,y)=>y.score-x.score)}
-function filtered(){
-  let f=$("gradeFilter").value;
-  return recs.filter(r=>{
-    let g=grade(r);
-    return f==="all"
-      ||(f==="candidate"&&g==="候補A・B")
-      ||(f==="cautious"&&g==="慎重候補C")
-      ||(f==="skip"&&g==="見送り");
-  });
-}
-function name(r){return [r.date||r.race_date||"",r.venue||r.venue_name||r.jo||"",r.race_no? r.race_no+"R":""].filter(Boolean).join(" ")}
-function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
+let recs=[],analysis={};const $=id=>document.getElementById(id),n=v=>Number.isFinite(Number(v))?Number(v):0,yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
+const venues={1:"桐生",2:"戸田",3:"江戸川",4:"平和島",5:"多摩川",6:"浜名湖",7:"蒲郡",8:"常滑",9:"津",10:"三国",11:"びわこ",12:"住之江",13:"尼崎",14:"鳴門",15:"丸亀",16:"児島",17:"宮島",18:"徳山",19:"下関",20:"若松",21:"芦屋",22:"福岡",23:"唐津",24:"大村"};
+function grade(r){let s=String(r.grade||r.decision||"");if(s.includes("見送り"))return"見送り";if(s.includes("慎重")||s==="C")return"慎重候補C";if(s.includes("候補")||s==="A"||s==="B")return"候補A・B";return"判定なし"}
+function raceName(r){let v=r.venue||venues[n(r.stadium_number)]||("場"+(r.stadium_number??"?"));return`${r.date||r.race_date||"日付不明"}｜${v}｜${r.race_number??r.race_no??"?"}R`}
+function ranked(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:(r.boat_scores||r.partner_candidates||[]);return a.map(x=>({boat:n(x.boat??x.entry),score:n(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((a,b)=>b.score-a.score)}
+function filtered(){let f=$("gradeFilter").value;return recs.filter(r=>f==="all"||(f==="candidate"&&grade(r)==="候補A・B")||(f==="cautious"&&grade(r)==="慎重候補C")||(f==="skip"&&grade(r)==="見送り"))}
+function renderSelect(){let a=filtered(),s=$("raceSelect"),old=s.value;s.innerHTML='<option value="">レースを選択</option>';a.forEach((r,i)=>{let o=document.createElement("option");o.value=i;o.textContent=`${raceName(r)}｜${grade(r)}｜No.${i+1}`;s.append(o)});if(a.length){s.value=old!==""&&Number(old)<a.length?old:"0";renderRace()}else{$("raceInfo").textContent="条件に一致するレースがありません。";$("tickets").innerHTML=""}}
 function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x,y])}));return z}
-function table(rows){return "<table><thead><tr><th>買い目</th><th>金額</th></tr></thead><tbody>"+rows.map(x=>`<tr><td>${x[0]}</td><td>${yen(x[1])}</td></tr>`).join("")+"</tbody></table>"}
-function drawRace(){let r=filtered()[Number($("raceSelect").value)];if(!r)return;let course=r.boat6_course_number??"未確認";
-$("raceInfo").innerHTML=`<b>${name(r)||"対象レース"}</b> <span class="grade">${grade(r)}</span><p class="small">6号艇の想定進入コース：${course}コース ／ スコア：${num(r.boat6_score).toFixed(2)} ／ 6艇内順位：${r.boat6_rank_among_six??"—"}位</p><div class="notice">「6号艇」は艇番です。進入コース6コースとは別の情報です。</div>`;
-let out="",budget=Math.floor(num($("budget").value)/100)*100;
-if($("betMode").value!=="place"){let ps=ranks(r).slice(0,num($("partners").value)).map(x=>x.boat),pp=pairs(ps),gs=[{n:"6号艇が1着",w:20,a:pp.map(p=>[6,...p])},{n:"6号艇が2着",w:35,a:pp.map(p=>[p[0],6,p[1]])},{n:"6号艇が3着",w:45,a:pp.map(p=>[...p,6])}],weights=$("positionMix").value==="333334"?[1,1,1]:$("positionMix").value==="453520"?[45,35,20]:[20,35,45];
-out+="<h3>3連単フォーメーション</h3>";if(ps.length<2)out+='<div class="notice">3連単の組み合わせに必要な相手艇データが不足しています。分析データの更新が必要です。</div>';else{let alloc=allocate(budget,weights,gs.map(g=>g.a.length));if(!alloc)out+=`<div class="notice">現在${gs.reduce((s,g)=>s+g.a.length,0)}点です。最低${yen(gs.reduce((s,g)=>s+g.a.length,0)*100)}必要です。相手艇数か予算を調整してください。</div>`;else{out+=`<p class="small">相手候補：${ps.join("・")}号艇 ／ 合計 ${yen(alloc.reduce((a,b)=>a+b,0))}</p>`;gs.forEach((g,i)=>{let stakes=allocate(alloc[i],Array(g.a.length).fill(1),Array(g.a.length).fill(1));out+=`<div class="group"><b>${g.n}</b><span class="pill">${g.a.length}点</span>${table(g.a.map((p,j)=>[p.join(" → "),stakes[j]]))}</div>`})}}}
-if($("betMode").value!=="trifecta"){let p=ranks(r).slice(0,5).map(x=>x.boat);out+="<h3>複勝・拡連複（参考表示）</h3><div class=group><b>複勝</b><p>6号艇："+yen(budget>=100?100:0)+"</p></div><div class=group><b>拡連複</b>"+table(p.map(x=>["6－"+x,100]))+"<p class=small>各100円の参考表示です。予算内の最適配分・払戻金を示すものではありません。</p></div>"}
+function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
+function table(rows){return`<table><thead><tr><th>買い目</th><th>金額</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${yen(x[1])}</td></tr>`).join("")}</tbody></table>`}
+function renderRace(){let r=filtered()[Number($("raceSelect").value)];if(!r)return;let course=r.boat6_course_number??"未確認";$("raceInfo").innerHTML=`<b>${raceName(r)}</b> <span class="grade">${grade(r)}</span><p class="small">6号艇の想定進入コース：${course}コース ／ スコア：${n(r.boat6_score).toFixed(2)} ／ 6艇内順位：${r.boat6_rank_among_six??"—"}位</p><div class="notice">「6号艇」は艇番です。進入コースとは別の情報です。スコアは的中確率ではありません。</div>`;
+let out="",budget=Math.max(0,Math.floor(n($("budget").value)/100)*100);
+if($("betMode").value!=="place"){let ps=ranked(r).slice(0,n($("partners").value)).map(x=>x.boat),pp=pairs(ps),gs=[{name:"6号艇が1着",bets:pp.map(p=>[6,...p])},{name:"6号艇が2着",bets:pp.map(p=>[p[0],6,p[1]])},{name:"6号艇が3着",bets:pp.map(p=>[...p,6])}],w=$("positionMix").value==="333334"?[1,1,1]:$("positionMix").value==="453520"?[45,35,20]:[20,35,45];out+="<h3>3連単フォーメーション</h3>";
+if(ps.length<2)out+='<div class="notice">3連単の組み合わせに必要な相手艇データが不足しています。</div>';else{let points=gs.reduce((s,g)=>s+g.bets.length,0),minimum=points*100;if(budget<minimum)out+=`<div class="notice">選択中は${points}点です。全点100円なら最低${yen(minimum)}必要です。現在の予算は${yen(budget)}です。相手艇数を減らすか予算を見直してください。</div>`;else{let pots=allocate(budget,w,gs.map(g=>g.bets.length));out+=`<p class="small">相手候補：${ps.join("・")}号艇 ／ 合計${yen(budget)}・${points}点</p>`;gs.forEach((g,i)=>{let stakes=allocate(pots[i],Array(g.bets.length).fill(1),Array(g.bets.length).fill(1));out+=`<div class="group"><b>${g.name}</b><span class="pill">${g.bets.length}点</span>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}</div>`});out+=`<div class="total">3連単の合計予算<br><strong>${yen(budget)}</strong></div>`}}}
+if($("betMode").value!=="trifecta"){let p=ranked(r).slice(0,5).map(x=>x.boat);out+='<h3>複勝・拡連複（参考表示）</h3><div class="group"><b>複勝</b><p>6号艇：¥100</p></div><div class="group"><b>拡連複</b>'+table(p.map(x=>["6－"+x,100]))+'<p class="small">各100円の参考表示。3連単との合算予算ではありません。</p></div>'}
 $("tickets").innerHTML=out}
-function drawSelect(){let a=filtered(),s=$("raceSelect"),old=s.value;s.innerHTML='<option value="">レースを選択</option>';a.forEach((r,i)=>{let o=document.createElement("option");o.value=i;o.textContent=(name(r)||"レース")+"｜"+grade(r);s.append(o)});if(a.length){s.value=old&&Number(old)<a.length?old:"0";drawRace()}else{$("raceInfo").textContent="条件に一致するレースがありません。";$("tickets").innerHTML=""}}
-async function load(){ $("updated").textContent="データ読込中…";try{let [a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が見つかりません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>/候補/.test(grade(r))&&!/慎重/.test(grade(r))).length;$("cCount").textContent=recs.filter(r=>/慎重/.test(grade(r))).length;let rate=analysis.overall?.top3_rate??analysis.top3_rate;$("top3Rate").textContent=rate==null?"—":(num(rate)*100).toFixed(1)+"%";$("updated").textContent="更新："+(p.generated_at||"日時不明")+" ／ 元データ："+(p.source_files??"—")+"ファイル";drawSelect()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
-$("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";drawSelect()});["raceSelect","budget","partners","betMode","positionMix"].forEach(id=>$(id).addEventListener("change",drawRace));$("refresh").addEventListener("click",load);load();
-</script></html>
+async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
+$("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";renderSelect()});["raceSelect","budget","partners","betMode","positionMix"].forEach(id=>$(id).addEventListener("change",renderRace));$("refresh").addEventListener("click",load);load();
+</script></body></html>
