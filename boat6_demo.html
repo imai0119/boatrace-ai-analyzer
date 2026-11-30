@@ -45,9 +45,24 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}td,th{pa
 </main>
 <script>
 let recs=[],analysis={};const $=id=>document.getElementById(id),num=v=>Number.isFinite(Number(v))?Number(v):0, yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
-function grade(r){return r.grade||r.decision||"判定なし"}
+function grade(r){
+  let s=[r.grade,r.decision].filter(Boolean).join(" ").toLowerCase();
+  if(/見送り|skip/.test(s))return "見送り";
+  if(/慎重|cautious|(^|[^a-z])c([^a-z]|$)/.test(s))return "慎重候補C";
+  if(/候補|candidate|(^|[^a-z])[ab]([^a-z]|$)/.test(s))return "候補A・B";
+  return "判定なし";
+}
 function ranks(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:Array.isArray(r.boat_scores)?r.boat_scores:Array.isArray(r.partner_candidates)?r.partner_candidates:[];return a.map(x=>({boat:num(x.boat??x.entry),score:num(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((x,y)=>y.score-x.score)}
-function filtered(){let f=$("gradeFilter").value;return recs.filter(r=>{let g=grade(r);return f==="all"||(f==="candidate"&&/候補/.test(g)&&!/慎重/.test(g))||(f==="cautious"&&/慎重/.test(g))||(f==="skip"&&/見送り|skip/i.test(g))})}
+function filtered(){
+  let f=$("gradeFilter").value;
+  return recs.filter(r=>{
+    let g=grade(r);
+    return f==="all"
+      ||(f==="candidate"&&g==="候補A・B")
+      ||(f==="cautious"&&g==="慎重候補C")
+      ||(f==="skip"&&g==="見送り");
+  });
+}
 function name(r){return [r.date||r.race_date||"",r.venue||r.venue_name||r.jo||"",r.race_no? r.race_no+"R":""].filter(Boolean).join(" ")}
 function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
 function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x,y])}));return z}
