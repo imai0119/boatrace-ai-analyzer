@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T08:45:39.819526+09:00",
+  "generated_at": "2026-12-01T08:59:54.942266+09:00",
   "files_read": 3,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 201,
+  "total_starts": 202,
   "overall": {
-    "starts": 201,
+    "starts": 202,
     "win_count": 3,
     "top2_count": 17,
     "top3_count": 57,
     "win_rate": 1.49,
-    "top2_rate": 8.46,
-    "top3_rate": 28.36
+    "top2_rate": 8.42,
+    "top3_rate": 28.22
   },
   "by_venue": [
     {
@@ -146,13 +146,13 @@
     },
     {
       "venue": "鳴門",
-      "starts": 20,
+      "starts": 21,
       "win_count": 0,
       "top2_count": 1,
       "top3_count": 3,
       "win_rate": 0.0,
-      "top2_rate": 5.0,
-      "top3_rate": 15.0
+      "top2_rate": 4.76,
+      "top3_rate": 14.29
     },
     {
       "venue": "びわこ",
@@ -213,13 +213,13 @@
       "top3_rate": 53.33
     },
     "6": {
-      "starts": 178,
+      "starts": 179,
       "win_count": 2,
       "top2_count": 12,
       "top3_count": 45,
       "win_rate": 1.12,
-      "top2_rate": 6.74,
-      "top3_rate": 25.28
+      "top2_rate": 6.7,
+      "top3_rate": 25.14
     }
   },
   "records": [
@@ -2634,6 +2634,18 @@
       "racer_number": 4661,
       "racer_name": "中島 昂章",
       "source_file": "20261130.json"
+    },
+    {
+      "date": "2026-12-01",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5477,
+      "racer_name": "中井 海仁",
+      "source_file": "20261201.json"
     }
   ],
   "errors": [],
@@ -2642,8 +2654,8 @@
     "results_found": 456,
     "result_racers_found": 456,
     "boat6_found": 456,
-    "valid_places": 201,
-    "excluded_places": 255
+    "valid_places": 202,
+    "excluded_places": 254
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",

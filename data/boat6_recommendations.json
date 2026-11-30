@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:45:39.968393+09:00",
+  "generated_at": "2026-12-01T08:59:55.069968+09:00",
   "source_files": 3,
   "races_scored": 456,
   "candidate_count": 95,
@@ -25378,50 +25378,50 @@
       "race_number": 2,
       "title": "RVパークで快適 あらたえの湯なるみ丸杯競走",
       "subtitle": "どーなるなると",
-      "boat6_course_number": null,
-      "boat6_score": 65.9,
+      "boat6_course_number": 6,
+      "boat6_score": 59.0,
       "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
-          "boat": 3,
-          "score": 71.8
+          "boat": 1,
+          "score": 69.0
         },
         {
-          "boat": 1,
-          "score": 67.1
+          "boat": 3,
+          "score": 61.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 71.8,
+          "boat": 1,
+          "score": 69.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 67.1,
+          "boat": 3,
+          "score": 61.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 65.9,
+          "score": 59.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 45.9,
+          "score": 54.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 44.7,
+          "score": 44.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 4.7,
+          "score": 13.0,
           "rank": 6
         }
       ],
@@ -25431,7 +25431,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
