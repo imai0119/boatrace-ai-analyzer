@@ -37,7 +37,7 @@ function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x
 function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
 function table(rows){return`<table><thead><tr><th>買い目</th><th>金額</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${yen(x[1])}</td></tr>`).join("")}</tbody></table>`}
 function renderRace(){let r=filtered()[Number($("raceSelect").value)];if(!r)return;let course=r.boat6_course_number??"未確認";$("raceInfo").innerHTML=`<b>${raceName(r)}</b> <span class="grade">${grade(r)}</span><p class="small">6号艇の想定進入コース：${course}コース ／ スコア：${n(r.boat6_score).toFixed(2)} ／ 6艇内順位：${r.boat6_rank_among_six??"—"}位</p><div class="notice">「6号艇」は艇番です。進入コースとは別の情報です。スコアは的中確率ではありません。</div>`;
-let out="",totalBudget=Math.max(0,Math.floor(n($("budget").value)/100)*100),budget=$("betMode").value==="all"?Math.floor(totalBudget*0.7/100)*100:totalBudget;
+let out="",totalBudget=Math.max(0,Math.floor(n($("budget").value)/100)*100),budget=$("betMode").value==="all"?Math.floor(totalBudget*0.7/100)*100:totalBudget,triActual=0;
 if($("betMode").value!=="place"){
  let ps=ranked(r).slice(0,n($("partners").value)).map(x=>x.boat),pp=pairs(ps),gs=[{name:"6号艇が1着固定",short:"1着固定",bets:pp.map(p=>[6,...p]),fixed:1},{name:"6号艇が2着固定",short:"2着固定",bets:pp.map(p=>[p[0],6,p[1]]),fixed:2},{name:"6号艇が3着固定",short:"3着固定",bets:pp.map(p=>[...p,6]),fixed:3}],w=$("positionMix").value==="333334"?[1,1,1]:$("positionMix").value==="453520"?[45,35,20]:[20,35,45];
  out+="<h3>3連単フォーメーション</h3>";
@@ -46,7 +46,7 @@ if($("betMode").value!=="place"){
   let points=gs.reduce((sum,g)=>sum+g.bets.length,0),minimum=points*100;
   if(budget<minimum)out+=`<div class="notice simple-warning">選択中は${points}点です。全点100円なら最低${yen(minimum)}必要です。現在の予算は${yen(budget)}です。相手艇数を減らすか予算を見直してください。</div>`;
   else{
-   let pots=allocate(budget,w,gs.map(g=>g.bets.length)),groupTotals=pots.reduce((a,b)=>a+b,0);
+   let pots=allocate(budget,w,gs.map(g=>g.bets.length)),groupTotals=pots.reduce((a,b)=>a+b,0);triActual=groupTotals;
    if($("displayMode").value==="simple"){
     out+='<div class="simple-wrap">';
     gs.forEach((g,i)=>{
@@ -55,7 +55,7 @@ if($("betMode").value!=="place"){
        let positionSlots=[1,2,3].map(pos=>pos===g.fixed?`<div style="background:#386eae;border-radius:12px;padding:12px 4px;text-align:center"><b style="display:block;font-size:25px">6</b><span>${pos}着・固定</span></div>`:`<div style="background:#29364d;border-radius:12px;padding:12px 4px;text-align:center"><b style="display:block;font-size:17px">相手</b><span>${pos}着候補</span></div>`).join("");
        out+=`<div class="simple-card"><h4>${g.name}</h4><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 18px">${positionSlots}</div><h4>相手候補（上位${ps.length}艇）</h4><div class="boat-row">${ps.map(b=>`<div class="boat-chip"><b>${b}</b><span>相手</span></div>`).join("")}</div><div class="simple-summary"><span>3連単・6号艇${fixedText}固定</span><strong>${g.bets.length}点</strong></div><div class="simple-summary"><span>この枠の合計金額</span><strong>${yen(pots[i])}</strong></div><details style="margin-top:10px"><summary class="small">組み合わせと金額を確認</summary>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}</details></div>`;
      });
-     out+=`</div><div class="simple-total" style="margin-top:14px">全体の総合金額<strong>${yen(groupTotals)}</strong><span>合計 ${points}点 ／ 1点100円以上</span></div>`;
+     out+=`</div><div class="simple-total" style="margin-top:14px;${$("betMode").value==="all"?"max-width:50%;margin-left:auto;margin-right:auto;padding:10px 12px;font-size:14px":""}">${$("betMode").value==="all"?"3連単の合計金額":"全体の総合金額"}<strong style="${$("betMode").value==="all"?"font-size:24px":""}">${yen(groupTotals)}</strong><span>合計 ${points}点 ／ 1点100円以上</span></div>`;
    }else{
     out+=`<p class="small">相手候補：${ps.join("・")}号艇 ／ 合計${yen(budget)}・${points}点</p>`;
     gs.forEach((g,i)=>{let stakes=allocate(pots[i],Array(g.bets.length).fill(1),Array(g.bets.length).fill(1));out+=`<div class="group"><b>${g.name}</b><span class="pill">${g.bets.length}点</span>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}<p class="small">この枠の合計：${yen(pots[i])}</p></div>`});
@@ -64,7 +64,31 @@ if($("betMode").value!=="place"){
   }
  }
 }
-if($("betMode").value!=="trifecta"){let mode=$("betMode").value,skip=grade(r)==="見送り",c=ranked(r).slice(0,3).map(x=>x.boat),pb=mode==="all"?Math.floor(totalBudget*.1/100)*100:Math.floor(totalBudget/3/100)*100,wb=mode==="all"?totalBudget-Math.floor(totalBudget*.7/100)*100-pb:totalBudget-pb,ps=allocate(pb,[1],[1]),ws=allocate(wb,Array(c.length).fill(1),Array(c.length).fill(1));out+='<h3>複勝・拡連複</h3>';if(skip){out+='<div class="notice">6号艇は見送り判定のため、買い目を表示しません。</div>'}else if(!ps||!ws||!c.length){out+='<div class="notice">予算または相手候補データが不足しています。買い目は保留します。</div>'}else{out+='<div class="group"><b>複勝</b><p>6号艇：'+yen(ps[0])+'</p><p class="small">配分予算：'+yen(pb)+'</p></div><div class="group"><b>拡連複</b><span class="pill">'+c.length+'点</span>'+table(c.map((x,i)=>["6－"+x,ws[i]]))+'<p class="small">相手候補：'+c.join("・")+'号艇 ／ 配分予算：'+yen(wb)+'</p></div>';if(grade(r)==="慎重候補C")out+='<div class="notice">慎重候補C：参考買い目として表示しています。購入判断は慎重に行ってください。</div>'}}
+if($("betMode").value!=="trifecta"){
+ let mode=$("betMode").value,skip=grade(r)==="見送り";
+ let c=ranked(r).slice(0,3).map(x=>x.boat);
+ let pb=mode==="all"?Math.floor(totalBudget*.1/100)*100:Math.floor(totalBudget/3/100)*100;
+ let wb=mode==="all"?totalBudget-Math.floor(totalBudget*.7/100)*100-pb:totalBudget-pb;
+ let ps=allocate(pb,[1],[1]);
+ let ws=allocate(wb,Array(c.length).fill(1),Array(c.length).fill(1));
+ out+='<h3>複勝・拡連複</h3>';
+ if(skip){
+  out+='<div class="notice">6号艇は見送り判定のため、買い目を表示しません。</div>';
+ }else if(!ps||!ws||!c.length){
+  out+='<div class="notice">予算または相手候補データが不足しています。買い目は保留します。</div>';
+ }else{
+  let placeActual=ps.reduce((a,b)=>a+b,0);
+  let wideActual=ws.reduce((a,b)=>a+b,0);
+  let otherTotal=placeActual+wideActual;
+  out+='<div class="group"><b>複勝</b><p>6号艇：'+yen(ps[0])+'</p><p class="small">配分予算：'+yen(placeActual)+'</p></div>';
+  out+='<div class="group"><b>拡連複</b><span class="pill">'+c.length+'点</span>'+table(c.map((x,i)=>["6－"+x,ws[i]]))+'<p class="small">相手候補：'+c.join("・")+'号艇 ／ 配分予算：'+yen(wideActual)+'</p></div>';
+  out+='<div class="simple-total" style="margin-top:12px;padding:12px 14px;font-size:14px">複勝・拡連複の合計金額<strong style="font-size:26px">'+yen(otherTotal)+'</strong></div>';
+  if(mode==="all"){
+   out+='<div class="simple-total" style="margin-top:14px">全体の総合金額<strong>'+yen(triActual+otherTotal)+'</strong><span>3券種合計</span></div>';
+  }
+  if(grade(r)==="慎重候補C")out+='<div class="notice">慎重候補C：参考買い目として表示しています。購入判断は慎重に行ってください。</div>';
+ }
+}
 $("tickets").innerHTML=out}
 
 async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
