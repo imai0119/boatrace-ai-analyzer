@@ -50,11 +50,12 @@ if($("betMode").value!=="place"){
    if($("displayMode").value==="simple"){
     out+='<div class="simple-wrap">';
     gs.forEach((g,i)=>{
-      let stakes=allocate(pots[i],Array(g.bets.length).fill(1),Array(g.bets.length).fill(1));
-      let fixedText=g.fixed===1?'1着':g.fixed===2?'2着':'3着';
-      out+=`<div class="simple-card"><h4>${g.name}</h4><div class="fixed-boat"><b>6</b><span>軸艇・${fixedText}</span></div><h4>相手候補（上位${ps.length}艇）</h4><div class="boat-row">${ps.map(b=>`<div class="boat-chip"><b>${b}</b><span>相手</span></div>`).join("")}</div><div class="simple-summary"><span>3連単・6号艇${fixedText}固定</span><strong>${g.bets.length}点</strong></div><div class="simple-summary"><span>この枠の合計金額</span><strong>${yen(pots[i])}</strong></div><details style="margin-top:10px"><summary class="small">組み合わせと金額を確認</summary>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}</details></div>`;
-    });
-    out+=`</div><div class="simple-total" style="margin-top:14px">全体の総合金額<strong>${yen(groupTotals)}</strong><span>合計 ${points}点 ／ 1点100円以上</span></div>`;
+       let stakes=allocate(pots[i],Array(g.bets.length).fill(1),Array(g.bets.length).fill(1));
+       let fixedText=g.fixed===1?'1着':g.fixed===2?'2着':'3着';
+       let positionSlots=[1,2,3].map(pos=>pos===g.fixed?`<div style="background:#386eae;border-radius:12px;padding:12px 4px;text-align:center"><b style="display:block;font-size:25px">6</b><span>${pos}着・固定</span></div>`:`<div style="background:#29364d;border-radius:12px;padding:12px 4px;text-align:center"><b style="display:block;font-size:17px">相手</b><span>${pos}着候補</span></div>`).join("");
+       out+=`<div class="simple-card"><h4>${g.name}</h4><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 18px">${positionSlots}</div><h4>相手候補（上位${ps.length}艇）</h4><div class="boat-row">${ps.map(b=>`<div class="boat-chip"><b>${b}</b><span>相手</span></div>`).join("")}</div><div class="simple-summary"><span>3連単・6号艇${fixedText}固定</span><strong>${g.bets.length}点</strong></div><div class="simple-summary"><span>この枠の合計金額</span><strong>${yen(pots[i])}</strong></div><details style="margin-top:10px"><summary class="small">組み合わせと金額を確認</summary>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}</details></div>`;
+     });
+     out+=`</div><div class="simple-total" style="margin-top:14px">全体の総合金額<strong>${yen(groupTotals)}</strong><span>合計 ${points}点 ／ 1点100円以上</span></div>`;
    }else{
     out+=`<p class="small">相手候補：${ps.join("・")}号艇 ／ 合計${yen(budget)}・${points}点</p>`;
     gs.forEach((g,i)=>{let stakes=allocate(pots[i],Array(g.bets.length).fill(1),Array(g.bets.length).fill(1));out+=`<div class="group"><b>${g.name}</b><span class="pill">${g.bets.length}点</span>${table(g.bets.map((p,j)=>[p.join(" → "),stakes[j]]))}<p class="small">この枠の合計：${yen(pots[i])}</p></div>`});
