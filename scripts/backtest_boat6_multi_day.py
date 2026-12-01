@@ -78,6 +78,48 @@ def stats(rows):
     }
 
 
+def grouped_stats(rows, field):
+    groups = {}
+    for row in rows:
+        value = row.get(field)
+        if value is None:
+            continue
+        groups.setdefault(str(value), []).append(row)
+
+    return {
+        name: stats(items)
+        for name, items in sorted(groups.items())
+    }
+
+
+def partner_analysis(rows):
+    boats = {}
+
+    for row in rows:
+        for boat, paid in row.get("partner_payouts", {}).items():
+            item = boats.setdefault(boat, {
+                "races": 0,
+                "hits": 0,
+                "cost_yen": 0,
+                "payout_yen": 0
+            })
+            item["races"] += 1
+            item["cost_yen"] += 100
+            item["payout_yen"] += paid
+            if paid > 0:
+                item["hits"] += 1
+
+    for item in boats.values():
+        item["hit_rate_percent"] = round(
+            item["hits"] / item["races"] * 100, 2
+        ) if item["races"] else None
+        item["net_yen"] = item["payout_yen"] - item["cost_yen"]
+        item["roi_percent"] = round(
+            item["payout_yen"] / item["cost_yen"] * 100, 2
+        ) if item["cost_yen"] else None
+
+    return boats
+
 def load_results():
     results = {}
     errors = []
@@ -200,18 +242,30 @@ def main():
             and num(item.get("boat", item.get("entry"))) != 6
         ][:3]
 
-        row = {
-            "date": key[0],
-            "decision": rec.get("decision", "不明"),
-            "boat6_place": result["place"],
-            "place_payout": payout(payouts.get("place"), "place"),
-            "quinella_place_cost": len(partner_boats) * 100,
-            "quinella_place_payout": payout(
-                payouts.get("quinella_place"),
-                "quinella_place",
-                partner_boats
-            )
-        }
+        
+row = {
+    "date": key[0],
+    "decision": rec.get("decision", "不明"),
+    "boat6_place": result["place"],
+    "boat6_score": rec.get("boat6_score"),
+    "boat6_rank": rec.get("boat6_rank_among_six"),
+    "grade": rec.get("grade"),
+    "partner_payouts": {
+        str(boat): payout(
+            payouts.get("quinella_place"),
+            "quinella_place",
+            [boat]
+        )
+        for boat in partner_boats
+    },
+    "place_payout": payout(payouts.get("place"), "place"),
+    "quinella_place_cost": len(partner_boats) * 100,
+    "quinella_place_payout": payout(
+        payouts.get("quinella_place"),
+        "quinella_place",
+        partner_boats
+    )
+}
 
         groups.setdefault(row["decision"], []).append(row)
         daily.setdefault(key[0], []).append(row)
