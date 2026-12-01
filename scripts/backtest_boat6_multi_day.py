@@ -243,29 +243,29 @@ def main():
         ][:3]
 
         
-row = {
-    "date": key[0],
-    "decision": rec.get("decision", "不明"),
-    "boat6_place": result["place"],
-    "boat6_score": rec.get("boat6_score"),
-    "boat6_rank": rec.get("boat6_rank_among_six"),
-    "grade": rec.get("grade"),
-    "partner_payouts": {
-        str(boat): payout(
-            payouts.get("quinella_place"),
-            "quinella_place",
-            [boat]
-        )
-        for boat in partner_boats
-    },
-    "place_payout": payout(payouts.get("place"), "place"),
-    "quinella_place_cost": len(partner_boats) * 100,
-    "quinella_place_payout": payout(
-        payouts.get("quinella_place"),
-        "quinella_place",
-        partner_boats
-    )
-}
+        row = {
+                "date": key[0],
+                "decision": rec.get("decision", "不明"),
+                "boat6_place": result["place"],
+                "boat6_score": rec.get("boat6_score"),
+                "boat6_rank": rec.get("boat6_rank_among_six"),
+                "grade": rec.get("grade"),
+                "partner_payouts": {
+                str(boat): payout(
+                payouts.get("quinella_place"),
+                    "quinella_place",
+                    [boat]
+                )
+                for boat in partner_boats
+            },
+                "place_payout": payout(payouts.get("place"), "place"),
+                "quinella_place_cost": len(partner_boats) * 100,
+                "quinella_place_payout": payout(
+                payouts.get("quinella_place"),
+                "quinella_place",
+                partner_boats
+            )
+        }
 
         groups.setdefault(row["decision"], []).append(row)
         daily.setdefault(key[0], []).append(row)
