@@ -159,7 +159,7 @@ def main():
     for key, rec in recommendations.items():
         result = results.get(key)
 
-        if result is None:
+        if result is None or result.get("place") not in range(1, 7):
             unmatched += 1
             continue
 
