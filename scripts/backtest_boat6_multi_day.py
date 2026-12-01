@@ -16,11 +16,18 @@ def num(value):
         return None
 
 
-def payout(rows, mode):
+def payout(rows, mode, partner_boats=None):
     total = 0
+    partners = {
+        str(num(boat))
+        for boat in (partner_boats or [])
+        if num(boat) is not None
+    }
+
     for row in rows or []:
         if not isinstance(row, dict):
             continue
+
         combination = str(row.get("combination", "")).strip()
         amount = num(row.get("amount")) or 0
 
@@ -29,13 +36,21 @@ def payout(rows, mode):
         elif mode == "quinella_place":
             boats = combination.split("=")
             if len(boats) == 2 and "6" in boats:
-                total += amount
+                other_boat = next(
+                    (boat for boat in boats if boat != "6"),
+                    None
+                )
+                if other_boat in partners:
+                    total += amount
+
     return total
 
-
 def summarize(rows, mode):
-    stake = 100 if mode == "place" else 500
-    cost = len(rows) * stake
+    if mode == "place":
+        cost = len(rows) * 100
+    else:
+        cost = sum(r.get("quinella_place_cost", 0) for r in rows)
+
     paid = sum(r[mode + "_payout"] for r in rows)
     hits = sum(r[mode + "_payout"] > 0 for r in rows)
 
@@ -164,13 +179,37 @@ def main():
             continue
 
         payouts = result["payouts"] or {}
+
+        ranked = (
+            rec.get("ranked_boats")
+            or rec.get("boat_scores")
+            or rec.get("partner_candidates")
+            or []
+        )
+
+        ranked = sorted(
+            ranked,
+            key=lambda item: float(item.get("score", 0) or 0),
+            reverse=True
+        )
+
+        partner_boats = [
+            num(item.get("boat", item.get("entry")))
+            for item in ranked
+            if num(item.get("boat", item.get("entry"))) in range(1, 7)
+            and num(item.get("boat", item.get("entry"))) != 6
+        ][:3]
+
         row = {
             "date": key[0],
             "decision": rec.get("decision", "不明"),
             "boat6_place": result["place"],
             "place_payout": payout(payouts.get("place"), "place"),
+            "quinella_place_cost": len(partner_boats) * 100,
             "quinella_place_payout": payout(
-                payouts.get("quinella_place"), "quinella_place"
+                payouts.get("quinella_place"),
+                "quinella_place",
+                partner_boats
             )
         }
 
