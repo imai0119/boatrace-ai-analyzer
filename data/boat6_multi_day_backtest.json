@@ -1,100 +1,100 @@
 {
-  "generated_at": "2026-12-01T13:01:28.457833+09:00",
-  "history_files": 7,
+  "generated_at": "2026-12-01T20:22:26.591134+09:00",
+  "history_files": 9,
   "unique_recommendation_races": 456,
-  "matched_races": 202,
-  "unmatched_races": 254,
+  "matched_races": 331,
+  "unmatched_races": 125,
   "groups": {
     "候補": {
-      "race_count": 40,
-      "boat6_top3_count": 26,
-      "boat6_top3_rate_percent": 65.0,
+      "race_count": 73,
+      "boat6_top3_count": 41,
+      "boat6_top3_rate_percent": 56.16,
       "place": {
-        "races": 40,
-        "cost_yen": 4000,
-        "hit_races": 8,
-        "hit_rate_percent": 20.0,
-        "payout_yen": 2220,
-        "net_yen": -1780,
-        "roi_percent": 55.5
+        "races": 73,
+        "cost_yen": 7300,
+        "hit_races": 14,
+        "hit_rate_percent": 19.18,
+        "payout_yen": 3870,
+        "net_yen": -3430,
+        "roi_percent": 53.01
       },
       "quinella_place": {
-        "races": 40,
-        "cost_yen": 8000,
-        "hit_races": 24,
-        "hit_rate_percent": 60.0,
-        "payout_yen": 8130,
-        "net_yen": 130,
-        "roi_percent": 101.63
+        "races": 73,
+        "cost_yen": 17900,
+        "hit_races": 39,
+        "hit_rate_percent": 53.42,
+        "payout_yen": 21560,
+        "net_yen": 3660,
+        "roi_percent": 120.45
       }
     },
     "慎重候補": {
-      "race_count": 27,
-      "boat6_top3_count": 7,
-      "boat6_top3_rate_percent": 25.93,
+      "race_count": 46,
+      "boat6_top3_count": 13,
+      "boat6_top3_rate_percent": 28.26,
       "place": {
-        "races": 27,
-        "cost_yen": 2700,
-        "hit_races": 4,
-        "hit_rate_percent": 14.81,
-        "payout_yen": 1950,
-        "net_yen": -750,
-        "roi_percent": 72.22
+        "races": 46,
+        "cost_yen": 4600,
+        "hit_races": 5,
+        "hit_rate_percent": 10.87,
+        "payout_yen": 2120,
+        "net_yen": -2480,
+        "roi_percent": 46.09
       },
       "quinella_place": {
-        "races": 27,
-        "cost_yen": 5400,
-        "hit_races": 6,
-        "hit_rate_percent": 22.22,
-        "payout_yen": 3340,
-        "net_yen": -2060,
-        "roi_percent": 61.85
+        "races": 46,
+        "cost_yen": 11100,
+        "hit_races": 12,
+        "hit_rate_percent": 26.09,
+        "payout_yen": 6520,
+        "net_yen": -4580,
+        "roi_percent": 58.74
       }
     },
     "見送り": {
-      "race_count": 135,
-      "boat6_top3_count": 24,
-      "boat6_top3_rate_percent": 17.78,
+      "race_count": 212,
+      "boat6_top3_count": 37,
+      "boat6_top3_rate_percent": 17.45,
       "place": {
-        "races": 135,
-        "cost_yen": 13500,
-        "hit_races": 5,
-        "hit_rate_percent": 3.7,
-        "payout_yen": 4500,
-        "net_yen": -9000,
-        "roi_percent": 33.33
+        "races": 212,
+        "cost_yen": 21200,
+        "hit_races": 7,
+        "hit_rate_percent": 3.3,
+        "payout_yen": 6600,
+        "net_yen": -14600,
+        "roi_percent": 31.13
       },
       "quinella_place": {
-        "races": 135,
-        "cost_yen": 27100,
-        "hit_races": 22,
-        "hit_rate_percent": 16.3,
-        "payout_yen": 14110,
-        "net_yen": -12990,
-        "roi_percent": 52.07
+        "races": 212,
+        "cost_yen": 50200,
+        "hit_races": 35,
+        "hit_rate_percent": 16.51,
+        "payout_yen": 33870,
+        "net_yen": -16330,
+        "roi_percent": 67.47
       }
     },
     "全体": {
-      "race_count": 202,
-      "boat6_top3_count": 57,
-      "boat6_top3_rate_percent": 28.22,
+      "race_count": 331,
+      "boat6_top3_count": 91,
+      "boat6_top3_rate_percent": 27.49,
       "place": {
-        "races": 202,
-        "cost_yen": 20200,
-        "hit_races": 17,
-        "hit_rate_percent": 8.42,
-        "payout_yen": 8670,
-        "net_yen": -11530,
-        "roi_percent": 42.92
+        "races": 331,
+        "cost_yen": 33100,
+        "hit_races": 26,
+        "hit_rate_percent": 7.85,
+        "payout_yen": 12590,
+        "net_yen": -20510,
+        "roi_percent": 38.04
       },
       "quinella_place": {
-        "races": 202,
-        "cost_yen": 40500,
-        "hit_races": 52,
-        "hit_rate_percent": 25.74,
-        "payout_yen": 25580,
-        "net_yen": -14920,
-        "roi_percent": 63.16
+        "races": 331,
+        "cost_yen": 79200,
+        "hit_races": 86,
+        "hit_rate_percent": 25.98,
+        "payout_yen": 61950,
+        "net_yen": -17250,
+        "roi_percent": 78.22
       }
     }
   },
@@ -146,26 +146,26 @@
       }
     },
     "2026-12-01": {
-      "race_count": 1,
-      "boat6_top3_count": 0,
-      "boat6_top3_rate_percent": 0.0,
+      "race_count": 130,
+      "boat6_top3_count": 34,
+      "boat6_top3_rate_percent": 26.15,
       "place": {
-        "races": 1,
-        "cost_yen": 100,
-        "hit_races": 0,
-        "hit_rate_percent": 0.0,
-        "payout_yen": 0,
-        "net_yen": -100,
-        "roi_percent": 0.0
+        "races": 130,
+        "cost_yen": 13000,
+        "hit_races": 9,
+        "hit_rate_percent": 6.92,
+        "payout_yen": 3920,
+        "net_yen": -9080,
+        "roi_percent": 30.15
       },
       "quinella_place": {
-        "races": 1,
-        "cost_yen": 300,
-        "hit_races": 0,
-        "hit_rate_percent": 0.0,
-        "payout_yen": 0,
-        "net_yen": -300,
-        "roi_percent": 0.0
+        "races": 130,
+        "cost_yen": 39000,
+        "hit_races": 34,
+        "hit_rate_percent": 26.15,
+        "payout_yen": 36370,
+        "net_yen": -2630,
+        "roi_percent": 93.26
       }
     }
   },
