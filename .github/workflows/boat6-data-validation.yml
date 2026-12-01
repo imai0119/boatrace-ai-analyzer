@@ -1,0 +1,40 @@
+
+name: Boat 6 Data Validation
+
+on:
+  workflow_dispatch:
+
+  push:
+    branches:
+      - main
+    paths:
+      - "data/races/**"
+      - "scripts/validate_boat6_data.py"
+      - ".github/workflows/boat6-data-validation.yml"
+
+  schedule:
+    - cron: "30 14 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boat6-data-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate race data
+        run: python scripts/validate_boat6_data.py
