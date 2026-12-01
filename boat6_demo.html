@@ -12,6 +12,34 @@ button{width:100%;border:0;border-radius:13px;background:linear-gradient(100deg,
 .notice{border:1px solid #795f32;border-left:4px solid var(--gold);padding:11px 13px;background:#302918;border-radius:12px;color:#ffedc7;font-size:13px}.group{background:#091a27;border:1px solid #203d4c;border-radius:15px;padding:13px;margin:12px 0}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:11px 7px;border-bottom:1px solid #284452;text-align:left}th{color:var(--muted);font-size:12px}td:last-child,th:last-child{text-align:right;font-weight:800}.empty{text-align:center;padding:22px;color:var(--muted)}.total{background:linear-gradient(120deg,#123d3d,#102a3a);border:1px solid var(--mint);border-radius:15px;padding:14px;margin-top:14px}.total strong{font-size:23px;color:var(--mint)}
 .simple-wrap{display:grid;gap:10px;margin-top:8px}.simple-card{background:#0a1b27;border:1px solid #355361;border-radius:17px;padding:11px}.simple-card h4{font-size:16px;margin:0 0 12px}.fixed-boat{background:#386eae;border-radius:13px;padding:12px;text-align:center;margin-bottom:13px}.fixed-boat b{display:block;font-size:27px;line-height:1.2}.fixed-boat span{font-size:12px}.boat-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.boat-chip{background:#29364d;border-radius:10px;padding:9px 2px;text-align:center;min-width:0}.boat-chip b{display:block;font-size:20px}.boat-chip span{font-size:10px;color:#d6e0eb}.simple-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #294654;margin-top:13px;padding-top:12px}.simple-summary strong{font-size:17px}.simple-total{background:linear-gradient(120deg,#123d3d,#102a3a);border:1px solid var(--mint);border-radius:15px;padding:11px}.simple-total strong{display:block;color:var(--mint);font-size:25px}.simple-total span{font-size:12px;color:var(--muted)}.simple-warning{margin-top:18px}.legal p,.legal li{font-size:13px;color:#d4e1e7}.legal a{color:#75d8ed;overflow-wrap:anywhere}@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.controls{grid-template-columns:repeat(4,1fr)}}
+
+/* 表示カードの縦幅を少し圧縮 */
+.simple-card {
+  padding: 9px !important;
+}
+
+/* 6号艇固定表示の上下余白を調整 */
+.simple-card .fixed-boat {
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* 組み合わせ確認欄の余白を圧縮 */
+.simple-card .simple-summary {
+  margin-top: 10px !important;
+  padding-top: 9px !important;
+}
+
+/* 合計金額カードの縦幅を少し圧縮 */
+.simple-total {
+  padding: 9px 15px !important;
+}
+
+/* 合計金額と注意書きの間隔を広げる */
+.simple-total + .notice {
+  margin-top: 24px !important;
+}
+
 </style></head><body><main>
 <header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>🏁 BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
 <section class="panel"><h2>分析サマリー</h2><div class="stats"><div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
