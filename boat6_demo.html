@@ -59,6 +59,17 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
   text-align: right;
   max-width: 45%;
 }
+/* 3連単の合計金額枠の下側余白を縮小 */
+.simple-total[style*="max-width:50%"] {
+  min-height: 90px !important;
+  padding-top: 10px !important;
+  padding-bottom: 8px !important;
+}
+
+/* 金額の下側の説明文を少し上へ */
+.simple-total[style*="max-width:50%"] span {
+  top: 62% !important;
+}
 </style></head><body><main>
 <header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>🏁 BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
 <section class="panel"><h2>分析サマリー</h2><div class="stats"><div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
