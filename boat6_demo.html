@@ -137,9 +137,12 @@ function dailyBudgetPlan(){
   Math.floor(n($("personalDailyBudget").value)/100)*100
  );
 
- const stopLine=personalBudget<=10000?2500:
-  personalBudget<=20000?7500:
-  personalBudget<=25000?10000:17500;
+ 
+const stopLine=!lossProtectionActive?0:
+ personalBudget<=10000?2500:
+ personalBudget<=20000?7500:
+ personalBudget<=25000?10000:17500;
+
 
  const spendable=Math.max(0,personalBudget-stopLine);
  const count=spendable>=100?Math.min(candidates.length,Math.floor(spendable/100)):0;
