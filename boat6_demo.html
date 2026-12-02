@@ -320,7 +320,7 @@ function updateRaceFilters(){
 
 $("targetDate").addEventListener("change",updateRaceFilters);
 $("gradeFilter").addEventListener("change",updateRaceFilters);
-
+$("raceSelect").addEventListener("change",renderRace);
 let acceptedDailyBudget=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
 
 $("personalDailyBudget").addEventListener("change",()=>{
