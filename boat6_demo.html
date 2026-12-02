@@ -265,7 +265,39 @@ function renderDailyBudget(){
   :"<p class='small'>予算または本日のA・B候補が不足しています。</p>";
 }
 
-async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect();renderDailyBudget()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認して
+
+async function load(){
+ $("updated").textContent="データ読込中…";
+ try{
+  let [a,b]=await Promise.all([
+   fetch("./data/boat6_recommendations.json",{cache:"no-store"}),
+   fetch("./data/boat6_analysis.json",{cache:"no-store"})
+  ]);
+
+  if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");
+
+  let p=await a.json();
+  analysis=b.ok?await b.json():{};
+  recs=Array.isArray(p.recommendations)?p.recommendations:[];
+
+  $("raceCount").textContent=recs.length;
+  $("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;
+  $("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;
+
+  let rate=analysis.overall?.top3_rate;
+  $("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";
+
+  $("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;
+
+  renderSelect();
+  renderDailyBudget();
+
+ }catch(e){
+  $("updated").textContent="読込エラー："+e.message;
+  $("raceInfo").textContent="JSONファイルの配置と形式を確認してください。";
+ }
+}
+
 
 $("targetDate").value=tokyoDateKey();
 
