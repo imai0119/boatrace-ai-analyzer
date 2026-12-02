@@ -108,6 +108,15 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <script>
 let recs=[],analysis={};const $=id=>document.getElementById(id),n=v=>Number.isFinite(Number(v))?Number(v):0,yen=v=>"¥"+Math.round(v).toLocaleString("ja-JP");
 const venues={1:"桐生",2:"戸田",3:"江戸川",4:"平和島",5:"多摩川",6:"浜名湖",7:"蒲郡",8:"常滑",9:"津",10:"三国",11:"びわこ",12:"住之江",13:"尼崎",14:"鳴門",15:"丸亀",16:"児島",17:"宮島",18:"徳山",19:"下関",20:"若松",21:"芦屋",22:"福岡",23:"唐津",24:"大村"};
+
+const tokyoDateKey=()=>new Intl.DateTimeFormat("en-CA",{
+ timeZone:"Asia/Tokyo",
+ year:"numeric",month:"2-digit",day:"2-digit"
+}).format(new Date());
+
+let lossProtectionActive=
+ localStorage.getItem("boat6LossProtectionDate")===tokyoDateKey();
+
 function grade(r){let s=String(r.grade||r.decision||"");if(s.includes("見送り"))return"見送り";if(s.includes("慎重")||s==="C")return"慎重候補C";if(s.includes("候補")||s==="A"||s==="B")return"候補A・B";return"判定なし"}
 function raceName(r){let v=r.venue||venues[n(r.stadium_number)]||("場"+(r.stadium_number??"?"));return`${r.date||r.race_date||"日付不明"}｜${v}｜${r.race_number??r.race_no??"?"}R`}
 function ranked(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:(r.boat_scores||r.partner_candidates||[]);return a.map(x=>({boat:n(x.boat??x.entry),score:n(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((a,b)=>b.score-a.score)}
