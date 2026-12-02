@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:04:47.213824+09:00",
+  "generated_at": "2026-12-03T00:18:23.474259+09:00",
   "files_read": 5,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
