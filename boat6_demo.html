@@ -121,7 +121,23 @@ let lossProtectionActive=
 function grade(r){let s=String(r.grade||r.decision||"");if(s.includes("見送り"))return"見送り";if(s.includes("慎重")||s==="C")return"慎重候補C";if(s.includes("候補")||s==="A"||s==="B")return"候補A・B";return"判定なし"}
 function raceName(r){let v=r.venue||venues[n(r.stadium_number)]||("場"+(r.stadium_number??"?"));return`${r.date||r.race_date||"日付不明"}｜${v}｜${r.race_number??r.race_no??"?"}R`}
 function ranked(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:(r.boat_scores||r.partner_candidates||[]);return a.map(x=>({boat:n(x.boat??x.entry),score:n(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((a,b)=>b.score-a.score)}
-function filtered(){let f=$("gradeFilter").value;return recs.filter(r=>f==="all"||(f==="candidate"&&grade(r)==="候補A・B")||(f==="cautious"&&grade(r)==="慎重候補C")||(f==="skip"&&grade(r)==="見送り"))}
+
+function filtered(){
+ const f=$("gradeFilter").value;
+ const date=$("targetDate").value;
+
+ return recs.filter(r=>{
+  const raceDate=String(r.date||r.race_date||"").slice(0,10);
+  const dateMatch=!date||raceDate===date;
+  const gradeMatch=f==="all"||
+   (f==="candidate"&&grade(r)==="候補A・B")||
+   (f==="cautious"&&grade(r)==="慎重候補C")||
+   (f==="skip"&&grade(r)==="見送り");
+
+  return dateMatch&&gradeMatch;
+ });
+}
+
 
 function dailyBudgetPlan(){
  const today=new Intl.DateTimeFormat("en-CA",{
