@@ -286,13 +286,19 @@ def main():
         "matched_races": len(all_rows),
         "unmatched_races": unmatched,
         "groups": group_stats,
-        "daily": daily_stats,
+        "partner_analysis": partner_analysis(all_rows),
+        "partner_analysis_by_group": {
+            name: partner_analysis(rows)
+            for name, rows in groups.items()
+        },
+        "daily": daily_stats,        
         "errors": errors,
         "limitations": [
             "実際の購入履歴ではなく仮想検証です。",
             "同一レースは最初に保存された判定を採用します。",
             "履歴保存前の過去判定は復元できません。",
-            "複勝は6号艇100円、拡連複は6号艇絡み5点各100円の想定です。",
+　　　　　　　　"複勝は6号艇100円、拡連複は相手上位3艇まで各100円の想定です。",
+　　　　　　　　"相手艇別分析は、そのレースで選定された相手艇のみを各100円で集計します。",            
             "結果がないレースは集計対象外です。",
             "6号艇の着順を集計し、6コース進入とは区別します。"
         ]
