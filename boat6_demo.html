@@ -109,30 +109,44 @@ function grade(r){let s=String(r.grade||r.decision||"");if(s.includes("見送り
 function raceName(r){let v=r.venue||venues[n(r.stadium_number)]||("場"+(r.stadium_number??"?"));return`${r.date||r.race_date||"日付不明"}｜${v}｜${r.race_number??r.race_no??"?"}R`}
 function ranked(r){let a=Array.isArray(r.ranked_boats)?r.ranked_boats:(r.boat_scores||r.partner_candidates||[]);return a.map(x=>({boat:n(x.boat??x.entry),score:n(x.score)})).filter(x=>x.boat>=1&&x.boat<=6&&x.boat!==6).sort((a,b)=>b.score-a.score)}
 function filtered(){let f=$("gradeFilter").value;return recs.filter(r=>f==="all"||(f==="candidate"&&grade(r)==="候補A・B")||(f==="cautious"&&grade(r)==="慎重候補C")||(f==="skip"&&grade(r)==="見送り"))}
-function dailyBudgetForRace(r){
+
+function dailyBudgetPlan(){
  const today=new Intl.DateTimeFormat("en-CA",{
   timeZone:"Asia/Tokyo",
   year:"numeric",month:"2-digit",day:"2-digit"
  }).format(new Date());
 
- const candidates=recs.filter(x=>
-  String(x.date||x.race_date||"").slice(0,10)===today &&
-  grade(x)==="候補A・B"
- ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score));
+ const candidates=recs.filter(r=>
+  String(r.date||r.race_date||"").slice(0,10)===today &&
+  grade(r)==="候補A・B"
+ ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score)).slice(0,5);
 
- const personalBudget=Math.min(10000,
-  Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100)
+ const personalBudget=Math.max(0,
+  Math.floor(n($("personalDailyBudget").value)/100)*100
  );
 
- const count=Math.min(candidates.length,Math.floor(personalBudget/2000));
+ const stopLine=personalBudget<=10000?2500:
+  personalBudget<=20000?7500:
+  personalBudget<=25000?10000:17500;
+
+ const spendable=Math.max(0,personalBudget-stopLine);
+ const count=spendable>=100?Math.min(candidates.length,Math.floor(spendable/100)):0;
+ const perRace=count?Math.floor(spendable/count/100)*100:0;
  const selected=candidates.slice(0,count);
 
- if(!selected.some(x=>raceName(x)===raceName(r)))return 0;
-
- return count
-  ?Math.floor(Math.min(2500,personalBudget/count)/100)*100
-  :0;
+ return {
+  personalBudget,stopLine,spendable,count,perRace,selected,
+  allocated:count*perRace,
+  remaining:personalBudget-count*perRace
+ };
 }
+
+function dailyBudgetForRace(r){
+ const plan=dailyBudgetPlan();
+ return plan.selected.some(x=>raceName(x)===raceName(r))
+  ?plan.perRace:0;
+}
+
 function renderSelect(){let a=filtered(),s=$("raceSelect"),old=s.value;s.innerHTML='<option value="">レースを選択</option>';a.forEach((r,i)=>{let o=document.createElement("option");o.value=i;o.textContent=`${raceName(r)}｜${grade(r)}｜No.${i+1}`;s.append(o)});if(a.length){s.value=old!==""&&Number(old)<a.length?old:"0";renderRace()}else{$("raceInfo").textContent="条件に一致するレースがありません。";$("tickets").innerHTML=""}}
 function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x,y])}));return z}
 function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
