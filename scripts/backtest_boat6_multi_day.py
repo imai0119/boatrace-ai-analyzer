@@ -120,6 +120,46 @@ def partner_analysis(rows):
 
     return boats
 
+def partner_scenario_stats(rows, max_partners):
+    """上位1・2・3艇を各100円で買った場合の成績"""
+    cost = 0
+    paid = 0
+    hits = 0
+
+    for row in rows:
+        partner_payouts = row.get("partner_payouts", {})
+        selected = list(partner_payouts.items())[:max_partners]
+
+        cost += len(selected) * 100
+        race_paid = sum(value for _, value in selected)
+        paid += race_paid
+
+        if race_paid > 0:
+            hits += 1
+
+    races = len(rows)
+
+    return {
+        "races": races,
+        "cost_yen": cost,
+        "hit_races": hits,
+        "hit_rate_percent": round(
+            hits / races * 100, 2
+        ) if races else None,
+        "payout_yen": paid,
+        "net_yen": paid - cost,
+        "roi_percent": round(
+            paid / cost * 100, 2
+        ) if cost else None
+    }
+
+
+def partner_scenario_comparison(rows):
+    return {
+        f"{count}点": partner_scenario_stats(rows, count)
+        for count in (1, 2, 3)
+    }
+
 def load_results():
     results = {}
     errors = []
@@ -289,6 +329,11 @@ def main():
         "partner_analysis": partner_analysis(all_rows),
         "partner_analysis_by_group": {
             name: partner_analysis(rows)
+            for name, rows in groups.items()
+        },
+        "partner_scenario_comparison": partner_scenario_comparison(all_rows),
+        "partner_scenario_comparison_by_group": {
+            name: partner_scenario_comparison(rows)
             for name, rows in groups.items()
         },
         "daily": daily_stats,        
