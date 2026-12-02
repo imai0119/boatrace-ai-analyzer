@@ -88,7 +88,13 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <div class="stat"><span>残額</span><b id="dailyRemaining">—</b></div>
 <div class="stat"><span>対象候補レース</span><b id="dailyRaceCount">—</b></div>
 </div>
-<div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
+<div class="controls" style="margin-top:14px">
+  <div>
+    <label for="personalDailyBudget">個人用1日予算（円・100円単位）</label>
+    <input id="personalDailyBudget" type="number" min="0" step="100" value="10000">
+  </div>
+</div>
+<p class="small">推奨上限は10,000円です。個人用予算は任意に設定できます。超過時は確認画面を表示します。</p><div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
 本日の予算を計算中…
 </div>
 <div id="dailyBudgetList"></div>
@@ -174,20 +180,25 @@ function renderDailyBudget(){
 
  const selected=candidates.slice(0,5);
  const count=selected.length;
- const perRace=count===5?2000:2500;
+ const personalBudget=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
+ const basePart=count?Math.min(2500,Math.floor(Math.min(personalBudget,10000)/count/100)*100):0;
+ const extraPart=count?Math.floor(Math.max(0,personalBudget-10000)/count/100)*100:0;
+ const perRace=basePart+extraPart;
  const allocated=count*perRace;
- const remaining=10000-allocated;
+ const remaining=Math.max(0,personalBudget-allocated);
 
  $("dailyAllocated").textContent=yen(allocated);
  $("dailyRemaining").textContent=yen(remaining);
  $("dailyRaceCount").textContent=count+"レース";
 
  $("dailyBudgetMessage").innerHTML=
-  count===0
-  ?"<b>精算推奨</b>：本日の候補はありません。予算は温存してください。"
-  :remaining>0
-  ?"<b>精算推奨</b>：残額は追加購入に回さず、手元に残してください。"
-  :"本日の予算配分上限に達しています。追加購入はしないでください。";
+ count===0
+ ?"<b>推奨：</b>本日の候補はありません。予算は温存してください。"
+ :personalBudget>10000
+ ?"個人用予算で配分しています。推奨上限10,000円を超えています。"
+ :remaining>0
+ ?"<b>推奨：</b>未配分額は無理に使わず、手元に残してください。"
+ :"推奨上限内で配分しています。";
 
  $("dailyBudgetList").innerHTML=count
   ?"<h3>本日の候補と推奨配分</h3><table><thead><tr><th>レース</th><th>スコア</th><th>配分額</th></tr></thead><tbody>"+
