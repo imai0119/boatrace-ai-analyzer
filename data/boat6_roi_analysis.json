@@ -1,84 +1,90 @@
 {
-  "generated_at": "2026-11-29T09:20:05.285727+09:00",
-  "files_read": 1,
-  "race_count": 168,
+  "generated_at": "2026-12-03T00:28:51.705960+09:00",
+  "files_read": 5,
+  "race_count": 744,
   "boat_number": 6,
   "baseline_scenarios": {
     "place": {
       "strategy": "6号艇複勝・毎レース100円",
-      "races": 168,
+      "races": 744,
       "stake_yen_per_race": 100,
-      "total_cost_yen": 16800,
-      "hit_races": 16,
-      "hit_rate_percent": 9.52,
-      "payout_yen": 8420,
-      "net_yen": -8380,
-      "roi_percent": 50.12
+      "total_cost_yen": 74400,
+      "hit_races": 39,
+      "hit_rate_percent": 5.24,
+      "payout_yen": 17290,
+      "net_yen": -57110,
+      "roi_percent": 23.24
     },
     "quinella_place": {
       "strategy": "6号艇絡み拡連複5点・各100円",
-      "races": 168,
+      "races": 744,
       "stake_yen_per_race": 500,
-      "total_cost_yen": 84000,
-      "hit_races": 49,
-      "hit_rate_percent": 29.17,
-      "payout_yen": 59380,
-      "net_yen": -24620,
-      "roi_percent": 70.69
+      "total_cost_yen": 372000,
+      "hit_races": 123,
+      "hit_rate_percent": 16.53,
+      "payout_yen": 144460,
+      "net_yen": -227540,
+      "roi_percent": 38.83
     },
     "trifecta": {
       "strategy": "6号艇絡み3連単全60点・各100円",
-      "races": 168,
+      "races": 744,
       "stake_yen_per_race": 6000,
-      "total_cost_yen": 1008000,
-      "hit_races": 49,
-      "hit_rate_percent": 29.17,
-      "payout_yen": 549710,
-      "net_yen": -458290,
-      "roi_percent": 54.53
+      "total_cost_yen": 4464000,
+      "hit_races": 123,
+      "hit_rate_percent": 16.53,
+      "payout_yen": 1226580,
+      "net_yen": -3237420,
+      "roi_percent": 27.48
     },
     "win": {
       "strategy": "6号艇単勝・毎レース100円",
-      "races": 168,
+      "races": 744,
       "stake_yen_per_race": 100,
-      "total_cost_yen": 16800,
-      "hit_races": 3,
-      "hit_rate_percent": 1.79,
-      "payout_yen": 6390,
-      "net_yen": -10410,
-      "roi_percent": 38.04
+      "total_cost_yen": 74400,
+      "hit_races": 7,
+      "hit_rate_percent": 0.94,
+      "payout_yen": 12730,
+      "net_yen": -61670,
+      "roi_percent": 17.11
     }
   },
   "boat6_by_actual_course": {
+    "1": {
+      "starts": 1,
+      "top2_count": 1,
+      "top3_count": 1,
+      "top3_rate_percent": 100.0
+    },
     "2": {
-      "starts": 3,
+      "starts": 5,
       "top2_count": 0,
       "top3_count": 0,
       "top3_rate_percent": 0.0
     },
     "3": {
-      "starts": 1,
-      "top2_count": 0,
-      "top3_count": 1,
-      "top3_rate_percent": 100.0
-    },
-    "4": {
       "starts": 2,
-      "top2_count": 1,
+      "top2_count": 0,
       "top3_count": 2,
       "top3_rate_percent": 100.0
     },
+    "4": {
+      "starts": 8,
+      "top2_count": 1,
+      "top3_count": 3,
+      "top3_rate_percent": 37.5
+    },
     "5": {
-      "starts": 12,
-      "top2_count": 4,
-      "top3_count": 6,
-      "top3_rate_percent": 50.0
+      "starts": 35,
+      "top2_count": 11,
+      "top3_count": 22,
+      "top3_rate_percent": 62.86
     },
     "6": {
-      "starts": 149,
-      "top2_count": 11,
-      "top3_count": 40,
-      "top3_rate_percent": 26.85
+      "starts": 389,
+      "top2_count": 26,
+      "top3_count": 95,
+      "top3_rate_percent": 24.42
     }
   },
   "errors": [],
