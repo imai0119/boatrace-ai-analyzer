@@ -140,17 +140,15 @@ function filtered(){
 
 
 function dailyBudgetPlan(){
- const today=new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Tokyo",
-  year:"numeric",month:"2-digit",day:"2-digit"
- }).format(new Date());
+ 
+ const targetDate=$("targetDate").value;
 
  const candidates=recs.filter(r=>
-  String(r.date||r.race_date||"").slice(0,10)===today &&
+  String(r.date||r.race_date||"").slice(0,10)===targetDate &&
   grade(r)==="候補A・B"
  ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score)).slice(0,5);
 
- const personalBudget=Math.max(0,
+  const personalBudget=Math.max(0,
   Math.floor(n($("personalDailyBudget").value)/100)*100
  );
 
