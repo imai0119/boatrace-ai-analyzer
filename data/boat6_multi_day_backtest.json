@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T11:54:22.786388+09:00",
+  "generated_at": "2026-12-02T12:07:52.466097+09:00",
   "history_files": 10,
   "unique_recommendation_races": 600,
   "matched_races": 355,
@@ -285,6 +285,124 @@
         "hit_rate_percent": 4.42,
         "net_yen": -5680,
         "roi_percent": 49.73
+      }
+    }
+  },
+  "partner_scenario_comparison": {
+    "1点": {
+      "races": 355,
+      "cost_yen": 35500,
+      "hit_races": 69,
+      "hit_rate_percent": 19.44,
+      "payout_yen": 30870,
+      "net_yen": -4630,
+      "roi_percent": 86.96
+    },
+    "2点": {
+      "races": 355,
+      "cost_yen": 71000,
+      "hit_races": 89,
+      "hit_rate_percent": 25.07,
+      "payout_yen": 53230,
+      "net_yen": -17770,
+      "roi_percent": 74.97
+    },
+    "3点": {
+      "races": 355,
+      "cost_yen": 86400,
+      "hit_races": 94,
+      "hit_rate_percent": 26.48,
+      "payout_yen": 67150,
+      "net_yen": -19250,
+      "roi_percent": 77.72
+    }
+  },
+  "partner_scenario_comparison_by_group": {
+    "候補": {
+      "1点": {
+        "races": 80,
+        "cost_yen": 8000,
+        "hit_races": 34,
+        "hit_rate_percent": 42.5,
+        "payout_yen": 10740,
+        "net_yen": 2740,
+        "roi_percent": 134.25
+      },
+      "2点": {
+        "races": 80,
+        "cost_yen": 16000,
+        "hit_races": 42,
+        "hit_rate_percent": 52.5,
+        "payout_yen": 18910,
+        "net_yen": 2910,
+        "roi_percent": 118.19
+      },
+      "3点": {
+        "races": 80,
+        "cost_yen": 20000,
+        "hit_races": 44,
+        "hit_rate_percent": 55.0,
+        "payout_yen": 23390,
+        "net_yen": 3390,
+        "roi_percent": 116.95
+      }
+    },
+    "慎重候補": {
+      "1点": {
+        "races": 53,
+        "cost_yen": 5300,
+        "hit_races": 10,
+        "hit_rate_percent": 18.87,
+        "payout_yen": 3410,
+        "net_yen": -1890,
+        "roi_percent": 64.34
+      },
+      "2点": {
+        "races": 53,
+        "cost_yen": 10600,
+        "hit_races": 13,
+        "hit_rate_percent": 24.53,
+        "payout_yen": 6040,
+        "net_yen": -4560,
+        "roi_percent": 56.98
+      },
+      "3点": {
+        "races": 53,
+        "cost_yen": 13200,
+        "hit_races": 13,
+        "hit_rate_percent": 24.53,
+        "payout_yen": 6710,
+        "net_yen": -6490,
+        "roi_percent": 50.83
+      }
+    },
+    "見送り": {
+      "1点": {
+        "races": 222,
+        "cost_yen": 22200,
+        "hit_races": 25,
+        "hit_rate_percent": 11.26,
+        "payout_yen": 16720,
+        "net_yen": -5480,
+        "roi_percent": 75.32
+      },
+      "2点": {
+        "races": 222,
+        "cost_yen": 44400,
+        "hit_races": 34,
+        "hit_rate_percent": 15.32,
+        "payout_yen": 28280,
+        "net_yen": -16120,
+        "roi_percent": 63.69
+      },
+      "3点": {
+        "races": 222,
+        "cost_yen": 53200,
+        "hit_races": 37,
+        "hit_rate_percent": 16.67,
+        "payout_yen": 37050,
+        "net_yen": -16150,
+        "roi_percent": 69.64
       }
     }
   },
