@@ -171,11 +171,22 @@ const stopLine=!lossProtectionActive?0:
  };
 }
 
+
 function dailyBudgetForRace(r){
+ const targetDate=$("targetDate").value;
+ const today=tokyoDateKey();
+
+ // 開発テスト：過去レースは配分対象外でも表示用予算を付ける
+ if(targetDate && targetDate<today){
+  return 2500;
+ }
+
  const plan=dailyBudgetPlan();
+
  return plan.selected.some(x=>raceName(x)===raceName(r))
   ?plan.perRace:0;
 }
+
 
 function renderSelect(){let a=filtered(),s=$("raceSelect"),old=s.value;s.innerHTML='<option value="">レースを選択</option>';a.forEach((r,i)=>{let o=document.createElement("option");o.value=i;o.textContent=`${raceName(r)}｜${grade(r)}｜No.${i+1}`;s.append(o)});if(a.length){s.value=old!==""&&Number(old)<a.length?old:"0";renderRace()}else{$("raceInfo").textContent="条件に一致するレースがありません。";$("tickets").innerHTML=""}}
 function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x,y])}));return z}
