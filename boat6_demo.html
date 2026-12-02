@@ -205,47 +205,26 @@ if($("betMode").value!=="trifecta"){
  }
 }
 $("tickets").innerHTML=out}
+
 function renderDailyBudget(){
- const today=new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Asia/Tokyo",
-  year:"numeric",month:"2-digit",day:"2-digit"
- }).format(new Date());
+ const p=dailyBudgetPlan();
 
- const candidates=recs.filter(r=>
-  String(r.date||r.race_date||"").slice(0,10)===today &&
-  grade(r)==="候補A・B"
- ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score));
-
- const personalBudget=Math.min(10000,
-  Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100)
- );
-
- const count=Math.min(candidates.length,Math.floor(personalBudget/2000));
- const selected=candidates.slice(0,count);
- const perRace=count
-  ?Math.floor(Math.min(2500,personalBudget/count)/100)*100
-  :0;
-
- const allocated=count*perRace;
- const remaining=personalBudget-allocated;
-
- $("dailyAllocated").textContent=yen(allocated);
- $("dailyRemaining").textContent=yen(remaining);
- $("dailyRaceCount").textContent=count+"レース";
+ $("dailyAllocated").textContent=yen(p.allocated);
+ $("dailyRemaining").textContent=yen(p.remaining);
+ $("dailyRaceCount").textContent=p.count+"レース";
 
  $("dailyBudgetMessage").innerHTML=
- count===0
- ?"<b>推奨：</b>対象レースがありません。予算は温存してください。"
- :remaining>0
- ?"未配分額は無理に使わず、手元に残してください。"
- :"推奨上限内で配分しています。";
+  p.count===0
+  ?"<b>推奨：</b>対象レースがない、または停止ラインを考慮すると配分できません。予算は温存してください。"
+  :"強制停止ライン："+yen(p.stopLine)+"を残す配分です。未配分額は無理に使わず手元に残してください。";
 
- $("dailyBudgetList").innerHTML=count
+ $("dailyBudgetList").innerHTML=p.count
   ?"<h3>本日の候補と推奨配分</h3><table><thead><tr><th>レース</th><th>スコア</th><th>配分額</th></tr></thead><tbody>"+
-   selected.map(r=>"<tr><td>"+raceName(r)+"</td><td>"+n(r.boat6_score).toFixed(1)+"</td><td>"+yen(perRace)+"</td></tr>").join("")+
+   p.selected.map(r=>"<tr><td>"+raceName(r)+"</td><td>"+n(r.boat6_score).toFixed(1)+"</td><td>"+yen(p.perRace)+"</td></tr>").join("")+
    "</tbody></table>"
   :"<p class='small'>予算または本日のA・B候補が不足しています。</p>";
 }
+
 async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect();renderDailyBudget()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
 $("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";renderSelect()});["raceSelect","budget","partners","betMode","displayMode","positionMix"].forEach(id=>$(id).addEventListener("change",renderRace));$("refresh").addEventListener("click",load);load();
 $("personalDailyBudget").addEventListener("change",()=>{const v=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);if(v>10000&&!window.confirm("推奨上限10,000円を超えています。個人用予算としてこの金額で配分してよろしいですか？")){$("personalDailyBudget").value="10000"}renderDailyBudget()});  
