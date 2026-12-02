@@ -80,7 +80,20 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <div><label>3連単の相手艇数</label><select id="partners"><option value="2" selected>上位2艇（6点）</option><option value="3">上位3艇（18点）</option><option value="4">上位4艇（36点）</option><option value="5">上位5艇（60点）</option></select></div></div>
 <div class="controls" style="margin-top:12px"><div><label>表示する買い方</label><select id="betMode"><option value="all">3連単＋複勝＋拡連複</option><option value="trifecta">3連単のみ</option><option value="place">複勝＋拡連複</option></select></div><div><label>表示形式</label><select id="displayMode"><option value="simple" selected>簡易表示（5艇横並び）</option><option value="detail">詳細表示（買い目一覧）</option></select></div><div><label>3連単の配分</label><select id="positionMix"><option value="203545">1着20%・2着35%・3着45%</option><option value="333334">各位置ほぼ均等</option><option value="453520">1着45%・2着35%・3着20%</option></select></div></div>
 <button id="refresh">データを再読込</button><p class="small">1点100円単位。予算を超える場合は必要金額を表示します。</p></section>
-<section class="panel"><h2>選択レースの買い目案</h2><div id="raceInfo" class="empty">データを読み込んでレースを選択してください。</div><div id="tickets"></div></section>
+<section class="panel" id="dailyBudgetPanel">
+<h2>1日の予算管理</h2>
+<div class="stats">
+<div class="stat"><span>本日の上限予算</span><b>¥10,000</b></div>
+<div class="stat"><span>推奨配分額</span><b id="dailyAllocated">—</b></div>
+<div class="stat"><span>残額</span><b id="dailyRemaining">—</b></div>
+<div class="stat"><span>対象候補レース</span><b id="dailyRaceCount">—</b></div>
+</div>
+<div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
+本日の予算を計算中…
+</div>
+<div id="dailyBudgetList"></div>
+<p class="small">日本時間の日付で毎日リセット。通常モード専用。未使用額は翌日に繰り越しません。</p>
+</section><section class="panel"><h2>選択レースの買い目案</h2><div id="raceInfo" class="empty">データを読み込んでレースを選択してください。</div><div id="tickets"></div></section>
 <section class="panel legal"><h2>ご利用上の重要な注意事項</h2><div class="notice">本ツールはデータ分析・予想検討を補助するものであり、舟券の購入を推奨・指示するものではありません。的中、払戻金、利益または投資回収を保証しません。</div><ul><li><b>20歳未満の方は舟券を購入できません。</b></li><li>生活費・借入金・必要な支払いに充てる資金は使用せず、余裕資金の範囲内でご利用ください。</li><li>出走表、展示情報、気象・水面状況、選手情報、オッズ、発売状況等は変動します。購入前に必ず公式の最新情報をご自身で確認してください。</li><li>判定・スコア・買い目は独自の計算結果であり、的中確率を示すものではありません。過去成績は将来の結果を保証しません。</li><li>データの遅延・欠損・誤り、通信障害、入力間違い等により損害が生じる可能性があります。</li><li>本ツールは舟券の購入・投票・入金・精算を行いません。</li><li>本ツールはBOAT RACE振興会等の公式機関・サービスとは提携・協賛・承認関係にありません。</li></ul><p><b>データについて：</b>表示数値は取得できたデータの範囲に限られます。対象レース数・集計期間・更新日時・欠損状況を確認してください。</p><p><a href="https://www.boatrace.jp/" target="_blank" rel="noopener">BOAT RACE公式サイト</a></p></section>
 <footer class="small" style="text-align:center;padding:12px">BOAT RACE AI ANALYZER · Independent data analysis tool</footer></main>
 <script>
@@ -148,7 +161,41 @@ if($("betMode").value!=="trifecta"){
  }
 }
 $("tickets").innerHTML=out}
+function renderDailyBudget(){
+ const today=new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Asia/Tokyo",
+  year:"numeric",month:"2-digit",day:"2-digit"
+ }).format(new Date());
 
-async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
+ const candidates=recs.filter(r=>
+  String(r.date||r.race_date||"").slice(0,10)===today &&
+  grade(r)==="候補A・B"
+ ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score));
+
+ const selected=candidates.slice(0,5);
+ const count=selected.length;
+ const perRace=count===5?2000:2500;
+ const allocated=count*perRace;
+ const remaining=10000-allocated;
+
+ $("dailyAllocated").textContent=yen(allocated);
+ $("dailyRemaining").textContent=yen(remaining);
+ $("dailyRaceCount").textContent=count+"レース";
+
+ $("dailyBudgetMessage").innerHTML=
+  count===0
+  ?"<b>精算推奨</b>：本日の候補はありません。予算は温存してください。"
+  :remaining>0
+  ?"<b>精算推奨</b>：残額は追加購入に回さず、手元に残してください。"
+  :"本日の予算配分上限に達しています。追加購入はしないでください。";
+
+ $("dailyBudgetList").innerHTML=count
+  ?"<h3>本日の候補と推奨配分</h3><table><thead><tr><th>レース</th><th>スコア</th><th>配分額</th></tr></thead><tbody>"+
+   selected.map(r=>"<tr><td>"+raceName(r)+"</td><td>"+n(r.boat6_score).toFixed(1)+"</td><td>"+yen(perRace)+"</td></tr>").join("")+
+   "</tbody></table>"
+  :"<p class='small'>本日のA・B候補レースはありません。</p>";
+}
+async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect();renderDailyBudget()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
 $("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";renderSelect()});["raceSelect","budget","partners","betMode","displayMode","positionMix"].forEach(id=>$(id).addEventListener("change",renderRace));$("refresh").addEventListener("click",load);load();
+  
 </script></body></html>  
