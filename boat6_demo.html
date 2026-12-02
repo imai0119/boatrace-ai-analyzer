@@ -202,14 +202,18 @@ function renderDailyBudget(){
   grade(r)==="候補A・B"
  ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score));
 
- const selected=candidates.slice(0,5);
- const count=selected.length;
- const personalBudget=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
- const basePart=count?Math.min(2500,Math.floor(Math.min(personalBudget,10000)/count/100)*100):0;
- const extraPart=count?Math.floor(Math.max(0,personalBudget-10000)/count/100)*100:0;
- const perRace=basePart+extraPart;
+ const personalBudget=Math.min(10000,
+  Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100)
+ );
+
+ const count=Math.min(candidates.length,Math.floor(personalBudget/2000));
+ const selected=candidates.slice(0,count);
+ const perRace=count
+  ?Math.floor(Math.min(2500,personalBudget/count)/100)*100
+  :0;
+
  const allocated=count*perRace;
- const remaining=Math.max(0,personalBudget-allocated);
+ const remaining=personalBudget-allocated;
 
  $("dailyAllocated").textContent=yen(allocated);
  $("dailyRemaining").textContent=yen(remaining);
@@ -217,18 +221,16 @@ function renderDailyBudget(){
 
  $("dailyBudgetMessage").innerHTML=
  count===0
- ?"<b>推奨：</b>本日の候補はありません。予算は温存してください。"
- :personalBudget>10000
- ?"個人用予算で配分しています。推奨上限10,000円を超えています。"
+ ?"<b>推奨：</b>対象レースがありません。予算は温存してください。"
  :remaining>0
- ?"<b>推奨：</b>未配分額は無理に使わず、手元に残してください。"
+ ?"未配分額は無理に使わず、手元に残してください。"
  :"推奨上限内で配分しています。";
 
  $("dailyBudgetList").innerHTML=count
   ?"<h3>本日の候補と推奨配分</h3><table><thead><tr><th>レース</th><th>スコア</th><th>配分額</th></tr></thead><tbody>"+
    selected.map(r=>"<tr><td>"+raceName(r)+"</td><td>"+n(r.boat6_score).toFixed(1)+"</td><td>"+yen(perRace)+"</td></tr>").join("")+
    "</tbody></table>"
-  :"<p class='small'>本日のA・B候補レースはありません。</p>";
+  :"<p class='small'>予算または本日のA・B候補が不足しています。</p>";
 }
 async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect();renderDailyBudget()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
 $("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";renderSelect()});["raceSelect","budget","partners","betMode","displayMode","positionMix"].forEach(id=>$(id).addEventListener("change",renderRace));$("refresh").addEventListener("click",load);load();
