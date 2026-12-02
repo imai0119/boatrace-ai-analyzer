@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01T20:21:37.978511+09:00",
-  "files_read": 3,
+  "generated_at": "2026-12-02T09:26:05.406527+09:00",
+  "files_read": 4,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 331,
+  "total_starts": 334,
   "overall": {
-    "starts": 331,
+    "starts": 334,
     "win_count": 4,
     "top2_count": 26,
     "top3_count": 91,
-    "win_rate": 1.21,
-    "top2_rate": 7.85,
-    "top3_rate": 27.49
+    "win_rate": 1.2,
+    "top2_rate": 7.78,
+    "top3_rate": 27.25
   },
   "by_venue": [
     {
@@ -176,23 +176,23 @@
     },
     {
       "venue": "芦屋",
-      "starts": 12,
+      "starts": 13,
       "win_count": 0,
       "top2_count": 0,
       "top3_count": 2,
       "win_rate": 0.0,
       "top2_rate": 0.0,
-      "top3_rate": 16.67
+      "top3_rate": 15.38
     },
     {
       "venue": "鳴門",
-      "starts": 32,
+      "starts": 34,
       "win_count": 0,
       "top2_count": 1,
       "top3_count": 5,
       "win_rate": 0.0,
-      "top2_rate": 3.12,
-      "top3_rate": 15.62
+      "top2_rate": 2.94,
+      "top3_rate": 14.71
     },
     {
       "venue": "びわこ",
@@ -225,13 +225,13 @@
       "top3_rate": 100.0
     },
     "4": {
-      "starts": 4,
+      "starts": 5,
       "win_count": 0,
       "top2_count": 1,
       "top3_count": 3,
       "win_rate": 0.0,
-      "top2_rate": 25.0,
-      "top3_rate": 75.0
+      "top2_rate": 20.0,
+      "top3_rate": 60.0
     },
     "5": {
       "starts": 21,
@@ -243,13 +243,13 @@
       "top3_rate": 57.14
     },
     "6": {
-      "starts": 300,
+      "starts": 302,
       "win_count": 2,
       "top2_count": 17,
       "top3_count": 75,
-      "win_rate": 0.67,
-      "top2_rate": 5.67,
-      "top3_rate": 25.0
+      "win_rate": 0.66,
+      "top2_rate": 5.63,
+      "top3_rate": 24.83
     }
   },
   "records": [
@@ -4224,16 +4224,52 @@
       "racer_number": 5066,
       "racer_name": "鈴木 孝明",
       "source_file": "20261201.json"
+    },
+    {
+      "date": "2026-12-02",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 6,
+      "racer_number": 5477,
+      "racer_name": "中井 海仁",
+      "source_file": "20261202.json"
+    },
+    {
+      "date": "2026-12-02",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 2,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 4,
+      "racer_number": 4789,
+      "racer_name": "古賀 智之",
+      "source_file": "20261202.json"
+    },
+    {
+      "date": "2026-12-02",
+      "stadium_number": 21,
+      "venue": "芦屋",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 4,
+      "place_number": 6,
+      "racer_number": 4151,
+      "racer_name": "下河 誉史",
+      "source_file": "20261202.json"
     }
   ],
   "errors": [],
   "diagnostics": {
-    "races_found": 456,
-    "results_found": 456,
-    "result_racers_found": 456,
-    "boat6_found": 456,
-    "valid_places": 331,
-    "excluded_places": 125
+    "races_found": 600,
+    "results_found": 600,
+    "result_racers_found": 600,
+    "boat6_found": 600,
+    "valid_places": 334,
+    "excluded_places": 266
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
