@@ -94,7 +94,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
     <input id="personalDailyBudget" type="number" min="0" step="100" value="10000">
   </div>
 </div>
-<p class="small">推奨上限は10,000円です。個人用予算は任意に設定できます。超過時は確認画面を表示します。</p><div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
+<p class="small">推奨上限は10,000円です。個人用予算は任意に設定できます。超過時は確認画面を表示します。</p>
+<button id="markMiss" type="button">不的中を記録して守りの配分に切り替える</button>
+<p id="lossProtectionStatus" class="small">現在：通常配分モード</p>
+<div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
 本日の予算を計算中…
 </div>
 <div id="dailyBudgetList"></div>
