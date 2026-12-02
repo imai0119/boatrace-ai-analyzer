@@ -74,6 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>🏁 BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
 <section class="panel"><h2>分析サマリー</h2><div class="stats"><div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
 <section class="panel"><h2>レース・買い目設定</h2><div class="controls">
+<div><label for="targetDate">対象日付</label><input id="targetDate" type="date"></div>
 <div><label>判定</label><select id="gradeFilter"><option value="all">すべて</option><option value="candidate">候補 A・B</option><option value="cautious">慎重候補 C</option><option value="skip">見送り</option></select></div>
 <div><label>対象レース</label><select id="raceSelect"><option value="">レースを選択</option></select></div>
 <label>このレースの自動配分額</label><input id="budget" type="number" value="0" readonly aria-readonly="true">
