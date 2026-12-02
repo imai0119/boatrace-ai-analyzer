@@ -224,6 +224,16 @@ $("tickets").innerHTML=out}
 function renderDailyBudget(){
  const p=dailyBudgetPlan();
 
+ $("lossProtectionStatus").textContent=
+  lossProtectionActive
+  ?"現在：守りの配分モード（強制停止ライン適用中）"
+  :"現在：通常配分モード";
+
+ $("markMiss").textContent=
+  lossProtectionActive
+  ?"通常配分モードに戻す（開発テスト用）"
+  :"不的中を記録して守りの配分に切り替える";
+
  $("dailyAllocated").textContent=yen(p.allocated);
  $("dailyRemaining").textContent=yen(p.remaining);
  $("dailyRaceCount").textContent=p.count+"レース";
@@ -260,19 +270,27 @@ $("personalDailyBudget").addEventListener("change",()=>{
  renderRace();
 });
 
+
 $("markMiss").addEventListener("click",()=>{
- if(lossProtectionActive)return;
+ const nextMode=!lossProtectionActive;
 
- if(!window.confirm("不的中を記録して、今日の残りのレースを守りの配分に切り替えますか？"))return;
+ const message=nextMode
+  ?"守りの配分モードに切り替えますか？"
+  :"開発テスト用に通常配分モードへ戻しますか？";
 
- lossProtectionActive=true;
- localStorage.setItem("boat6LossProtectionDate",tokyoDateKey());
+ if(!window.confirm(message))return;
+
+ lossProtectionActive=nextMode;
+
+ if(lossProtectionActive){
+  localStorage.setItem("boat6LossProtectionDate",tokyoDateKey());
+ }else{
+  localStorage.removeItem("boat6LossProtectionDate");
+ }
 
  renderDailyBudget();
  renderRace();
-
- $("lossProtectionStatus").textContent=
-  "現在：守りの配分モード（強制停止ライン適用中）";
 });
+
 
 </script></body></html>  
