@@ -260,4 +260,19 @@ $("personalDailyBudget").addEventListener("change",()=>{
  renderRace();
 });
 
+$("markMiss").addEventListener("click",()=>{
+ if(lossProtectionActive)return;
+
+ if(!window.confirm("不的中を記録して、今日の残りのレースを守りの配分に切り替えますか？"))return;
+
+ lossProtectionActive=true;
+ localStorage.setItem("boat6LossProtectionDate",tokyoDateKey());
+
+ renderDailyBudget();
+ renderRace();
+
+ $("lossProtectionStatus").textContent=
+  "現在：守りの配分モード（強制停止ライン適用中）";
+});
+
 </script></body></html>  
