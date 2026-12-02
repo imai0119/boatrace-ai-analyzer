@@ -227,5 +227,22 @@ function renderDailyBudget(){
 
 async function load(){$("updated").textContent="データ読込中…";try{let[a,b]=await Promise.all([fetch("./data/boat6_recommendations.json",{cache:"no-store"}),fetch("./data/boat6_analysis.json",{cache:"no-store"})]);if(!a.ok)throw Error("boat6_recommendations.json が読み込めません");let p=await a.json();analysis=b.ok?await b.json():{};recs=Array.isArray(p.recommendations)?p.recommendations:[];$("raceCount").textContent=recs.length;$("aCount").textContent=recs.filter(r=>grade(r)==="候補A・B").length;$("cCount").textContent=recs.filter(r=>grade(r)==="慎重候補C").length;let rate=analysis.overall?.top3_rate;$("top3Rate").textContent=rate==null?"—":n(rate).toFixed(2)+"%";$("updated").textContent=`更新：${p.generated_at||"日時不明"} ／ 元データ：${p.source_files??"—"}ファイル`;renderSelect();renderDailyBudget()}catch(e){$("updated").textContent="読込エラー："+e.message;$("raceInfo").textContent="JSONファイルの配置と形式を確認してください。"}}
 $("gradeFilter").addEventListener("change",()=>{$("raceSelect").value="";renderSelect()});["raceSelect","budget","partners","betMode","displayMode","positionMix"].forEach(id=>$(id).addEventListener("change",renderRace));$("refresh").addEventListener("click",load);load();
-$("personalDailyBudget").addEventListener("change",()=>{const v=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);if(v>10000&&!window.confirm("推奨上限10,000円を超えています。個人用予算としてこの金額で配分してよろしいですか？")){$("personalDailyBudget").value="10000"}renderDailyBudget()});  
+
+let acceptedDailyBudget=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
+
+$("personalDailyBudget").addEventListener("change",()=>{
+ const v=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
+
+ if(v>10000&&!window.confirm(
+  "推奨予算10,000円を超えています。個人用予算としてこの金額で配分してよろしいですか？"
+ )){
+  $("personalDailyBudget").value=String(acceptedDailyBudget);
+  return;
+ }
+
+ acceptedDailyBudget=v;
+ renderDailyBudget();
+ renderRace();
+});
+
 </script></body></html>  
