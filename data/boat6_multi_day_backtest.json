@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T10:04:29.607271+09:00",
+  "generated_at": "2026-12-02T11:22:16.648622+09:00",
   "history_files": 10,
   "unique_recommendation_races": 600,
   "matched_races": 334,
@@ -95,6 +95,196 @@
         "payout_yen": 61950,
         "net_yen": -18150,
         "roi_percent": 77.34
+      }
+    }
+  },
+  "partner_analysis": {
+    "4": {
+      "races": 142,
+      "hits": 20,
+      "cost_yen": 14200,
+      "payout_yen": 14000,
+      "hit_rate_percent": 14.08,
+      "net_yen": -200,
+      "roi_percent": 98.59
+    },
+    "3": {
+      "races": 142,
+      "hits": 20,
+      "cost_yen": 14200,
+      "payout_yen": 7930,
+      "hit_rate_percent": 14.08,
+      "net_yen": -6270,
+      "roi_percent": 55.85
+    },
+    "2": {
+      "races": 171,
+      "hits": 25,
+      "cost_yen": 17100,
+      "payout_yen": 11990,
+      "hit_rate_percent": 14.62,
+      "net_yen": -5110,
+      "roi_percent": 70.12
+    },
+    "5": {
+      "races": 136,
+      "hits": 19,
+      "cost_yen": 13600,
+      "payout_yen": 11300,
+      "hit_rate_percent": 13.97,
+      "net_yen": -2300,
+      "roi_percent": 83.09
+    },
+    "1": {
+      "races": 210,
+      "hits": 37,
+      "cost_yen": 21000,
+      "payout_yen": 16730,
+      "hit_rate_percent": 17.62,
+      "net_yen": -4270,
+      "roi_percent": 79.67
+    }
+  },
+  "partner_analysis_by_group": {
+    "候補": {
+      "4": {
+        "races": 31,
+        "hits": 4,
+        "cost_yen": 3100,
+        "payout_yen": 1960,
+        "hit_rate_percent": 12.9,
+        "net_yen": -1140,
+        "roi_percent": 63.23
+      },
+      "3": {
+        "races": 29,
+        "hits": 9,
+        "cost_yen": 2900,
+        "payout_yen": 2440,
+        "hit_rate_percent": 31.03,
+        "net_yen": -460,
+        "roi_percent": 84.14
+      },
+      "2": {
+        "races": 39,
+        "hits": 16,
+        "cost_yen": 3900,
+        "payout_yen": 5290,
+        "hit_rate_percent": 41.03,
+        "net_yen": 1390,
+        "roi_percent": 135.64
+      },
+      "5": {
+        "races": 37,
+        "hits": 13,
+        "cost_yen": 3700,
+        "payout_yen": 8120,
+        "hit_rate_percent": 35.14,
+        "net_yen": 4420,
+        "roi_percent": 219.46
+      },
+      "1": {
+        "races": 43,
+        "hits": 13,
+        "cost_yen": 4300,
+        "payout_yen": 3750,
+        "hit_rate_percent": 30.23,
+        "net_yen": -550,
+        "roi_percent": 87.21
+      }
+    },
+    "慎重候補": {
+      "5": {
+        "races": 15,
+        "hits": 1,
+        "cost_yen": 1500,
+        "payout_yen": 400,
+        "hit_rate_percent": 6.67,
+        "net_yen": -1100,
+        "roi_percent": 26.67
+      },
+      "4": {
+        "races": 22,
+        "hits": 5,
+        "cost_yen": 2200,
+        "payout_yen": 3300,
+        "hit_rate_percent": 22.73,
+        "net_yen": 1100,
+        "roi_percent": 150.0
+      },
+      "2": {
+        "races": 25,
+        "hits": 4,
+        "cost_yen": 2500,
+        "payout_yen": 1080,
+        "hit_rate_percent": 16.0,
+        "net_yen": -1420,
+        "roi_percent": 43.2
+      },
+      "1": {
+        "races": 31,
+        "hits": 4,
+        "cost_yen": 3100,
+        "payout_yen": 750,
+        "hit_rate_percent": 12.9,
+        "net_yen": -2350,
+        "roi_percent": 24.19
+      },
+      "3": {
+        "races": 24,
+        "hits": 3,
+        "cost_yen": 2400,
+        "payout_yen": 990,
+        "hit_rate_percent": 12.5,
+        "net_yen": -1410,
+        "roi_percent": 41.25
+      }
+    },
+    "見送り": {
+      "5": {
+        "races": 84,
+        "hits": 5,
+        "cost_yen": 8400,
+        "payout_yen": 2780,
+        "hit_rate_percent": 5.95,
+        "net_yen": -5620,
+        "roi_percent": 33.1
+      },
+      "4": {
+        "races": 89,
+        "hits": 11,
+        "cost_yen": 8900,
+        "payout_yen": 8740,
+        "hit_rate_percent": 12.36,
+        "net_yen": -160,
+        "roi_percent": 98.2
+      },
+      "3": {
+        "races": 89,
+        "hits": 8,
+        "cost_yen": 8900,
+        "payout_yen": 4500,
+        "hit_rate_percent": 8.99,
+        "net_yen": -4400,
+        "roi_percent": 50.56
+      },
+      "1": {
+        "races": 136,
+        "hits": 20,
+        "cost_yen": 13600,
+        "payout_yen": 12230,
+        "hit_rate_percent": 14.71,
+        "net_yen": -1370,
+        "roi_percent": 89.93
+      },
+      "2": {
+        "races": 107,
+        "hits": 5,
+        "cost_yen": 10700,
+        "payout_yen": 5620,
+        "hit_rate_percent": 4.67,
+        "net_yen": -5080,
+        "roi_percent": 52.52
       }
     }
   },
@@ -197,7 +387,8 @@
     "実際の購入履歴ではなく仮想検証です。",
     "同一レースは最初に保存された判定を採用します。",
     "履歴保存前の過去判定は復元できません。",
-    "複勝は6号艇100円、拡連複は6号艇絡み5点各100円の想定です。",
+    "複勝は6号艇100円、拡連複は相手上位3艇まで各100円の想定です。",
+    "相手艇別分析は、そのレースで選定された相手艇のみを各100円で集計します。",
     "結果がないレースは集計対象外です。",
     "6号艇の着順を集計し、6コース進入とは区別します。"
   ]
