@@ -160,9 +160,9 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
     max-width:none !important;
   }
 
-  .controls:has(#targetDate)>div:nth-child(3){
-    grid-column:1 / -1 !important;
-  }
+  .controls:has(#targetDate)>div:nth-child(-n+3){
+  grid-column:1 / -1 !important;
+}
 
   .controls:has(#targetDate) input,
   .controls:has(#targetDate) select{
