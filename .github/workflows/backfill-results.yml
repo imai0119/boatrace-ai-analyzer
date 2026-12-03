@@ -32,12 +32,12 @@ jobs:
           python-version: "3.11"
 
       - name: Backfill historical results
-        run: python scripts/backfill_results.py "${{ inputs.target_date }}"
+        run: python scripts/backfill_results.py ${{ inputs.target_date }}
 
       - name: Save historical data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data/races/${{ inputs.target_date }}.json"
+          git add data/races/*.json
           git diff --cached --quiet || git commit -m "Backfill historical race results"
           git push
