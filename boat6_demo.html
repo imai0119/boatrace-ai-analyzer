@@ -230,8 +230,8 @@ if($("betMode").value!=="place"){
 if($("betMode").value!=="trifecta"){
  let mode=$("betMode").value,skip=grade(r)==="見送り";
  let c=ranked(r).slice(0,3).map(x=>x.boat);
- let pb=mode==="all"?Math.floor(totalBudget*.1/100)*100:Math.floor(totalBudget/3/100)*100;
- let wb=mode==="all"?totalBudget-Math.floor(totalBudget*.7/100)*100-pb:totalBudget-pb;
+ let pb=mode==="all"?100:Math.floor(totalBudget/3/100)*100;
+ let wb=mode==="all"?300:totalBudget-pb;
  let ps=allocate(pb,[1],[1]);
  let ws=allocate(wb,Array(c.length).fill(1),Array(c.length).fill(1));
  out+='<h3>複勝・拡連複</h3>';
