@@ -1,0 +1,43 @@
+
+name: Boat Race Historical Results Backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "取得する日付（YYYYMMDD）"
+        required: true
+        default: "20261130"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shared-data-writes
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Backfill historical results
+        run: python scripts/backfill_results.py "${{ inputs.target_date }}"
+
+      - name: Save historical data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "data/races/${{ inputs.target_date }}.json"
+          git diff --cached --quiet || git commit -m "Backfill historical race results"
+          git push
