@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T00:28:51.705960+09:00",
+  "generated_at": "2026-12-03T15:48:18.712611+09:00",
   "files_read": 5,
   "race_count": 744,
   "boat_number": 6,
@@ -9,44 +9,44 @@
       "races": 744,
       "stake_yen_per_race": 100,
       "total_cost_yen": 74400,
-      "hit_races": 39,
-      "hit_rate_percent": 5.24,
-      "payout_yen": 17290,
-      "net_yen": -57110,
-      "roi_percent": 23.24
+      "hit_races": 47,
+      "hit_rate_percent": 6.32,
+      "payout_yen": 21830,
+      "net_yen": -52570,
+      "roi_percent": 29.34
     },
     "quinella_place": {
       "strategy": "6号艇絡み拡連複5点・各100円",
       "races": 744,
       "stake_yen_per_race": 500,
       "total_cost_yen": 372000,
-      "hit_races": 123,
-      "hit_rate_percent": 16.53,
-      "payout_yen": 144460,
-      "net_yen": -227540,
-      "roi_percent": 38.83
+      "hit_races": 141,
+      "hit_rate_percent": 18.95,
+      "payout_yen": 164720,
+      "net_yen": -207280,
+      "roi_percent": 44.28
     },
     "trifecta": {
       "strategy": "6号艇絡み3連単全60点・各100円",
       "races": 744,
       "stake_yen_per_race": 6000,
       "total_cost_yen": 4464000,
-      "hit_races": 123,
-      "hit_rate_percent": 16.53,
-      "payout_yen": 1226580,
-      "net_yen": -3237420,
-      "roi_percent": 27.48
+      "hit_races": 141,
+      "hit_rate_percent": 18.95,
+      "payout_yen": 1494760,
+      "net_yen": -2969240,
+      "roi_percent": 33.48
     },
     "win": {
       "strategy": "6号艇単勝・毎レース100円",
       "races": 744,
       "stake_yen_per_race": 100,
       "total_cost_yen": 74400,
-      "hit_races": 7,
-      "hit_rate_percent": 0.94,
-      "payout_yen": 12730,
-      "net_yen": -61670,
-      "roi_percent": 17.11
+      "hit_races": 8,
+      "hit_rate_percent": 1.08,
+      "payout_yen": 13200,
+      "net_yen": -61200,
+      "roi_percent": 17.74
     }
   },
   "boat6_by_actual_course": {
@@ -57,34 +57,34 @@
       "top3_rate_percent": 100.0
     },
     "2": {
-      "starts": 5,
-      "top2_count": 0,
-      "top3_count": 0,
-      "top3_rate_percent": 0.0
+      "starts": 7,
+      "top2_count": 1,
+      "top3_count": 1,
+      "top3_rate_percent": 14.29
     },
     "3": {
-      "starts": 2,
+      "starts": 1,
       "top2_count": 0,
-      "top3_count": 2,
+      "top3_count": 1,
       "top3_rate_percent": 100.0
     },
     "4": {
-      "starts": 8,
+      "starts": 7,
       "top2_count": 1,
       "top3_count": 3,
-      "top3_rate_percent": 37.5
+      "top3_rate_percent": 42.86
     },
     "5": {
-      "starts": 35,
-      "top2_count": 11,
-      "top3_count": 22,
-      "top3_rate_percent": 62.86
+      "starts": 37,
+      "top2_count": 12,
+      "top3_count": 23,
+      "top3_rate_percent": 62.16
     },
     "6": {
-      "starts": 389,
-      "top2_count": 26,
-      "top3_count": 95,
-      "top3_rate_percent": 24.42
+      "starts": 427,
+      "top2_count": 32,
+      "top3_count": 112,
+      "top3_rate_percent": 26.23
     }
   },
   "errors": [],
