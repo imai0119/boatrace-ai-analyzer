@@ -77,7 +77,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 <div><label for="targetDate">対象日付</label><input id="targetDate" type="date"></div>
 <div><label>判定</label><select id="gradeFilter"><option value="all">すべて</option><option value="candidate">候補 A・B</option><option value="cautious">慎重候補 C</option><option value="skip">見送り</option></select></div>
 <div><label>対象レース</label><select id="raceSelect"><option value="">レースを選択</option></select></div>
-<label>このレースの自動配分額</label><input id="budget" type="number" value="0" readonly aria-readonly="true">
+<div>
+<label for="budget">このレースの自動配分額</label>
+<input id="budget" type="number" value="0" readonly aria-readonly="true">
+</div>
 <div><label>3連単の相手艇数</label><select id="partners"><option value="2" selected>上位2艇（6点）</option><option value="3">上位3艇（18点）</option><option value="4">上位4艇（36点）</option><option value="5">上位5艇（60点）</option></select></div></div>
 <div class="controls" style="margin-top:12px"><div><label>表示する買い方</label><select id="betMode"><option value="all">3連単＋複勝＋拡連複</option><option value="trifecta">3連単のみ</option><option value="place">複勝＋拡連複</option></select></div><div><label>表示形式</label><select id="displayMode"><option value="simple" selected>簡易表示（5艇横並び）</option><option value="detail">詳細表示（買い目一覧）</option></select></div><div><label>3連単の配分</label><select id="positionMix"><option value="203545">1着20%・2着35%・3着45%</option><option value="333334">各位置ほぼ均等</option><option value="453520">1着45%・2着35%・3着20%</option></select></div></div>
 <button id="refresh">データを再読込</button><p class="small">1点100円単位。予算を超える場合は必要金額を表示します。</p></section>
