@@ -70,6 +70,24 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 .simple-total[style*="max-width:50%"] span {
   top: 62% !important;
 }
+/* スマホで対象日付と判定欄の重なりを防止 */
+@media(max-width:649px){
+  .controls:has(#targetDate){
+    grid-template-columns:minmax(0,1fr);
+  }
+  .controls:has(#targetDate) > div{
+    min-width:0;
+    width:100%;
+  }
+  #targetDate,
+  #gradeFilter{
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+}
 </style></head><body><main>
 <header><div class="eyebrow">DATA-BASED BOAT RACE SUPPORT</div><h1>🏁 BOAT RACE AI ANALYZER</h1><div class="muted">6号艇を中心としたデータ分析・買い目検討サポート</div></header>
 <section class="panel"><h2>分析サマリー</h2><div class="stats"><div class="stat"><b id="raceCount">—</b><span>分析対象レース</span></div><div class="stat"><b id="aCount">—</b><span>A・B候補</span></div><div class="stat"><b id="cCount">—</b><span>慎重候補 C</span></div><div class="stat"><b id="top3Rate">—</b><span>6号艇の過去3着内率</span></div></div><p class="small" id="updated">データ読込中…</p></section>
