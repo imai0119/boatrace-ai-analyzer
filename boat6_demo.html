@@ -122,13 +122,13 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 
   .controls:has(#targetDate){
     display:grid !important;
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
     gap:12px !important;
   }
 
   .controls:has(#targetDate)>div{
+    width:100% !important;
     min-width:0 !important;
-    width:auto !important;
     max-width:100% !important;
     box-sizing:border-box !important;
   }
@@ -139,7 +139,6 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 
   .controls:has(#targetDate) input,
   .controls:has(#targetDate) select{
-    display:block;
     width:100% !important;
     min-width:0 !important;
     max-width:100% !important;
