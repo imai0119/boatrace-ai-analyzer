@@ -140,7 +140,7 @@ function filtered(){
 
 
 function dailyBudgetPlan(){
- 
+
  const targetDate=$("targetDate").value;
 
  const candidates=recs.filter(r=>
@@ -148,20 +148,24 @@ function dailyBudgetPlan(){
   grade(r)==="候補A・B"
  ).sort((a,b)=>n(b.boat6_score)-n(a.boat6_score)).slice(0,5);
 
-  const personalBudget=Math.max(0,
+ const personalBudget=Math.max(0,
   Math.floor(n($("personalDailyBudget").value)/100)*100
  );
 
- 
-const stopLine=!lossProtectionActive?0:
- personalBudget<=10000?2500:
- personalBudget<=20000?7500:
- personalBudget<=25000?10000:17500;
-
+ const stopLine=!lossProtectionActive?0:
+  personalBudget<=10000?2500:
+  personalBudget<=19900?10000:
+  personalBudget<30000?12500:17500;
 
  const spendable=Math.max(0,personalBudget-stopLine);
- const count=spendable>=100?Math.min(candidates.length,Math.floor(spendable/100)):0;
- const perRace=count?Math.floor(spendable/count/100)*100:0;
+ const count=spendable>=2000
+  ?Math.min(candidates.length,5,Math.floor(spendable/2000))
+  :0;
+
+ const perRace=count
+  ?Math.floor(Math.min(2500,spendable/count)/100)*100
+  :0;
+
  const selected=candidates.slice(0,count);
 
  return {
