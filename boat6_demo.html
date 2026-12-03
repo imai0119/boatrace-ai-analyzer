@@ -146,24 +146,26 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
   }
 
 }
-/* 日付・判定の重なりを最終修正 */
+/* スマホ表示：レース設定を整列 */
 @media (max-width:649px){
   .controls:has(#targetDate){
-    display:flex !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     gap:12px !important;
   }
 
   .controls:has(#targetDate)>div{
-    flex:1 1 0 !important;
-    width:0 !important;
     min-width:0 !important;
-    max-width:50% !important;
+    width:auto !important;
+    max-width:none !important;
   }
 
-  
+  .controls:has(#targetDate)>div:nth-child(3){
+    grid-column:1 / -1 !important;
+  }
 
-  #targetDate,
-  #gradeFilter{
+  .controls:has(#targetDate) input,
+  .controls:has(#targetDate) select{
     display:block !important;
     width:100% !important;
     min-width:0 !important;
