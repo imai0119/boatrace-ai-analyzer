@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
     <input id="personalDailyBudget" type="number" min="0" step="100" value="10000">
   </div>
 </div>
-<p class="small">推奨上限は10,000円です。個人用予算は任意に設定できます。超過時は確認画面を表示します。</p>
+<p class="small">基本推奨予算は10,000円です、最大推奨上限は30,000円です。個人用予算は任意に設定できます。超過時は確認画面を表示します。</p>
 <button id="markMiss" type="button">不的中を記録して守りの配分に切り替える</button>
 <p id="lossProtectionStatus" class="small">現在：通常配分モード</p>
 <div id="dailyBudgetMessage" class="notice" style="margin-top:14px">
@@ -199,8 +199,47 @@ function renderSelect(){let a=filtered(),s=$("raceSelect"),old=s.value;s.innerHT
 function pairs(a){let z=[];a.forEach((x,i)=>a.forEach((y,j)=>{if(i!==j)z.push([x,y])}));return z}
 function allocate(total,weights,counts){let units=Math.floor(total/100),need=counts.reduce((a,b)=>a+b,0);if(units<need)return null;let out=counts.slice();units-=need;while(units-->0){let k=0,best=-1;weights.forEach((w,i)=>{let q=w/(out[i]+1);if(q>best){best=q;k=i}});out[k]++}return out.map(x=>x*100)}
 function table(rows){return`<table><thead><tr><th>買い目</th><th>金額</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${yen(x[1])}</td></tr>`).join("")}</tbody></table>`}
+function syncBudgetOptions(totalBudget){
+ const mode=$("betMode");
+ const partners=$("partners");
+ const current=mode.value;
+
+ const minAll=1000;
+ const minTrifecta=600;
+ const minPlace=400;
+
+ mode.querySelector('option[value="all"]').disabled=totalBudget<minAll;
+ mode.querySelector('option[value="trifecta"]').disabled=totalBudget<minTrifecta;
+ mode.querySelector('option[value="place"]').disabled=totalBudget<minPlace;
+
+ if(mode.selectedOptions[0].disabled){
+  mode.value=totalBudget>=minTrifecta?"trifecta":
+   totalBudget>=minPlace?"place":"all";
+ }
+
+ let maxPartners=2;
+
+ if(mode.value==="all"){
+  maxPartners=totalBudget>=2200?3:2;
+ }else if(mode.value==="trifecta"){
+  maxPartners=totalBudget>=1800?3:2;
+ }else{
+  partners.disabled=true;
+ }
+
+ if(mode.value!=="place"){
+  partners.disabled=false;
+  Array.from(partners.options).forEach(o=>{
+   o.disabled=Number(o.value)>maxPartners;
+  });
+
+  if(Number(partners.value)>maxPartners){
+   partners.value=String(maxPartners);
+  }
+ }
+}
 function renderRace(){let r=filtered()[Number($("raceSelect").value)];if(!r)return;let course=r.boat6_course_number??"未確認";$("raceInfo").innerHTML=`<b>${raceName(r)}</b> <span class="grade">${grade(r)}</span><p class="small">6号艇の想定進入コース：${course}コース ／ スコア：${n(r.boat6_score).toFixed(2)} ／ 6艇内順位：${r.boat6_rank_among_six??"—"}位</p><div class="notice">「6号艇」は艇番です。進入コースとは別の情報です。スコアは的中確率ではありません。</div>`;
-let out="",dailyBudget=dailyBudgetForRace(r),totalBudget=dailyBudget===null?Math.max(0,Math.floor(n($("budget").value)/100)*100):dailyBudget;if(dailyBudget!==null)$("budget").value=String(dailyBudget);let budget=$("betMode").value==="all"?Math.max(0,Math.floor((totalBudget-400)/100)*100):totalBudget,triActual=0;
+let out="",dailyBudget=dailyBudgetForRace(r),totalBudget=dailyBudget===null?Math.max(0,Math.floor(n($("budget").value)/100)*100):dailyBudget;if(dailyBudget!==null)$("budget").value=String(dailyBudget);syncBudgetOptions(totalBudget);let budget=$("betMode").value==="all"?Math.max(0,Math.floor((totalBudget-400)/100)*100):totalBudget,triActual=0;
 if($("betMode").value!=="place"){
  let maxPartners=budget>=1800?3:2;
 let ps=ranked(r).slice(0,Math.min(n($("partners").value),maxPartners)).map(x=>x.boat),pp=pairs(ps),gs=[{name:"6号艇が1着固定",short:"1着固定",bets:pp.map(p=>[6,...p]),fixed:1},{name:"6号艇が2着固定",short:"2着固定",bets:pp.map(p=>[p[0],6,p[1]]),fixed:2},{name:"6号艇が3着固定",short:"3着固定",bets:pp.map(p=>[...p,6]),fixed:3}],w=$("positionMix").value==="333334"?[1,1,1]:$("positionMix").value==="453520"?[45,35,20]:[20,35,45];
@@ -329,6 +368,9 @@ function updateRaceFilters(){
 $("targetDate").addEventListener("change",updateRaceFilters);
 $("gradeFilter").addEventListener("change",updateRaceFilters);
 $("raceSelect").addEventListener("change",renderRace);
+["betMode","partners","displayMode","positionMix"].forEach(id=>{
+ $(id).addEventListener("change",renderRace);
+});
 let acceptedDailyBudget=Math.max(0,Math.floor(n($("personalDailyBudget").value)/100)*100);
 
 $("personalDailyBudget").addEventListener("change",()=>{
