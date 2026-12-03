@@ -230,7 +230,7 @@ let ps=ranked(r).slice(0,Math.min(n($("partners").value),maxPartners)).map(x=>x.
 }
 if($("betMode").value!=="trifecta"){
  let mode=$("betMode").value,skip=grade(r)==="見送り";
- let c=ranked(r).slice(0,3).map(x=>x.boat);
+ let c=ranked(r).slice(0,$("betMode").value==="all"?(budget>=1800?3:2):3).map(x=>x.boat);
  let pb=mode==="all"?100:Math.floor(totalBudget/3/100)*100;
  let wb=mode==="all"?300:totalBudget-pb;
  let ps=allocate(pb,[1],[1]);
