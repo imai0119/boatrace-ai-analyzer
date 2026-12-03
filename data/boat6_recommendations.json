@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T09:43:34.796860+09:00",
+  "generated_at": "2026-12-03T15:27:38.415368+09:00",
   "source_files": 5,
   "races_scored": 744,
-  "candidate_count": 160,
-  "cautious_candidate_count": 114,
-  "skip_count": 470,
+  "candidate_count": 157,
+  "cautious_candidate_count": 112,
+  "skip_count": 475,
   "method": "各レース内で6艇を比較する相対スコア。全国/当地/モーター/ボート3連対率、平均ST、展示タイムを重み付け。",
   "important_limitations": [
     "スコアは的中確率ではなく、過去データで学習・校正されていない暫定ランキングです。",
@@ -37220,30 +37220,30 @@
       "race_number": 1,
       "title": "ステラアートカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 36.5,
+      "boat6_course_number": 6,
+      "boat6_score": 34.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 67.1
+          "boat": 4,
+          "score": 71.0
         },
         {
-          "boat": 4,
-          "score": 65.9
+          "boat": 5,
+          "score": 63.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 67.1,
+          "boat": 4,
+          "score": 71.0,
           "rank": 1
         },
         {
-          "boat": 4,
-          "score": 65.9,
+          "boat": 5,
+          "score": 63.0,
           "rank": 2
         },
         {
@@ -37253,17 +37253,17 @@
         },
         {
           "boat": 2,
-          "score": 42.4,
+          "score": 48.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 36.5,
+          "score": 34.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 28.2,
+          "score": 24.0,
           "rank": 6
         }
       ],
@@ -37273,7 +37273,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37282,50 +37282,50 @@
       "race_number": 2,
       "title": "ステラアートカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 65.9,
+      "boat6_course_number": 6,
+      "boat6_score": 56.0,
       "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
-          "boat": 3,
-          "score": 70.6
+          "boat": 2,
+          "score": 69.0
         },
         {
-          "boat": 2,
-          "score": 67.1
+          "boat": 3,
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 70.6,
+          "boat": 2,
+          "score": 69.0,
           "rank": 1
         },
         {
-          "boat": 2,
-          "score": 67.1,
+          "boat": 3,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 65.9,
+          "score": 56.0,
           "rank": 3
         },
         {
           "boat": 1,
-          "score": 34.1,
+          "score": 44.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 31.8,
+          "boat": 4,
+          "score": 35.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 30.6,
+          "boat": 5,
+          "score": 30.0,
           "rank": 6
         }
       ],
@@ -37335,7 +37335,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37344,40 +37344,40 @@
       "race_number": 3,
       "title": "ステラアートカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 62.4,
-      "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "boat6_course_number": 6,
+      "boat6_score": 53.0,
+      "boat6_rank_among_six": 4,
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 78.8
+          "score": 82.0
         },
         {
           "boat": 2,
-          "score": 56.5
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 78.8,
+          "score": 82.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 62.4,
+          "boat": 2,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 56.5,
+          "boat": 1,
+          "score": 55.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 50.6,
+          "boat": 6,
+          "score": 53.0,
           "rank": 4
         },
         {
@@ -37387,7 +37387,7 @@
         },
         {
           "boat": 5,
-          "score": 11.8,
+          "score": 13.0,
           "rank": 6
         }
       ],
@@ -37397,7 +37397,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37406,50 +37406,50 @@
       "race_number": 4,
       "title": "ステラアートカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 23.5,
+      "boat6_course_number": 6,
+      "boat6_score": 26.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 81.2
+          "score": 81.0
         },
         {
           "boat": 1,
-          "score": 69.4
+          "score": 74.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 81.2,
+          "score": 81.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 69.4,
+          "score": 74.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 61.2,
+          "score": 55.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 42.4,
+          "score": 45.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 23.5,
+          "score": 26.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 22.4,
+          "score": 19.0,
           "rank": 6
         }
       ],
@@ -37459,7 +37459,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37468,102 +37468,40 @@
       "race_number": 5,
       "title": "ステラアートカップ",
       "subtitle": "ウインウイン5",
-      "boat6_course_number": null,
-      "boat6_score": 32.9,
-      "boat6_rank_among_six": 6,
-      "decision": "見送り",
-      "grade": "見送り",
-      "partner_candidates": [
-        {
-          "boat": 4,
-          "score": 68.2
-        },
-        {
-          "boat": 5,
-          "score": 60.0
-        }
-      ],
-      "ranked_boats": [
-        {
-          "boat": 4,
-          "score": 68.2,
-          "rank": 1
-        },
-        {
-          "boat": 5,
-          "score": 60.0,
-          "rank": 2
-        },
-        {
-          "boat": 1,
-          "score": 54.1,
-          "rank": 3
-        },
-        {
-          "boat": 2,
-          "score": 45.9,
-          "rank": 4
-        },
-        {
-          "boat": 3,
-          "score": 38.8,
-          "rank": 5
-        },
-        {
-          "boat": 6,
-          "score": 32.9,
-          "rank": 6
-        }
-      ],
-      "metric_coverage": {
-        "national_top_3_percent": 6,
-        "local_top_3_percent": 6,
-        "motor_top_3_percent": 6,
-        "boat_top_3_percent": 6,
-        "average_start_timing": 6,
-        "exhibition_time": 0
-      }
-    },
-    {
-      "date": "2026-12-03",
-      "stadium_number": 2,
-      "race_number": 6,
-      "title": "ステラアートカップ",
-      "subtitle": "予選",
-      "boat6_course_number": null,
+      "boat6_course_number": 6,
       "boat6_score": 40.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 3,
-          "score": 95.3
+          "boat": 1,
+          "score": 61.0
         },
         {
-          "boat": 5,
-          "score": 50.6
+          "boat": 4,
+          "score": 61.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 95.3,
+          "boat": 1,
+          "score": 61.0,
           "rank": 1
         },
         {
-          "boat": 5,
-          "score": 50.6,
+          "boat": 4,
+          "score": 61.0,
           "rank": 2
         },
         {
-          "boat": 1,
-          "score": 44.7,
+          "boat": 5,
+          "score": 57.0,
           "rank": 3
         },
         {
-          "boat": 2,
-          "score": 43.5,
+          "boat": 3,
+          "score": 42.0,
           "rank": 4
         },
         {
@@ -37572,8 +37510,8 @@
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 25.9,
+          "boat": 2,
+          "score": 39.0,
           "rank": 6
         }
       ],
@@ -37583,7 +37521,69 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "stadium_number": 2,
+      "race_number": 6,
+      "title": "ステラアートカップ",
+      "subtitle": "予選",
+      "boat6_course_number": 6,
+      "boat6_score": 34.0,
+      "boat6_rank_among_six": 5,
+      "decision": "見送り",
+      "grade": "見送り",
+      "partner_candidates": [
+        {
+          "boat": 3,
+          "score": 93.0
+        },
+        {
+          "boat": 1,
+          "score": 53.0
+        }
+      ],
+      "ranked_boats": [
+        {
+          "boat": 3,
+          "score": 93.0,
+          "rank": 1
+        },
+        {
+          "boat": 1,
+          "score": 53.0,
+          "rank": 2
+        },
+        {
+          "boat": 2,
+          "score": 46.0,
+          "rank": 3
+        },
+        {
+          "boat": 5,
+          "score": 46.0,
+          "rank": 4
+        },
+        {
+          "boat": 6,
+          "score": 34.0,
+          "rank": 5
+        },
+        {
+          "boat": 4,
+          "score": 28.0,
+          "rank": 6
+        }
+      ],
+      "metric_coverage": {
+        "national_top_3_percent": 6,
+        "local_top_3_percent": 6,
+        "motor_top_3_percent": 6,
+        "boat_top_3_percent": 6,
+        "average_start_timing": 6,
+        "exhibition_time": 6
       }
     },
     {
@@ -37592,50 +37592,50 @@
       "race_number": 7,
       "title": "ステラアートカップ",
       "subtitle": "ウインウイン7",
-      "boat6_course_number": null,
-      "boat6_score": 55.3,
-      "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "boat6_course_number": 6,
+      "boat6_score": 53.0,
+      "boat6_rank_among_six": 4,
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 2,
-          "score": 77.6
+          "boat": 4,
+          "score": 77.0
         },
         {
-          "boat": 4,
-          "score": 76.5
+          "boat": 2,
+          "score": 69.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 2,
-          "score": 77.6,
+          "boat": 4,
+          "score": 77.0,
           "rank": 1
         },
         {
-          "boat": 4,
-          "score": 76.5,
+          "boat": 2,
+          "score": 69.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 55.3,
+          "boat": 1,
+          "score": 56.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 48.2,
+          "boat": 6,
+          "score": 53.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 23.5,
+          "boat": 3,
+          "score": 25.0,
           "rank": 5
         },
         {
-          "boat": 3,
-          "score": 18.8,
+          "boat": 5,
+          "score": 20.0,
           "rank": 6
         }
       ],
@@ -37645,7 +37645,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37654,50 +37654,50 @@
       "race_number": 8,
       "title": "ステラアートカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 74.1,
+      "boat6_course_number": 6,
+      "boat6_score": 75.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
-      "grade": "B",
+      "grade": "A",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 69.4
+          "score": 65.0
         },
         {
-          "boat": 2,
-          "score": 55.3
+          "boat": 1,
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 74.1,
+          "score": 75.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 69.4,
+          "score": 65.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 55.3,
+          "boat": 1,
+          "score": 57.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 49.4,
+          "boat": 2,
+          "score": 50.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 25.9,
+          "boat": 4,
+          "score": 31.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 25.9,
+          "boat": 3,
+          "score": 22.0,
           "rank": 6
         }
       ],
@@ -37707,7 +37707,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37716,50 +37716,50 @@
       "race_number": 9,
       "title": "ステラアートカップ",
       "subtitle": "戸田特賞",
-      "boat6_course_number": null,
-      "boat6_score": 58.8,
-      "boat6_rank_among_six": 2,
+      "boat6_course_number": 6,
+      "boat6_score": 53.0,
+      "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 78.8
+          "score": 82.0
         },
         {
           "boat": 2,
-          "score": 52.9
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 78.8,
+          "score": 82.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 58.8,
+          "boat": 2,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 52.9,
+          "boat": 6,
+          "score": 53.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 51.8,
+          "boat": 5,
+          "score": 52.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 50.6,
+          "boat": 3,
+          "score": 50.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 7.1,
+          "score": 6.0,
           "rank": 6
         }
       ],
@@ -37769,7 +37769,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37778,50 +37778,50 @@
       "race_number": 10,
       "title": "ステラアートカップ",
       "subtitle": "戸田特賞",
-      "boat6_course_number": null,
-      "boat6_score": 35.3,
+      "boat6_course_number": 6,
+      "boat6_score": 45.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 74.1
+          "score": 72.0
         },
         {
           "boat": 5,
-          "score": 67.1
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 74.1,
+          "score": 72.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 67.1,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 49.4,
+          "boat": 2,
+          "score": 51.0,
           "rank": 3
         },
         {
-          "boat": 2,
-          "score": 45.9,
+          "boat": 4,
+          "score": 48.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 35.3,
+          "score": 45.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 28.2,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -37831,7 +37831,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37840,50 +37840,50 @@
       "race_number": 11,
       "title": "ステラアートカップ",
       "subtitle": "記者選抜戦",
-      "boat6_course_number": null,
-      "boat6_score": 68.2,
+      "boat6_course_number": 6,
+      "boat6_score": 64.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 85.9
+          "score": 85.0
         },
         {
           "boat": 3,
-          "score": 48.2
+          "score": 41.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 85.9,
+          "score": 85.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 68.2,
+          "score": 64.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 48.2,
+          "score": 41.0,
           "rank": 3
         },
         {
-          "boat": 5,
-          "score": 41.2,
+          "boat": 4,
+          "score": 39.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 35.3,
+          "boat": 5,
+          "score": 38.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 21.2,
+          "score": 33.0,
           "rank": 6
         }
       ],
@@ -37893,7 +37893,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -37971,38 +37971,38 @@
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 3,
-          "score": 75.3
+          "boat": 5,
+          "score": 72.2
         },
         {
-          "boat": 5,
-          "score": 71.8
+          "boat": 3,
+          "score": 67.8
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 75.3,
+          "boat": 5,
+          "score": 72.2,
           "rank": 1
         },
         {
-          "boat": 5,
-          "score": 71.8,
+          "boat": 3,
+          "score": 67.8,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 55.3,
+          "score": 62.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 47.1,
+          "score": 47.5,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 32.9,
+          "score": 28.0,
           "rank": 5
         },
         {
@@ -38017,7 +38017,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 5
       }
     },
     {
@@ -38026,50 +38026,50 @@
       "race_number": 2,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 92.9,
+      "boat6_course_number": 2,
+      "boat6_score": 82.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "A",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 75.3
+          "score": 76.0
         },
         {
           "boat": 1,
-          "score": 68.2
+          "score": 73.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 92.9,
+          "score": 82.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 75.3,
+          "score": 76.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 68.2,
+          "score": 73.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 34.1,
+          "score": 38.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 16.5,
+          "boat": 4,
+          "score": 17.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 12.9,
+          "boat": 5,
+          "score": 14.0,
           "rank": 6
         }
       ],
@@ -38079,7 +38079,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38088,50 +38088,50 @@
       "race_number": 3,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 87.1,
+      "boat6_course_number": 6,
+      "boat6_score": 74.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
-      "grade": "A",
+      "grade": "B",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 58.8
+          "score": 65.0
         },
         {
           "boat": 1,
-          "score": 55.3
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 87.1,
+          "score": 74.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 58.8,
+          "score": 65.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 55.3,
+          "score": 59.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 48.2,
+          "score": 44.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 36.5,
+          "score": 40.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 14.1,
+          "score": 18.0,
           "rank": 6
         }
       ],
@@ -38141,7 +38141,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38150,50 +38150,50 @@
       "race_number": 4,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 34.1,
+      "boat6_course_number": 6,
+      "boat6_score": 32.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 72.9
+          "score": 71.0
         },
         {
-          "boat": 3,
-          "score": 57.6
+          "boat": 1,
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 72.9,
+          "score": 71.0,
           "rank": 1
         },
         {
-          "boat": 3,
-          "score": 57.6,
+          "boat": 1,
+          "score": 59.0,
           "rank": 2
         },
         {
-          "boat": 1,
-          "score": 51.8,
+          "boat": 3,
+          "score": 49.0,
           "rank": 3
         },
         {
-          "boat": 2,
-          "score": 42.4,
+          "boat": 5,
+          "score": 47.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 41.2,
+          "boat": 2,
+          "score": 42.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 34.1,
+          "score": 32.0,
           "rank": 6
         }
       ],
@@ -38203,7 +38203,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38212,50 +38212,50 @@
       "race_number": 5,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 67.1,
+      "boat6_course_number": 6,
+      "boat6_score": 57.0,
       "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "decision": "慎重候補",
+      "grade": "C",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 75.3
+          "score": 79.0
         },
         {
-          "boat": 2,
-          "score": 51.8
+          "boat": 3,
+          "score": 52.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 75.3,
+          "score": 79.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 67.1,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 51.8,
+          "boat": 3,
+          "score": 52.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 50.6,
+          "boat": 2,
+          "score": 47.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 28.2,
+          "boat": 1,
+          "score": 35.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 27.1,
+          "boat": 5,
+          "score": 30.0,
           "rank": 6
         }
       ],
@@ -38265,7 +38265,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38274,50 +38274,50 @@
       "race_number": 6,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 67.1,
-      "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "boat6_course_number": 6,
+      "boat6_score": 72.0,
+      "boat6_rank_among_six": 2,
+      "decision": "候補",
+      "grade": "B",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 76.5
+          "score": 74.0
         },
         {
           "boat": 3,
-          "score": 70.6
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 76.5,
+          "score": 74.0,
           "rank": 1
         },
         {
-          "boat": 3,
-          "score": 70.6,
+          "boat": 6,
+          "score": 72.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 67.1,
+          "boat": 3,
+          "score": 66.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 34.1,
+          "boat": 1,
+          "score": 36.0,
           "rank": 4
         },
         {
-          "boat": 1,
-          "score": 28.2,
+          "boat": 4,
+          "score": 29.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 23.5,
+          "score": 23.0,
           "rank": 6
         }
       ],
@@ -38327,7 +38327,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38336,50 +38336,50 @@
       "race_number": 7,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 12.9,
+      "boat6_course_number": 6,
+      "boat6_score": 17.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 76.5
+          "score": 74.0
         },
         {
-          "boat": 1,
-          "score": 65.9
+          "boat": 2,
+          "score": 71.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 76.5,
+          "score": 74.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 65.9,
+          "boat": 2,
+          "score": 71.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 65.9,
+          "boat": 4,
+          "score": 64.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 61.2,
+          "boat": 1,
+          "score": 56.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 17.6,
+          "score": 18.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 12.9,
+          "score": 17.0,
           "rank": 6
         }
       ],
@@ -38389,7 +38389,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38398,50 +38398,50 @@
       "race_number": 8,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 36.5,
+      "boat6_course_number": 6,
+      "boat6_score": 40.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 88.2
+          "score": 87.0
         },
         {
           "boat": 5,
-          "score": 56.5
+          "score": 48.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 88.2,
+          "score": 87.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 56.5,
+          "score": 48.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 45.9,
+          "boat": 1,
+          "score": 45.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 37.6,
+          "boat": 4,
+          "score": 45.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 36.5,
+          "score": 40.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 35.3,
+          "boat": 3,
+          "score": 35.0,
           "rank": 6
         }
       ],
@@ -38451,7 +38451,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38460,50 +38460,50 @@
       "race_number": 9,
       "title": "BOATBoyCUP",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 78.8,
+      "boat6_course_number": 6,
+      "boat6_score": 70.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
-      "grade": "A",
+      "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 62.4
+          "score": 62.0
         },
         {
           "boat": 3,
-          "score": 54.1
+          "score": 58.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 78.8,
+          "score": 70.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 62.4,
+          "score": 62.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 54.1,
+          "score": 58.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 51.8,
+          "boat": 5,
+          "score": 54.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 45.9,
+          "boat": 4,
+          "score": 44.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 7.1,
+          "score": 12.0,
           "rank": 6
         }
       ],
@@ -38513,7 +38513,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38522,35 +38522,35 @@
       "race_number": 10,
       "title": "BOATBoyCUP",
       "subtitle": "準優勝戦",
-      "boat6_course_number": null,
-      "boat6_score": 27.1,
+      "boat6_course_number": 6,
+      "boat6_score": 38.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 2,
-          "score": 83.5
+          "boat": 1,
+          "score": 74.0
         },
         {
-          "boat": 1,
-          "score": 72.9
+          "boat": 2,
+          "score": 71.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 2,
-          "score": 83.5,
+          "boat": 1,
+          "score": 74.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 72.9,
+          "boat": 2,
+          "score": 71.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 50.6,
+          "score": 46.0,
           "rank": 3
         },
         {
@@ -38560,12 +38560,12 @@
         },
         {
           "boat": 6,
-          "score": 27.1,
+          "score": 38.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 25.9,
+          "score": 31.0,
           "rank": 6
         }
       ],
@@ -38575,7 +38575,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38584,50 +38584,50 @@
       "race_number": 11,
       "title": "BOATBoyCUP",
       "subtitle": "準優勝戦",
-      "boat6_course_number": null,
-      "boat6_score": 23.5,
+      "boat6_course_number": 6,
+      "boat6_score": 26.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 85.9
+          "score": 73.0
         },
         {
-          "boat": 3,
-          "score": 61.2
+          "boat": 5,
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 85.9,
+          "score": 73.0,
           "rank": 1
         },
         {
-          "boat": 3,
-          "score": 61.2,
+          "boat": 5,
+          "score": 62.0,
           "rank": 2
         },
         {
-          "boat": 5,
-          "score": 55.3,
+          "boat": 3,
+          "score": 61.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 43.5,
+          "score": 49.0,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 30.6,
+          "score": 29.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 23.5,
+          "score": 26.0,
           "rank": 6
         }
       ],
@@ -38637,7 +38637,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38708,50 +38708,50 @@
       "race_number": 1,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 45.9,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 6,
+      "boat6_score": 39.0,
+      "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 77.6
+          "score": 72.0
         },
         {
           "boat": 4,
-          "score": 69.4
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 77.6,
+          "score": 72.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 69.4,
+          "score": 62.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 54.1,
+          "score": 55.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 45.9,
+          "boat": 1,
+          "score": 44.0,
           "rank": 4
         },
         {
-          "boat": 1,
-          "score": 34.1,
+          "boat": 6,
+          "score": 39.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 18.8,
+          "score": 28.0,
           "rank": 6
         }
       ],
@@ -38761,7 +38761,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38770,50 +38770,50 @@
       "race_number": 2,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 31.8,
-      "boat6_rank_among_six": 6,
+      "boat6_course_number": 6,
+      "boat6_score": 36.0,
+      "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 63.5
+          "score": 66.0
         },
         {
           "boat": 4,
-          "score": 61.2
+          "score": 58.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 63.5,
+          "score": 66.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 61.2,
+          "score": 58.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 58.8,
+          "boat": 5,
+          "score": 56.0,
           "rank": 3
         },
         {
-          "boat": 5,
-          "score": 48.2,
+          "boat": 3,
+          "score": 50.0,
           "rank": 4
         },
         {
-          "boat": 2,
-          "score": 36.5,
+          "boat": 6,
+          "score": 36.0,
           "rank": 5
         },
         {
-          "boat": 6,
-          "score": 31.8,
+          "boat": 2,
+          "score": 34.0,
           "rank": 6
         }
       ],
@@ -38823,7 +38823,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38832,50 +38832,50 @@
       "race_number": 3,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 28.2,
+      "boat6_course_number": 6,
+      "boat6_score": 33.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 95.3
+          "score": 93.0
         },
         {
           "boat": 1,
-          "score": 60.0
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 95.3,
+          "score": 93.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 60.0,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 54.1,
+          "score": 46.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 38.8,
+          "score": 39.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 28.2,
+          "score": 33.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 23.5,
+          "score": 23.0,
           "rank": 6
         }
       ],
@@ -38885,7 +38885,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38894,50 +38894,50 @@
       "race_number": 4,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 63.5,
-      "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "boat6_course_number": 6,
+      "boat6_score": 54.0,
+      "boat6_rank_among_six": 4,
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 71.8
+          "score": 73.0
         },
         {
-          "boat": 3,
-          "score": 63.5
+          "boat": 1,
+          "score": 64.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 71.8,
+          "score": 73.0,
           "rank": 1
         },
         {
-          "boat": 3,
-          "score": 63.5,
+          "boat": 1,
+          "score": 64.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 63.5,
+          "boat": 3,
+          "score": 63.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 57.6,
+          "boat": 6,
+          "score": 54.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 32.9,
+          "score": 31.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 10.6,
+          "score": 15.0,
           "rank": 6
         }
       ],
@@ -38947,7 +38947,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -38956,50 +38956,50 @@
       "race_number": 5,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 62.4,
-      "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "boat6_course_number": 5,
+      "boat6_score": 59.0,
+      "boat6_rank_among_six": 3,
+      "decision": "慎重候補",
+      "grade": "C",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 70.6
+          "score": 72.0
         },
         {
           "boat": 3,
-          "score": 57.6
+          "score": 64.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 70.6,
+          "score": 72.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 62.4,
+          "boat": 3,
+          "score": 64.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 57.6,
+          "boat": 6,
+          "score": 59.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 51.8,
+          "score": 44.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 31.8,
+          "score": 36.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 25.9,
+          "score": 25.0,
           "rank": 6
         }
       ],
@@ -39009,7 +39009,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39018,15 +39018,15 @@
       "race_number": 6,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "ランチタイム戦",
-      "boat6_course_number": null,
-      "boat6_score": 64.7,
-      "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "boat6_course_number": 5,
+      "boat6_score": 55.0,
+      "boat6_rank_among_six": 3,
+      "decision": "慎重候補",
+      "grade": "C",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 80.0
+          "score": 74.0
         },
         {
           "boat": 3,
@@ -39036,32 +39036,32 @@
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 80.0,
+          "score": 74.0,
           "rank": 1
-        },
-        {
-          "boat": 6,
-          "score": 64.7,
-          "rank": 2
         },
         {
           "boat": 3,
           "score": 60.0,
+          "rank": 2
+        },
+        {
+          "boat": 6,
+          "score": 55.0,
           "rank": 3
         },
         {
           "boat": 5,
-          "score": 36.5,
+          "score": 43.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 35.3,
+          "boat": 2,
+          "score": 35.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 23.5,
+          "boat": 4,
+          "score": 33.0,
           "rank": 6
         }
       ],
@@ -39071,7 +39071,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39080,50 +39080,50 @@
       "race_number": 7,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 42.4,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 6,
+      "boat6_score": 36.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 76.5
+          "score": 71.0
         },
         {
           "boat": 1,
-          "score": 63.5
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 76.5,
+          "score": 71.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 63.5,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 51.8,
+          "score": 47.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 42.4,
+          "boat": 5,
+          "score": 42.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 34.1,
+          "score": 38.0,
           "rank": 5
         },
         {
-          "boat": 5,
-          "score": 31.8,
+          "boat": 6,
+          "score": 36.0,
           "rank": 6
         }
       ],
@@ -39133,7 +39133,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39142,50 +39142,50 @@
       "race_number": 8,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般",
-      "boat6_course_number": null,
-      "boat6_score": 18.8,
+      "boat6_course_number": 6,
+      "boat6_score": 16.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 88.2
+          "score": 90.0
         },
         {
           "boat": 3,
-          "score": 70.6
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 88.2,
+          "score": 90.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 70.6,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 60.0,
+          "score": 54.0,
           "rank": 3
         },
         {
           "boat": 5,
-          "score": 42.4,
+          "score": 45.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 20.0,
+          "score": 29.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 18.8,
+          "score": 16.0,
           "rank": 6
         }
       ],
@@ -39195,7 +39195,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39204,50 +39204,50 @@
       "race_number": 9,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "一般特選",
-      "boat6_course_number": null,
-      "boat6_score": 22.4,
+      "boat6_course_number": 6,
+      "boat6_score": 28.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 91.8
+          "score": 93.0
         },
         {
-          "boat": 1,
-          "score": 64.7
+          "boat": 4,
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 91.8,
+          "score": 93.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 64.7,
+          "boat": 4,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 60.0,
+          "boat": 1,
+          "score": 55.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 49.4,
+          "score": 45.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 22.4,
+          "score": 28.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 11.8,
+          "score": 22.0,
           "rank": 6
         }
       ],
@@ -39257,7 +39257,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39266,50 +39266,50 @@
       "race_number": 10,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "選抜戦",
-      "boat6_course_number": null,
-      "boat6_score": 38.8,
-      "boat6_rank_among_six": 5,
+      "boat6_course_number": 6,
+      "boat6_score": 33.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 69.4
+          "score": 65.0
         },
         {
-          "boat": 2,
-          "score": 56.5
+          "boat": 5,
+          "score": 54.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 69.4,
+          "score": 65.0,
           "rank": 1
         },
         {
-          "boat": 2,
-          "score": 56.5,
+          "boat": 5,
+          "score": 54.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 50.6,
+          "score": 52.0,
           "rank": 3
         },
         {
-          "boat": 5,
-          "score": 49.4,
+          "boat": 2,
+          "score": 51.0,
           "rank": 4
         },
         {
-          "boat": 6,
-          "score": 38.8,
+          "boat": 3,
+          "score": 45.0,
           "rank": 5
         },
         {
-          "boat": 3,
-          "score": 35.3,
+          "boat": 6,
+          "score": 33.0,
           "rank": 6
         }
       ],
@@ -39319,7 +39319,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39328,50 +39328,50 @@
       "race_number": 11,
       "title": "Mooovi浜名湖7周年記念三ケ日みかん杯",
       "subtitle": "選抜戦",
-      "boat6_course_number": null,
-      "boat6_score": 17.6,
+      "boat6_course_number": 6,
+      "boat6_score": 15.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 1,
-          "score": 75.3
+          "boat": 3,
+          "score": 72.0
         },
         {
-          "boat": 3,
-          "score": 74.1
+          "boat": 1,
+          "score": 67.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 1,
-          "score": 75.3,
+          "boat": 3,
+          "score": 72.0,
           "rank": 1
         },
         {
-          "boat": 3,
-          "score": 74.1,
+          "boat": 1,
+          "score": 67.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 50.6,
+          "boat": 4,
+          "score": 50.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 44.7,
+          "boat": 2,
+          "score": 49.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 37.6,
+          "score": 47.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 17.6,
+          "score": 15.0,
           "rank": 6
         }
       ],
@@ -39381,7 +39381,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39452,50 +39452,50 @@
       "race_number": 1,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 67.1,
+      "boat6_course_number": 6,
+      "boat6_score": 63.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 88.2
+          "score": 87.0
         },
         {
-          "boat": 2,
-          "score": 51.8
+          "boat": 5,
+          "score": 49.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 88.2,
+          "score": 87.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 67.1,
+          "score": 63.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 51.8,
+          "boat": 5,
+          "score": 49.0,
           "rank": 3
         },
         {
-          "boat": 5,
-          "score": 47.1,
+          "boat": 2,
+          "score": 47.0,
           "rank": 4
         },
         {
           "boat": 3,
-          "score": 37.6,
+          "score": 47.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 8.2,
+          "score": 7.0,
           "rank": 6
         }
       ],
@@ -39505,7 +39505,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39514,50 +39514,50 @@
       "race_number": 2,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 31.8,
+      "boat6_course_number": 6,
+      "boat6_score": 27.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 69.4
+          "boat": 3,
+          "score": 65.0
         },
         {
-          "boat": 4,
-          "score": 64.7
+          "boat": 5,
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 69.4,
+          "boat": 3,
+          "score": 65.0,
           "rank": 1
         },
         {
-          "boat": 4,
-          "score": 64.7,
+          "boat": 5,
+          "score": 62.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 58.8,
+          "boat": 4,
+          "score": 61.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 40.0,
+          "score": 43.0,
           "rank": 4
         },
         {
           "boat": 1,
-          "score": 35.3,
+          "score": 42.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 31.8,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -39567,7 +39567,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39576,50 +39576,50 @@
       "race_number": 3,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 62.4,
+      "boat6_course_number": 6,
+      "boat6_score": 62.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 74.1
+          "score": 63.0
         },
         {
           "boat": 3,
-          "score": 57.6
+          "score": 52.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 74.1,
+          "score": 63.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 62.4,
+          "score": 62.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 57.6,
+          "score": 52.0,
           "rank": 3
         },
         {
           "boat": 5,
-          "score": 49.4,
+          "score": 48.0,
           "rank": 4
         },
         {
           "boat": 1,
-          "score": 37.6,
+          "score": 47.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 18.8,
+          "score": 28.0,
           "rank": 6
         }
       ],
@@ -39629,7 +39629,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39638,50 +39638,50 @@
       "race_number": 4,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 0.0,
+      "boat6_course_number": 6,
+      "boat6_score": 12.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 78.8
+          "boat": 4,
+          "score": 74.0
         },
         {
           "boat": 3,
-          "score": 77.6
+          "score": 72.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 78.8,
+          "boat": 4,
+          "score": 74.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 77.6,
+          "score": 72.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 76.5,
+          "boat": 5,
+          "score": 70.0,
           "rank": 3
         },
         {
           "boat": 1,
-          "score": 44.7,
+          "score": 53.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 22.4,
+          "score": 19.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 0.0,
+          "score": 12.0,
           "rank": 6
         }
       ],
@@ -39691,7 +39691,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39700,50 +39700,50 @@
       "race_number": 5,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 65.9,
-      "boat6_rank_among_six": 2,
+      "boat6_course_number": 6,
+      "boat6_score": 62.0,
+      "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 71.8
+          "score": 61.0
         },
         {
           "boat": 1,
-          "score": 50.6
+          "score": 52.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 71.8,
+          "boat": 6,
+          "score": 62.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 65.9,
+          "boat": 3,
+          "score": 61.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 50.6,
+          "score": 52.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 45.9,
+          "score": 42.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 35.3,
+          "score": 42.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 30.6,
+          "score": 41.0,
           "rank": 6
         }
       ],
@@ -39753,7 +39753,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39762,50 +39762,50 @@
       "race_number": 6,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 47.1,
+      "boat6_course_number": 6,
+      "boat6_score": 40.0,
       "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 90.6
+          "score": 86.0
         },
         {
           "boat": 1,
-          "score": 51.8
+          "score": 56.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 90.6,
+          "score": 86.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 51.8,
+          "score": 56.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 48.2,
+          "score": 44.0,
           "rank": 3
         },
         {
           "boat": 6,
-          "score": 47.1,
+          "score": 40.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 34.1,
+          "boat": 2,
+          "score": 39.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 28.2,
+          "boat": 3,
+          "score": 35.0,
           "rank": 6
         }
       ],
@@ -39815,7 +39815,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39824,50 +39824,50 @@
       "race_number": 7,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 72.9,
-      "boat6_rank_among_six": 2,
+      "boat6_course_number": 6,
+      "boat6_score": 74.0,
+      "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 78.8
+          "boat": 2,
+          "score": 68.0
         },
         {
-          "boat": 2,
-          "score": 62.4
+          "boat": 5,
+          "score": 67.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 78.8,
+          "boat": 6,
+          "score": 74.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 72.9,
+          "boat": 2,
+          "score": 68.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 62.4,
+          "boat": 5,
+          "score": 67.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 44.7,
+          "score": 41.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 22.4,
+          "boat": 1,
+          "score": 25.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 18.8,
+          "boat": 4,
+          "score": 25.0,
           "rank": 6
         }
       ],
@@ -39877,7 +39877,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39886,50 +39886,50 @@
       "race_number": 8,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 20.0,
-      "boat6_rank_among_six": 5,
+      "boat6_course_number": 6,
+      "boat6_score": 17.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 87.1
+          "score": 83.0
         },
         {
           "boat": 5,
-          "score": 74.1
+          "score": 69.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 87.1,
+          "score": 83.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 74.1,
+          "score": 69.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 55.3,
+          "boat": 4,
+          "score": 53.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 44.7,
+          "boat": 2,
+          "score": 50.0,
           "rank": 4
         },
         {
-          "boat": 6,
-          "score": 20.0,
+          "boat": 1,
+          "score": 28.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 18.8,
+          "boat": 6,
+          "score": 17.0,
           "rank": 6
         }
       ],
@@ -39939,7 +39939,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -39948,50 +39948,50 @@
       "race_number": 9,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 2.4,
+      "boat6_course_number": 6,
+      "boat6_score": 2.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 71.8
+          "score": 73.0
         },
         {
-          "boat": 1,
-          "score": 68.2
+          "boat": 3,
+          "score": 71.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 71.8,
+          "score": 73.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 68.2,
+          "boat": 3,
+          "score": 71.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 65.9,
+          "boat": 1,
+          "score": 64.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 48.2,
+          "score": 50.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 43.5,
+          "score": 40.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 2.4,
+          "score": 2.0,
           "rank": 6
         }
       ],
@@ -40001,7 +40001,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -40010,50 +40010,50 @@
       "race_number": 10,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選特賞",
-      "boat6_course_number": null,
-      "boat6_score": 51.8,
+      "boat6_course_number": 6,
+      "boat6_score": 44.0,
       "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 74.1
+          "score": 72.0
         },
         {
           "boat": 3,
-          "score": 67.1
+          "score": 60.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 74.1,
+          "score": 72.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 67.1,
+          "score": 60.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 54.1,
+          "score": 52.0,
           "rank": 3
         },
         {
           "boat": 6,
-          "score": 51.8,
+          "score": 44.0,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 32.9,
+          "score": 43.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 20.0,
+          "score": 29.0,
           "rank": 6
         }
       ],
@@ -40063,7 +40063,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -40072,50 +40072,50 @@
       "race_number": 11,
       "title": "オールレディース ビーナスちゃんカップ",
       "subtitle": "予選特選",
-      "boat6_course_number": null,
-      "boat6_score": 28.2,
+      "boat6_course_number": 6,
+      "boat6_score": 24.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 75.3
+          "score": 79.0
         },
         {
           "boat": 1,
-          "score": 71.8
+          "score": 70.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 75.3,
+          "score": 79.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 71.8,
+          "score": 70.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 61.2,
+          "score": 55.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 45.9,
+          "score": 51.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 28.2,
+          "score": 24.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 17.6,
+          "score": 21.0,
           "rank": 6
         }
       ],
@@ -40125,7 +40125,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -40196,50 +40196,50 @@
       "race_number": 1,
       "title": "BTSりんくう開設14周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 34.1,
-      "boat6_rank_among_six": 5,
+      "boat6_course_number": 6,
+      "boat6_score": 35.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 83.5
+          "score": 74.0
         },
         {
           "boat": 4,
-          "score": 68.2
+          "score": 67.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 83.5,
+          "score": 74.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 68.2,
+          "score": 67.0,
           "rank": 2
         },
         {
-          "boat": 5,
-          "score": 47.1,
+          "boat": 3,
+          "score": 49.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 43.5,
+          "boat": 5,
+          "score": 40.0,
           "rank": 4
         },
         {
-          "boat": 6,
-          "score": 34.1,
+          "boat": 2,
+          "score": 35.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 23.5,
+          "boat": 6,
+          "score": 35.0,
           "rank": 6
         }
       ],
@@ -40249,7 +40249,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -40940,11 +40940,11 @@
       "race_number": 1,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "ファーストB",
-      "boat6_course_number": null,
-      "boat6_score": 50.6,
+      "boat6_course_number": 6,
+      "boat6_score": 49.0,
       "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
@@ -40952,7 +40952,7 @@
         },
         {
           "boat": 2,
-          "score": 77.6
+          "score": 66.0
         }
       ],
       "ranked_boats": [
@@ -40963,27 +40963,27 @@
         },
         {
           "boat": 2,
-          "score": 77.6,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 50.6,
+          "score": 49.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 36.5,
+          "score": 46.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 28.2,
+          "boat": 3,
+          "score": 32.0,
           "rank": 5
         },
         {
-          "boat": 3,
-          "score": 27.1,
+          "boat": 5,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -40993,7 +40993,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41002,50 +41002,50 @@
       "race_number": 2,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 14.1,
+      "boat6_course_number": 6,
+      "boat6_score": 15.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 83.5
+          "score": 83.0
         },
         {
           "boat": 4,
-          "score": 69.4
+          "score": 65.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 83.5,
+          "score": 83.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 69.4,
+          "score": 65.0,
           "rank": 2
         },
         {
-          "boat": 5,
-          "score": 57.6,
+          "boat": 3,
+          "score": 53.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 51.8,
+          "boat": 5,
+          "score": 49.0,
           "rank": 4
         },
         {
           "boat": 1,
-          "score": 23.5,
+          "score": 35.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 14.1,
+          "score": 15.0,
           "rank": 6
         }
       ],
@@ -41055,7 +41055,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41064,50 +41064,50 @@
       "race_number": 3,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 24.7,
+      "boat6_course_number": 6,
+      "boat6_score": 27.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 3,
-          "score": 62.4
+          "boat": 1,
+          "score": 64.0
         },
         {
-          "boat": 1,
-          "score": 61.2
+          "boat": 4,
+          "score": 64.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 3,
-          "score": 62.4,
+          "boat": 1,
+          "score": 64.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 61.2,
+          "boat": 4,
+          "score": 64.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 57.6,
+          "boat": 3,
+          "score": 62.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 51.8,
+          "score": 47.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 42.4,
+          "score": 36.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 24.7,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -41117,7 +41117,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41126,50 +41126,50 @@
       "race_number": 4,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 22.4,
+      "boat6_course_number": 6,
+      "boat6_score": 19.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 87.1
+          "score": 83.0
         },
         {
           "boat": 3,
-          "score": 69.4
+          "score": 65.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 87.1,
+          "score": 83.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 69.4,
+          "score": 65.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 60.0,
+          "score": 54.0,
           "rank": 3
         },
         {
           "boat": 1,
-          "score": 35.3,
+          "score": 45.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 25.9,
+          "score": 34.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 22.4,
+          "score": 19.0,
           "rank": 6
         }
       ],
@@ -41179,7 +41179,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41188,50 +41188,50 @@
       "race_number": 5,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 0.0,
+      "boat6_course_number": 6,
+      "boat6_score": 3.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 95.3
+          "score": 96.0
         },
         {
           "boat": 4,
-          "score": 70.6
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 95.3,
+          "score": 96.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 70.6,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 60.0,
+          "score": 63.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 40.0,
+          "boat": 2,
+          "score": 38.0,
           "rank": 4
         },
         {
-          "boat": 2,
-          "score": 34.1,
+          "boat": 3,
+          "score": 34.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 0.0,
+          "score": 3.0,
           "rank": 6
         }
       ],
@@ -41241,7 +41241,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41250,50 +41250,50 @@
       "race_number": 6,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 44.7,
+      "boat6_course_number": 6,
+      "boat6_score": 41.0,
       "boat6_rank_among_six": 3,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 91.8
+          "score": 87.0
         },
         {
           "boat": 1,
-          "score": 69.4
+          "score": 71.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 91.8,
+          "score": 87.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 69.4,
+          "score": 71.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 44.7,
+          "score": 41.0,
           "rank": 3
         },
         {
-          "boat": 4,
-          "score": 43.5,
+          "boat": 2,
+          "score": 37.0,
           "rank": 4
         },
         {
-          "boat": 2,
-          "score": 36.5,
+          "boat": 4,
+          "score": 37.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 14.1,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -41303,7 +41303,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41312,50 +41312,50 @@
       "race_number": 7,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "ランチ特賞",
-      "boat6_course_number": null,
-      "boat6_score": 64.7,
+      "boat6_course_number": 6,
+      "boat6_score": 64.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
-          "boat": 1,
-          "score": 63.5
+          "boat": 3,
+          "score": 59.0
         },
         {
-          "boat": 3,
-          "score": 62.4
+          "boat": 1,
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 64.7,
+          "score": 64.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 63.5,
+          "boat": 3,
+          "score": 59.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 62.4,
+          "boat": 1,
+          "score": 57.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 42.4,
+          "score": 48.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 37.6,
+          "boat": 2,
+          "score": 40.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 29.4,
+          "boat": 5,
+          "score": 32.0,
           "rank": 6
         }
       ],
@@ -41365,7 +41365,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41374,50 +41374,50 @@
       "race_number": 8,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 83.5,
+      "boat6_course_number": 6,
+      "boat6_score": 86.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "A",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 82.4
+          "score": 79.0
         },
         {
           "boat": 3,
-          "score": 61.2
+          "score": 64.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 83.5,
+          "score": 86.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 82.4,
+          "score": 79.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 61.2,
+          "score": 64.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 29.4,
+          "score": 31.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 29.4,
+          "score": 28.0,
           "rank": 5
         },
         {
           "boat": 1,
-          "score": 14.1,
+          "score": 12.0,
           "rank": 6
         }
       ],
@@ -41427,7 +41427,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41436,50 +41436,50 @@
       "race_number": 9,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 51.8,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 6,
+      "boat6_score": 44.0,
+      "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 75.3
+          "score": 73.0
         },
         {
           "boat": 2,
-          "score": 67.1
+          "score": 69.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 75.3,
+          "score": 73.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 67.1,
+          "score": 69.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 62.4,
+          "score": 56.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 51.8,
+          "boat": 1,
+          "score": 47.0,
           "rank": 4
         },
         {
-          "boat": 1,
-          "score": 37.6,
+          "boat": 6,
+          "score": 44.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 5.9,
+          "score": 11.0,
           "rank": 6
         }
       ],
@@ -41489,7 +41489,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41498,50 +41498,50 @@
       "race_number": 10,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選特賞",
-      "boat6_course_number": null,
-      "boat6_score": 68.2,
-      "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "boat6_course_number": 6,
+      "boat6_score": 64.0,
+      "boat6_rank_among_six": 2,
+      "decision": "候補",
+      "grade": "B",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 71.8
+          "score": 70.0
         },
         {
           "boat": 2,
-          "score": 69.4
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 71.8,
+          "score": 70.0,
           "rank": 1
         },
         {
-          "boat": 2,
-          "score": 69.4,
+          "boat": 6,
+          "score": 64.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 68.2,
+          "boat": 2,
+          "score": 62.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 49.4,
+          "score": 42.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 23.5,
+          "score": 32.0,
           "rank": 5
         },
         {
           "boat": 1,
-          "score": 17.6,
+          "score": 30.0,
           "rank": 6
         }
       ],
@@ -41551,7 +41551,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41560,50 +41560,50 @@
       "race_number": 11,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "予選特選",
-      "boat6_course_number": null,
-      "boat6_score": 65.9,
+      "boat6_course_number": 6,
+      "boat6_score": 62.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 76.5
+          "score": 80.0
         },
         {
-          "boat": 2,
-          "score": 61.2
+          "boat": 3,
+          "score": 53.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 76.5,
+          "score": 80.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 65.9,
+          "score": 62.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 61.2,
+          "boat": 3,
+          "score": 53.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 48.2,
+          "boat": 2,
+          "score": 52.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 27.1,
+          "score": 32.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 21.2,
+          "score": 21.0,
           "rank": 6
         }
       ],
@@ -41613,7 +41613,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41622,50 +41622,50 @@
       "race_number": 12,
       "title": "トータリゼータエンジニアリング杯BTS呉開設記念",
       "subtitle": "モンタ特選",
-      "boat6_course_number": null,
-      "boat6_score": 16.5,
+      "boat6_course_number": 6,
+      "boat6_score": 17.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 2,
-          "score": 69.4
+          "boat": 3,
+          "score": 68.0
         },
         {
           "boat": 4,
-          "score": 64.7
+          "score": 64.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 2,
-          "score": 69.4,
+          "boat": 3,
+          "score": 68.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 64.7,
+          "score": 64.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 62.4,
+          "boat": 2,
+          "score": 59.0,
           "rank": 3
         },
         {
           "boat": 1,
-          "score": 51.8,
+          "score": 56.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 35.3,
+          "score": 36.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 16.5,
+          "score": 17.0,
           "rank": 6
         }
       ],
@@ -41675,7 +41675,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41684,35 +41684,35 @@
       "race_number": 1,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 37.6,
+      "boat6_course_number": 6,
+      "boat6_score": 35.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 82.4
+          "score": 85.0
         },
         {
           "boat": 1,
-          "score": 62.4
+          "score": 65.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 82.4,
+          "score": 85.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 62.4,
+          "score": 65.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 52.9,
+          "score": 54.0,
           "rank": 3
         },
         {
@@ -41722,12 +41722,12 @@
         },
         {
           "boat": 6,
-          "score": 37.6,
+          "score": 35.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 24.7,
+          "score": 21.0,
           "rank": 6
         }
       ],
@@ -41737,7 +41737,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41746,50 +41746,50 @@
       "race_number": 2,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 47.1,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 6,
+      "boat6_score": 43.0,
+      "boat6_rank_among_six": 3,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 72.9
+          "score": 74.0
         },
         {
           "boat": 3,
-          "score": 70.6
+          "score": 69.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 72.9,
+          "score": 74.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 70.6,
+          "score": 69.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 48.2,
+          "boat": 6,
+          "score": 43.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 47.1,
+          "boat": 4,
+          "score": 41.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 34.1,
+          "boat": 1,
+          "score": 38.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 27.1,
+          "boat": 5,
+          "score": 35.0,
           "rank": 6
         }
       ],
@@ -41799,7 +41799,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41808,50 +41808,50 @@
       "race_number": 3,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 37.6,
+      "boat6_course_number": 6,
+      "boat6_score": 32.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 71.8
+          "score": 70.0
         },
         {
           "boat": 3,
-          "score": 70.6
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 71.8,
+          "score": 70.0,
           "rank": 1
         },
         {
           "boat": 3,
-          "score": 70.6,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 55.3,
+          "score": 62.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 47.1,
+          "score": 43.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 37.6,
+          "score": 32.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 17.6,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -41861,7 +41861,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41870,50 +41870,50 @@
       "race_number": 4,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 27.1,
+      "boat6_course_number": 6,
+      "boat6_score": 26.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 2,
-          "score": 64.7
+          "boat": 5,
+          "score": 63.0
         },
         {
-          "boat": 5,
-          "score": 63.5
+          "boat": 4,
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 2,
-          "score": 64.7,
+          "boat": 5,
+          "score": 63.0,
           "rank": 1
         },
         {
-          "boat": 5,
-          "score": 63.5,
+          "boat": 4,
+          "score": 59.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 62.4,
+          "boat": 3,
+          "score": 57.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 49.4,
+          "boat": 2,
+          "score": 55.0,
           "rank": 4
         },
         {
           "boat": 1,
-          "score": 32.9,
+          "score": 40.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 27.1,
+          "score": 26.0,
           "rank": 6
         }
       ],
@@ -41923,7 +41923,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41932,50 +41932,50 @@
       "race_number": 5,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 60.0,
+      "boat6_course_number": 6,
+      "boat6_score": 57.0,
       "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 88.2
+          "score": 84.0
         },
         {
           "boat": 4,
-          "score": 65.9
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 88.2,
+          "score": 84.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 65.9,
+          "score": 59.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 60.0,
+          "score": 57.0,
           "rank": 3
         },
         {
           "boat": 1,
-          "score": 35.3,
+          "score": 42.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 27.1,
+          "boat": 2,
+          "score": 35.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 23.5,
+          "boat": 3,
+          "score": 23.0,
           "rank": 6
         }
       ],
@@ -41985,7 +41985,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -41994,50 +41994,50 @@
       "race_number": 6,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 49.4,
-      "boat6_rank_among_six": 3,
+      "boat6_course_number": 6,
+      "boat6_score": 51.0,
+      "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 74.1
+          "score": 63.0
         },
         {
           "boat": 4,
-          "score": 58.8
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 74.1,
+          "score": 63.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 58.8,
+          "score": 62.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 49.4,
+          "boat": 2,
+          "score": 52.0,
           "rank": 3
         },
         {
-          "boat": 2,
-          "score": 43.5,
+          "boat": 6,
+          "score": 51.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 41.2,
+          "score": 38.0,
           "rank": 5
         },
         {
           "boat": 1,
-          "score": 32.9,
+          "score": 34.0,
           "rank": 6
         }
       ],
@@ -42047,7 +42047,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -42056,50 +42056,50 @@
       "race_number": 7,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 36.5,
+      "boat6_course_number": 6,
+      "boat6_score": 31.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 4,
-          "score": 65.9
+          "boat": 1,
+          "score": 65.0
         },
         {
-          "boat": 1,
-          "score": 58.8
+          "boat": 4,
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 4,
-          "score": 65.9,
+          "boat": 1,
+          "score": 65.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 58.8,
+          "boat": 4,
+          "score": 62.0,
           "rank": 2
         },
         {
           "boat": 2,
-          "score": 54.1,
+          "score": 55.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 48.2,
+          "score": 44.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 36.5,
+          "score": 43.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 36.5,
+          "score": 31.0,
           "rank": 6
         }
       ],
@@ -42109,7 +42109,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -42118,50 +42118,50 @@
       "race_number": 8,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 63.5,
+      "boat6_course_number": 6,
+      "boat6_score": 63.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 77.6
+          "score": 81.0
         },
         {
           "boat": 3,
-          "score": 57.6
+          "score": 52.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 77.6,
+          "score": 81.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 63.5,
+          "score": 63.0,
           "rank": 2
         },
         {
           "boat": 3,
-          "score": 57.6,
+          "score": 52.0,
           "rank": 3
         },
         {
-          "boat": 2,
-          "score": 36.5,
+          "boat": 4,
+          "score": 40.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 32.9,
+          "boat": 1,
+          "score": 33.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 31.8,
+          "boat": 2,
+          "score": 31.0,
           "rank": 6
         }
       ],
@@ -42171,7 +42171,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -42180,50 +42180,50 @@
       "race_number": 9,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 68.2,
-      "boat6_rank_among_six": 2,
+      "boat6_course_number": 6,
+      "boat6_score": 70.0,
+      "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 71.8
+          "score": 64.0
         },
         {
           "boat": 1,
-          "score": 43.5
+          "score": 52.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 71.8,
+          "boat": 6,
+          "score": 70.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 68.2,
+          "boat": 5,
+          "score": 64.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 43.5,
+          "score": 52.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 42.4,
+          "boat": 4,
+          "score": 42.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 42.4,
+          "boat": 2,
+          "score": 36.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 31.8,
+          "boat": 3,
+          "score": 36.0,
           "rank": 6
         }
       ],
@@ -42233,7 +42233,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -42242,50 +42242,50 @@
       "race_number": 10,
       "title": "徳山クラウン争奪戦開設73周年記念競走",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 69.4,
+      "boat6_course_number": 6,
+      "boat6_score": 59.0,
       "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "decision": "慎重候補",
+      "grade": "C",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 81.2
+          "score": 84.0
         },
         {
           "boat": 2,
-          "score": 58.8
+          "score": 56.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 81.2,
+          "score": 84.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 69.4,
+          "score": 59.0,
           "rank": 2
         },
         {
           "boat": 2,
-          "score": 58.8,
+          "score": 56.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 43.5,
+          "score": 46.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 25.9,
+          "boat": 4,
+          "score": 30.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 21.2,
+          "boat": 5,
+          "score": 25.0,
           "rank": 6
         }
       ],
@@ -42295,7 +42295,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -43172,50 +43172,50 @@
       "race_number": 1,
       "title": "若松夜王S2戦海属王決定戦ソフトバンクホークス杯",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 22.4,
+      "boat6_course_number": 6,
+      "boat6_score": 28.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 83.5
+          "score": 77.0
         },
         {
-          "boat": 1,
-          "score": 58.8
+          "boat": 4,
+          "score": 58.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 83.5,
+          "score": 77.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 58.8,
+          "boat": 4,
+          "score": 58.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 54.1,
+          "boat": 3,
+          "score": 54.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 45.9,
+          "boat": 1,
+          "score": 53.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 35.3,
+          "score": 30.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 22.4,
+          "score": 28.0,
           "rank": 6
         }
       ],
@@ -43225,7 +43225,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44102,50 +44102,50 @@
       "race_number": 4,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "サンライズY戦",
-      "boat6_course_number": null,
-      "boat6_score": 69.4,
+      "boat6_course_number": 6,
+      "boat6_score": 68.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 83.5
+          "score": 83.0
         },
         {
           "boat": 1,
-          "score": 51.8
+          "score": 47.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 83.5,
+          "score": 83.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 69.4,
+          "score": 68.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 51.8,
+          "score": 47.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 37.6,
+          "score": 47.0,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 36.5,
+          "score": 37.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 21.2,
+          "score": 18.0,
           "rank": 6
         }
       ],
@@ -44155,7 +44155,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44164,50 +44164,50 @@
       "race_number": 5,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "サンライズZ戦",
-      "boat6_course_number": null,
-      "boat6_score": 57.6,
+      "boat6_course_number": 6,
+      "boat6_score": 58.0,
       "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
-          "boat": 1,
-          "score": 68.2
+          "boat": 2,
+          "score": 72.0
         },
         {
-          "boat": 2,
-          "score": 67.1
+          "boat": 1,
+          "score": 58.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 1,
-          "score": 68.2,
+          "boat": 2,
+          "score": 72.0,
           "rank": 1
         },
         {
-          "boat": 2,
-          "score": 67.1,
+          "boat": 1,
+          "score": 58.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 57.6,
+          "score": 58.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 50.6,
+          "score": 49.0,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 42.4,
+          "score": 39.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 14.1,
+          "score": 24.0,
           "rank": 6
         }
       ],
@@ -44217,7 +44217,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44226,50 +44226,50 @@
       "race_number": 6,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 43.5,
+      "boat6_course_number": 6,
+      "boat6_score": 46.0,
       "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 1,
-          "score": 70.6
+          "boat": 2,
+          "score": 74.0
         },
         {
-          "boat": 2,
-          "score": 69.4
+          "boat": 1,
+          "score": 66.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 1,
-          "score": 70.6,
+          "boat": 2,
+          "score": 74.0,
           "rank": 1
         },
         {
-          "boat": 2,
-          "score": 69.4,
+          "boat": 1,
+          "score": 66.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 64.7,
+          "score": 58.0,
           "rank": 3
         },
         {
           "boat": 6,
-          "score": 43.5,
+          "score": 46.0,
           "rank": 4
         },
         {
           "boat": 3,
-          "score": 25.9,
+          "score": 34.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 25.9,
+          "score": 22.0,
           "rank": 6
         }
       ],
@@ -44279,7 +44279,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44288,50 +44288,50 @@
       "race_number": 7,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 27.1,
+      "boat6_course_number": 6,
+      "boat6_score": 32.0,
       "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 82.4
+          "score": 82.0
         },
         {
           "boat": 4,
-          "score": 64.7
+          "score": 61.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 82.4,
+          "score": 82.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 64.7,
+          "score": 61.0,
           "rank": 2
         },
         {
           "boat": 1,
-          "score": 50.6,
+          "score": 58.0,
           "rank": 3
         },
         {
           "boat": 5,
-          "score": 49.4,
+          "score": 42.0,
           "rank": 4
         },
         {
           "boat": 6,
-          "score": 27.1,
+          "score": 32.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 25.9,
+          "score": 25.0,
           "rank": 6
         }
       ],
@@ -44341,7 +44341,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44350,50 +44350,50 @@
       "race_number": 8,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 48.2,
+      "boat6_course_number": 6,
+      "boat6_score": 50.0,
       "boat6_rank_among_six": 3,
-      "decision": "見送り",
-      "grade": "見送り",
+      "decision": "慎重候補",
+      "grade": "C",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 82.4
+          "score": 85.0
         },
         {
           "boat": 5,
-          "score": 65.9
+          "score": 62.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 82.4,
+          "score": 85.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 65.9,
+          "score": 62.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 48.2,
+          "score": 50.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 36.5,
+          "boat": 1,
+          "score": 40.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 34.1,
+          "boat": 3,
+          "score": 34.0,
           "rank": 5
         },
         {
-          "boat": 1,
-          "score": 32.9,
+          "boat": 4,
+          "score": 29.0,
           "rank": 6
         }
       ],
@@ -44403,7 +44403,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44412,50 +44412,50 @@
       "race_number": 9,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選特賞",
-      "boat6_course_number": null,
-      "boat6_score": 88.2,
+      "boat6_course_number": 6,
+      "boat6_score": 81.0,
       "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "A",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 58.8
+          "score": 59.0
         },
         {
-          "boat": 4,
-          "score": 45.9
+          "boat": 1,
+          "score": 51.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 6,
-          "score": 88.2,
+          "score": 81.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 58.8,
+          "score": 59.0,
           "rank": 2
         },
         {
-          "boat": 4,
-          "score": 45.9,
+          "boat": 1,
+          "score": 51.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 42.4,
+          "boat": 4,
+          "score": 42.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 32.9,
+          "boat": 3,
+          "score": 39.0,
           "rank": 5
         },
         {
-          "boat": 3,
-          "score": 31.8,
+          "boat": 5,
+          "score": 28.0,
           "rank": 6
         }
       ],
@@ -44465,7 +44465,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44474,50 +44474,50 @@
       "race_number": 10,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選特賞",
-      "boat6_course_number": null,
-      "boat6_score": 69.4,
-      "boat6_rank_among_six": 2,
+      "boat6_course_number": 6,
+      "boat6_score": 68.0,
+      "boat6_rank_among_six": 1,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 71.8
+          "boat": 2,
+          "score": 66.0
         },
         {
-          "boat": 2,
-          "score": 63.5
+          "boat": 5,
+          "score": 61.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 71.8,
+          "boat": 6,
+          "score": 68.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 69.4,
+          "boat": 2,
+          "score": 66.0,
           "rank": 2
         },
         {
-          "boat": 2,
-          "score": 63.5,
+          "boat": 5,
+          "score": 61.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 37.6,
+          "boat": 1,
+          "score": 46.0,
           "rank": 4
         },
         {
-          "boat": 1,
-          "score": 36.5,
+          "boat": 3,
+          "score": 38.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 21.2,
+          "score": 21.0,
           "rank": 6
         }
       ],
@@ -44527,7 +44527,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44536,50 +44536,50 @@
       "race_number": 11,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選特選",
-      "boat6_course_number": null,
-      "boat6_score": 71.8,
+      "boat6_course_number": 6,
+      "boat6_score": 64.0,
       "boat6_rank_among_six": 2,
       "decision": "候補",
       "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 77.6
+          "score": 81.0
         },
         {
           "boat": 5,
-          "score": 57.6
+          "score": 61.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 77.6,
+          "score": 81.0,
           "rank": 1
         },
         {
           "boat": 6,
-          "score": 71.8,
+          "score": 64.0,
           "rank": 2
         },
         {
           "boat": 5,
-          "score": 57.6,
+          "score": 61.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 41.2,
+          "score": 44.0,
           "rank": 4
         },
         {
           "boat": 3,
-          "score": 30.6,
+          "score": 26.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 21.2,
+          "score": 24.0,
           "rank": 6
         }
       ],
@@ -44589,7 +44589,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44598,50 +44598,50 @@
       "race_number": 12,
       "title": "BTS金峰開設22周年記念",
       "subtitle": "予選特選",
-      "boat6_course_number": null,
-      "boat6_score": 45.9,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 2,
+      "boat6_score": 42.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 5,
-          "score": 67.1
+          "score": 63.0
         },
         {
           "boat": 1,
-          "score": 57.6
+          "score": 58.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 5,
-          "score": 67.1,
+          "score": 63.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 57.6,
+          "score": 58.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 54.1,
+          "boat": 4,
+          "score": 47.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 45.9,
+          "boat": 3,
+          "score": 46.0,
           "rank": 4
         },
         {
           "boat": 2,
-          "score": 37.6,
+          "score": 44.0,
           "rank": 5
         },
         {
-          "boat": 4,
-          "score": 37.6,
+          "boat": 6,
+          "score": 42.0,
           "rank": 6
         }
       ],
@@ -44651,7 +44651,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44846,50 +44846,50 @@
       "race_number": 4,
       "title": "第11回楽天銀行賞",
       "subtitle": "おは4戦",
-      "boat6_course_number": null,
-      "boat6_score": 52.9,
-      "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "boat6_course_number": 6,
+      "boat6_score": 45.0,
+      "boat6_rank_among_six": 5,
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 70.6
+          "score": 75.0
         },
         {
           "boat": 2,
-          "score": 69.4
+          "score": 68.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 70.6,
+          "score": 75.0,
           "rank": 1
         },
         {
           "boat": 2,
-          "score": 69.4,
+          "score": 68.0,
           "rank": 2
         },
         {
-          "boat": 6,
-          "score": 52.9,
+          "boat": 3,
+          "score": 50.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 47.1,
+          "score": 46.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 44.7,
+          "boat": 6,
+          "score": 45.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 15.3,
+          "score": 16.0,
           "rank": 6
         }
       ],
@@ -44899,7 +44899,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44908,50 +44908,50 @@
       "race_number": 5,
       "title": "第11回楽天銀行賞",
       "subtitle": "レッツ5特賞",
-      "boat6_course_number": null,
-      "boat6_score": 44.7,
-      "boat6_rank_among_six": 5,
+      "boat6_course_number": 6,
+      "boat6_score": 53.0,
+      "boat6_rank_among_six": 4,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 65.9
+          "score": 68.0
         },
         {
-          "boat": 1,
-          "score": 62.4
+          "boat": 5,
+          "score": 57.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 65.9,
+          "score": 68.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 62.4,
+          "boat": 5,
+          "score": 57.0,
           "rank": 2
         },
         {
-          "boat": 5,
-          "score": 60.0,
+          "boat": 1,
+          "score": 56.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 45.9,
+          "boat": 6,
+          "score": 53.0,
           "rank": 4
         },
         {
-          "boat": 6,
-          "score": 44.7,
+          "boat": 3,
+          "score": 48.0,
           "rank": 5
         },
         {
           "boat": 4,
-          "score": 21.2,
+          "score": 18.0,
           "rank": 6
         }
       ],
@@ -44961,7 +44961,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -44970,50 +44970,50 @@
       "race_number": 6,
       "title": "第11回楽天銀行賞",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 60.0,
-      "boat6_rank_among_six": 2,
-      "decision": "候補",
-      "grade": "B",
+      "boat6_course_number": 6,
+      "boat6_score": 51.0,
+      "boat6_rank_among_six": 4,
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 3,
-          "score": 65.9
+          "score": 65.0
         },
         {
-          "boat": 2,
-          "score": 52.9
+          "boat": 1,
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 3,
-          "score": 65.9,
+          "score": 65.0,
           "rank": 1
         },
         {
-          "boat": 6,
-          "score": 60.0,
+          "boat": 1,
+          "score": 59.0,
           "rank": 2
         },
         {
           "boat": 2,
-          "score": 52.9,
+          "score": 57.0,
           "rank": 3
         },
         {
-          "boat": 1,
-          "score": 51.8,
+          "boat": 6,
+          "score": 51.0,
           "rank": 4
         },
         {
           "boat": 4,
-          "score": 45.9,
+          "score": 45.0,
           "rank": 5
         },
         {
           "boat": 5,
-          "score": 23.5,
+          "score": 23.0,
           "rank": 6
         }
       ],
@@ -45023,7 +45023,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45032,50 +45032,50 @@
       "race_number": 7,
       "title": "第11回楽天銀行賞",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 24.7,
+      "boat6_course_number": 6,
+      "boat6_score": 27.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 91.8
+          "score": 87.0
         },
         {
           "boat": 5,
-          "score": 75.3
+          "score": 76.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 91.8,
+          "score": 87.0,
           "rank": 1
         },
         {
           "boat": 5,
-          "score": 75.3,
+          "score": 76.0,
           "rank": 2
         },
         {
           "boat": 2,
-          "score": 48.2,
+          "score": 41.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 32.9,
+          "boat": 4,
+          "score": 38.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 27.1,
+          "boat": 3,
+          "score": 31.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 24.7,
+          "score": 27.0,
           "rank": 6
         }
       ],
@@ -45085,7 +45085,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45094,50 +45094,50 @@
       "race_number": 8,
       "title": "第11回楽天銀行賞",
       "subtitle": "8っぴータイム",
-      "boat6_course_number": null,
-      "boat6_score": 57.6,
+      "boat6_course_number": 6,
+      "boat6_score": 61.0,
       "boat6_rank_among_six": 3,
       "decision": "慎重候補",
       "grade": "C",
       "partner_candidates": [
         {
           "boat": 2,
-          "score": 85.9
+          "score": 88.0
         },
         {
           "boat": 1,
-          "score": 68.2
+          "score": 67.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 2,
-          "score": 85.9,
+          "score": 88.0,
           "rank": 1
         },
         {
           "boat": 1,
-          "score": 68.2,
+          "score": 67.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 57.6,
+          "score": 61.0,
           "rank": 3
         },
         {
           "boat": 4,
-          "score": 44.7,
+          "score": 41.0,
           "rank": 4
         },
         {
-          "boat": 3,
-          "score": 24.7,
+          "boat": 5,
+          "score": 22.0,
           "rank": 5
         },
         {
-          "boat": 5,
-          "score": 18.8,
+          "boat": 3,
+          "score": 21.0,
           "rank": 6
         }
       ],
@@ -45147,7 +45147,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45156,50 +45156,50 @@
       "race_number": 9,
       "title": "第11回楽天銀行賞",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 57.6,
-      "boat6_rank_among_six": 4,
-      "decision": "見送り",
-      "grade": "見送り",
+      "boat6_course_number": 6,
+      "boat6_score": 61.0,
+      "boat6_rank_among_six": 2,
+      "decision": "候補",
+      "grade": "B",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 72.9
+          "score": 71.0
         },
         {
-          "boat": 4,
-          "score": 60.0
+          "boat": 5,
+          "score": 56.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 72.9,
+          "score": 71.0,
           "rank": 1
         },
         {
-          "boat": 4,
-          "score": 60.0,
+          "boat": 6,
+          "score": 61.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 58.8,
+          "boat": 5,
+          "score": 56.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 57.6,
+          "boat": 3,
+          "score": 53.0,
           "rank": 4
         },
         {
-          "boat": 5,
-          "score": 48.2,
+          "boat": 4,
+          "score": 51.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 2.4,
+          "score": 8.0,
           "rank": 6
         }
       ],
@@ -45209,7 +45209,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45218,50 +45218,50 @@
       "race_number": 10,
       "title": "第11回楽天銀行賞",
       "subtitle": "予選特賞",
-      "boat6_course_number": null,
-      "boat6_score": 28.2,
-      "boat6_rank_among_six": 5,
+      "boat6_course_number": 6,
+      "boat6_score": 24.0,
+      "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
-          "boat": 5,
-          "score": 75.3
+          "boat": 1,
+          "score": 70.0
         },
         {
-          "boat": 1,
-          "score": 64.7
+          "boat": 5,
+          "score": 70.0
         }
       ],
       "ranked_boats": [
         {
-          "boat": 5,
-          "score": 75.3,
+          "boat": 1,
+          "score": 70.0,
           "rank": 1
         },
         {
-          "boat": 1,
-          "score": 64.7,
+          "boat": 5,
+          "score": 70.0,
           "rank": 2
         },
         {
           "boat": 4,
-          "score": 57.6,
+          "score": 61.0,
           "rank": 3
         },
         {
           "boat": 3,
-          "score": 48.2,
+          "score": 50.0,
           "rank": 4
         },
         {
-          "boat": 6,
-          "score": 28.2,
+          "boat": 2,
+          "score": 25.0,
           "rank": 5
         },
         {
-          "boat": 2,
-          "score": 25.9,
+          "boat": 6,
+          "score": 24.0,
           "rank": 6
         }
       ],
@@ -45271,7 +45271,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45280,50 +45280,50 @@
       "race_number": 11,
       "title": "第11回楽天銀行賞",
       "subtitle": "宝当特選",
-      "boat6_course_number": null,
-      "boat6_score": 54.1,
+      "boat6_course_number": 6,
+      "boat6_score": 46.0,
       "boat6_rank_among_six": 3,
-      "decision": "慎重候補",
-      "grade": "C",
+      "decision": "見送り",
+      "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 82.4
+          "score": 85.0
         },
         {
           "boat": 4,
-          "score": 78.8
+          "score": 73.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 82.4,
+          "score": 85.0,
           "rank": 1
         },
         {
           "boat": 4,
-          "score": 78.8,
+          "score": 73.0,
           "rank": 2
         },
         {
           "boat": 6,
-          "score": 54.1,
+          "score": 46.0,
           "rank": 3
         },
         {
           "boat": 2,
-          "score": 34.1,
+          "score": 41.0,
           "rank": 4
         },
         {
           "boat": 5,
-          "score": 30.6,
+          "score": 29.0,
           "rank": 5
         },
         {
           "boat": 3,
-          "score": 20.0,
+          "score": 26.0,
           "rank": 6
         }
       ],
@@ -45333,7 +45333,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45342,50 +45342,50 @@
       "race_number": 12,
       "title": "第11回楽天銀行賞",
       "subtitle": "ドリーム",
-      "boat6_course_number": null,
-      "boat6_score": 22.4,
+      "boat6_course_number": 6,
+      "boat6_score": 31.0,
       "boat6_rank_among_six": 6,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 4,
-          "score": 91.8
+          "score": 78.0
         },
         {
-          "boat": 5,
-          "score": 61.2
+          "boat": 1,
+          "score": 63.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 4,
-          "score": 91.8,
+          "score": 78.0,
           "rank": 1
         },
         {
-          "boat": 5,
-          "score": 61.2,
+          "boat": 1,
+          "score": 63.0,
           "rank": 2
         },
         {
-          "boat": 1,
-          "score": 56.5,
+          "boat": 5,
+          "score": 58.0,
           "rank": 3
         },
         {
-          "boat": 3,
-          "score": 36.5,
+          "boat": 2,
+          "score": 36.0,
           "rank": 4
         },
         {
-          "boat": 2,
-          "score": 31.8,
+          "boat": 3,
+          "score": 34.0,
           "rank": 5
         },
         {
           "boat": 6,
-          "score": 22.4,
+          "score": 31.0,
           "rank": 6
         }
       ],
@@ -45395,7 +45395,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
@@ -45404,50 +45404,50 @@
       "race_number": 1,
       "title": "PayPay銀行杯",
       "subtitle": "予選",
-      "boat6_course_number": null,
-      "boat6_score": 44.7,
-      "boat6_rank_among_six": 4,
+      "boat6_course_number": 6,
+      "boat6_score": 41.0,
+      "boat6_rank_among_six": 5,
       "decision": "見送り",
       "grade": "見送り",
       "partner_candidates": [
         {
           "boat": 1,
-          "score": 63.5
+          "score": 63.0
         },
         {
-          "boat": 5,
-          "score": 57.6
+          "boat": 3,
+          "score": 59.0
         }
       ],
       "ranked_boats": [
         {
           "boat": 1,
-          "score": 63.5,
+          "score": 63.0,
           "rank": 1
         },
         {
-          "boat": 5,
-          "score": 57.6,
+          "boat": 3,
+          "score": 59.0,
           "rank": 2
         },
         {
-          "boat": 3,
-          "score": 55.3,
+          "boat": 5,
+          "score": 55.0,
           "rank": 3
         },
         {
-          "boat": 6,
-          "score": 44.7,
+          "boat": 4,
+          "score": 50.0,
           "rank": 4
         },
         {
-          "boat": 4,
-          "score": 41.2,
+          "boat": 6,
+          "score": 41.0,
           "rank": 5
         },
         {
           "boat": 2,
-          "score": 37.6,
+          "score": 32.0,
           "rank": 6
         }
       ],
@@ -45457,7 +45457,7 @@
         "motor_top_3_percent": 6,
         "boat_top_3_percent": 6,
         "average_start_timing": 6,
-        "exhibition_time": 0
+        "exhibition_time": 6
       }
     },
     {
