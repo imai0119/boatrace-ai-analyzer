@@ -70,22 +70,51 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
 .simple-total[style*="max-width:50%"] span {
   top: 62% !important;
 }
-/* スマホで対象日付と判定欄の重なりを防止 */
+/* スマホ設定欄の配置調整 */
 @media(max-width:649px){
   .controls:has(#targetDate){
-    grid-template-columns:minmax(0,1fr);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
   }
+
   .controls:has(#targetDate) > div{
     min-width:0;
     width:100%;
   }
+
+  .controls:has(#targetDate) > div:has(#raceSelect){
+    grid-column:1 / -1;
+  }
+
   #targetDate,
-  #gradeFilter{
-    display:block;
+  #gradeFilter,
+  #raceSelect,
+  #budget,
+  #partners{
     width:100%;
-    max-width:100%;
     min-width:0;
+    max-width:100%;
     box-sizing:border-box;
+  }
+
+  .controls:has(#betMode){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .controls:has(#betMode) > div{
+    min-width:0;
+  }
+
+  .controls:has(#betMode) > div:has(#positionMix){
+    grid-column:1 / -1;
+  }
+
+  #betMode,
+  #displayMode,
+  #positionMix{
+    width:100%;
+    min-width:0;
   }
 }
 </style></head><body><main>
