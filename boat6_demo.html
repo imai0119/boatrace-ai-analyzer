@@ -91,12 +91,12 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{pa
   #raceSelect,
   #budget,
   #partners{
-    width:100%;
-    min-width:0;
-    max-width:100%;
-    box-sizing:border-box;
+    display:block;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
   }
-
   .controls:has(#betMode){
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
