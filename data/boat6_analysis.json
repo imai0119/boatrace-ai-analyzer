@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-10T08:47:40.846318+09:00",
-  "files_read": 344,
+  "generated_at": "2026-12-11T08:56:20.628912+09:00",
+  "files_read": 345,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 51662,
+  "total_starts": 51663,
   "overall": {
-    "starts": 51662,
+    "starts": 51663,
     "win_count": 1535,
     "top2_count": 5585,
     "top3_count": 13612,
@@ -226,13 +226,13 @@
     },
     {
       "venue": "唐津",
-      "starts": 2222,
+      "starts": 2223,
       "win_count": 65,
       "top2_count": 213,
       "top3_count": 504,
-      "win_rate": 2.93,
-      "top2_rate": 9.59,
-      "top3_rate": 22.68
+      "win_rate": 2.92,
+      "top2_rate": 9.58,
+      "top3_rate": 22.67
     },
     {
       "venue": "びわこ",
@@ -302,7 +302,7 @@
       "top3_rate": 45.49
     },
     "6": {
-      "starts": 44915,
+      "starts": 44916,
       "win_count": 851,
       "top2_count": 3768,
       "top3_count": 10328,
@@ -620255,16 +620255,28 @@
       "racer_number": 5249,
       "racer_name": "三木 晴斗",
       "source_file": "20261208.json"
+    },
+    {
+      "date": "2026-12-11",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 5,
+      "racer_number": 3370,
+      "racer_name": "坪内 実",
+      "source_file": "20261211.json"
     }
   ],
   "errors": [],
   "diagnostics": {
-    "races_found": 53532,
-    "results_found": 53532,
-    "result_racers_found": 53532,
-    "boat6_found": 53532,
-    "valid_places": 51662,
-    "excluded_places": 1870
+    "races_found": 53688,
+    "results_found": 53688,
+    "result_racers_found": 53688,
+    "boat6_found": 53688,
+    "valid_places": 51663,
+    "excluded_places": 2025
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
