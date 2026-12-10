@@ -49,20 +49,20 @@ def valid_place(value):
 
 
 def get_rows(container):
-    """艇データを艇番キー付きの辞書に統一する。"""
+    """艇データを艇番キー付きの行に統一する。"""
     if isinstance(container, dict):
-        return [(str(key).strip(), value) for key, value in container.items()
-                if isinstance(value, dict)]
+        return [
+            (str(key).strip(), value)
+            for key, value in container.items()
+        ]
 
     if isinstance(container, list):
-        rows = []
-        for index, value in enumerate(container):
-            if isinstance(value, dict):
-                rows.append((str(index), value))
-        return rows
+        return [
+            (str(index), value)
+            for index, value in enumerate(container, start=1)
+        ]
 
     return []
-
 
 def get_race_key(race, wrapper, stadium_key, race_key):
     date = race.get("date") or wrapper.get("date")
@@ -99,6 +99,10 @@ def inspect_entries(race):
             issues.append("invalid_entry_key")
             continue
 
+        if not isinstance(item, dict):
+            issues.append("invalid_entry_row")
+            continue
+
         if key in rows:
             issues.append("duplicate_entry_key")
             continue
@@ -111,12 +115,10 @@ def inspect_entries(race):
 
         rows[key] = item
 
-    missing = BOATS - set(rows)
-    if missing:
+    if BOATS - set(rows):
         issues.append("missing_entry_boat")
 
     return rows, sorted(set(issues))
-
 
 def inspect_results(race):
     """確定結果は学習ラベルの検査にだけ使う。"""
@@ -125,11 +127,19 @@ def inspect_results(race):
     if not isinstance(result, dict):
         return {}, ["result_missing"]
 
-    rows = get_rows(result.get("racers"))
+    raw_rows = result.get("racers")
+    if not isinstance(raw_rows, (dict, list)):
+        return {}, ["result_racers_invalid"]
+
+    rows = get_rows(raw_rows)
     by_boat = {}
     issues = []
 
     for key, item in rows:
+        if not isinstance(item, dict):
+            issues.append("invalid_result_row")
+            continue
+
         actual = str(item.get("entry_number", "")).strip()
 
         if actual not in BOATS:
@@ -151,17 +161,25 @@ def inspect_results(race):
 
     return by_boat, sorted(set(issues))
 
-
 def inspect_preview(race):
     preview = race.get("preview")
+
     if not isinstance(preview, dict):
         return {}, ["preview_missing"]
 
-    rows = get_rows(preview.get("racers"))
+    raw_rows = preview.get("racers")
+    if not isinstance(raw_rows, (dict, list)):
+        return {}, ["preview_racers_invalid"]
+
+    rows = get_rows(raw_rows)
     by_boat = {}
     issues = []
 
     for key, item in rows:
+        if not isinstance(item, dict):
+            issues.append("invalid_preview_row")
+            continue
+
         actual = str(item.get("entry_number", "")).strip()
 
         if actual not in BOATS:
@@ -182,7 +200,6 @@ def inspect_preview(race):
         issues.append("incomplete_preview_boats")
 
     return by_boat, sorted(set(issues))
-
 
 def main():
     files = sorted(glob.glob(os.path.join(RAW_DIR, "*.json")))
