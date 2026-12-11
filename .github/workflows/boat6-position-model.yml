@@ -1,0 +1,41 @@
+name: Boat 6 Position Model Training
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boat6-position-model-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Train position models
+        run: python scripts/train_boat6_positions.py
+
+      - name: Upload model report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boat6-position-model-report
+          path: data/boat6_position_model_report.json
+          if-no-files-found: error
+          retention-days: 14
