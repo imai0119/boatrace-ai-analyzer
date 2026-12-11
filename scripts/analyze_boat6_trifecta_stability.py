@@ -14,10 +14,11 @@ from backtest_boat6_trifecta import (
 )
 from backtest_boat6_trifecta_v2 import (
     ranked_combinations,
+    evaluate_period,
+    K_VALUES,
 )
 
 OUTPUT = "data/boat6_trifecta_stability_report.json"
-V2_REPORT = "data/boat6_trifecta_backtest_v2.json"
 JST = timezone(timedelta(hours=9))
 
 SCENARIOS = {
@@ -44,6 +45,31 @@ def exact_selected(races, probabilities, position, rate):
     return [x[2] for x in ranked[:count]]
 
 
+def choose_k(validation, probabilities, position, rate):
+    candidates = {}
+
+    for k in K_VALUES:
+        candidates[str(k)] = evaluate_period(
+            validation,
+            probabilities,
+            position,
+            rate,
+            k
+        )
+
+    best_k = max(
+        K_VALUES,
+        key=lambda k: (
+            candidates[str(k)]["roi_percent"]
+            if candidates[str(k)]["roi_percent"] is not None
+            else -1,
+            -k,
+        )
+    )
+
+    return best_k, candidates
+
+
 def summarize_group(races, probabilities, position, k):
     cost = 0
     payout = 0
@@ -58,7 +84,9 @@ def summarize_group(races, probabilities, position, k):
 
         for item in ranked[:k]:
             combo = item["combination"]
-            amount = payout_for_combo(race["payouts"], combo)
+            amount = payout_for_combo(
+                race["payouts"], combo
+            )
 
             tickets += 1
             cost += STAKE
@@ -79,7 +107,9 @@ def summarize_group(races, probabilities, position, k):
         "cost_yen": cost,
         "payout_yen": payout,
         "net_yen": payout - cost,
-        "roi_percent": round(payout / cost * 100, 2) if cost else None,
+        "roi_percent": round(
+            payout / cost * 100, 2
+        ) if cost else None,
         "ticket_hit_rate_percent": round(
             hits / tickets * 100, 3
         ) if tickets else None,
@@ -89,7 +119,9 @@ def summarize_group(races, probabilities, position, k):
     }
 
 
-def grouped_report(test, probabilities, position, k, group_type):
+def grouped_report(
+    test, probabilities, position, k, group_type
+):
     selected = exact_selected(
         test,
         probabilities,
@@ -128,23 +160,22 @@ def grouped_report(test, probabilities, position, k, group_type):
 
 
 def main():
-    if not os.path.exists(V2_REPORT):
-        raise SystemExit("V2レポートが見つかりません")
-
-    with open(V2_REPORT, encoding="utf-8") as f:
-        v2 = json.load(f)
-
     races, source_info = load_races()
 
     if len(races) < 100:
-        raise SystemExit("有効レース数が100未満です")
+        raise SystemExit(
+            "有効レース数が100未満のため中止"
+        )
 
     train, validation, test = split_by_date(races)
 
     feature_names = sorted(
         races[0]["features"]["1"].keys()
     )
-    models = fit_position_models(train, feature_names)
+
+    models = fit_position_models(
+        train, feature_names
+    )
 
     validation_probabilities = {
         race["key"]: predict_race(
@@ -152,6 +183,7 @@ def main():
         )
         for race in validation
     }
+
     test_probabilities = {
         race["key"]: predict_race(
             race, models, feature_names
@@ -160,13 +192,22 @@ def main():
     }
 
     results = {}
+    selected_k_report = {}
 
     for position in (1, 2, 3):
-        k = int(
-            v2["strategy"][
-                "opponent_candidate_counts_selected_on_validation"
-            ][str(position)]
+        rate = SCENARIOS[position]
+
+        k, candidates = choose_k(
+            validation,
+            validation_probabilities,
+            position,
+            rate
         )
+
+        selected_k_report[str(position)] = {
+            "selected_k": k,
+            "validation_candidates": candidates,
+        }
 
         results[str(position)] = {
             "fixed_ticket_count": k,
@@ -188,12 +229,16 @@ def main():
 
     report = {
         "generated_at": datetime.now(JST).isoformat(),
-        "purpose": "V2最終テストの月別・競艇場別安定性分析",
+        "purpose": "6号艇V2方式の月別・競艇場別安定性分析",
         "source": source_info,
         "method": {
             "model": "V2と同じ独立着順モデル",
             "training_period": [
                 train[0]["date"], train[-1]["date"]
+            ],
+            "validation_period": [
+                validation[0]["date"],
+                validation[-1]["date"]
             ],
             "final_test_period": [
                 test[0]["date"], test[-1]["date"]
@@ -202,47 +247,59 @@ def main():
                 str(k): v * 100
                 for k, v in SCENARIOS.items()
             },
-            "ticket_counts_from_v2_validation": {
-                str(k): int(
-                    v2["strategy"][
-                        "opponent_candidate_counts_selected_on_validation"
-                    ][str(k)]
-                )
-                for k in (1, 2, 3)
-            },
+            "ticket_counts_selected_on_validation":
+                selected_k_report,
             "stake_per_ticket_yen": STAKE,
             "selection_rule": (
-                "最終テスト全体で予測順位を固定割合で選び、"
-                "その選択結果を月別・競艇場別に集計"
+                "検証期間で点数を選び、最終テスト全体で"
+                "固定割合のレースを選定して月別・競艇場別に集計"
             ),
         },
         "models": results,
         "limitations": [
-            "月別・競艇場別の結果は最終テスト期間の内訳であり、"
-            "各グループ単独で再学習・再調整していない。",
+            "各艇の着順確率は独立モデルの出力であり、厳密な同時確率ではない。",
+            "月別・競艇場別は最終テスト全体で選んだレースの内訳。",
             "開催場ごとの母数が少ない場合、回収率は不安定。",
-            "3つの着順シナリオは独立集計で重複する可能性がある。",
-            "実際の購入・日次予算・累積資金管理は反映していない。",
-            "本番予想や自動購入には接続しない。",
+            "3つの着順シナリオは同一レースで重複する可能性がある。",
+            "日次予算・累積資金管理は反映していない。",
+            "仮想検証であり、本番予想・自動購入には接続しない。",
         ],
     }
 
     os.makedirs("data", exist_ok=True)
+
     with open(OUTPUT, "w", encoding="utf-8") as f:
-        json.dump(report, f, ensure_ascii=False, indent=2)
+        json.dump(
+            report, f, ensure_ascii=False, indent=2
+        )
 
     print("===== 6号艇 V2 安定性分析 =====")
+    print("学習:", len(train))
+    print("検証:", len(validation))
     print("最終テスト:", len(test))
 
     for position in (1, 2, 3):
         item = results[str(position)]
-        print("\\n6号艇", position, "着固定")
+        print(
+            "\n6号艇", position, "着固定",
+            "採用点数:", item["fixed_ticket_count"]
+        )
+
         print("月別:")
         for month, metrics in item["monthly"]["groups"].items():
-            print(month, metrics["roi_percent"], metrics["selected_races"])
+            print(
+                month,
+                "回収率:", metrics["roi_percent"],
+                "対象:", metrics["selected_races"]
+            )
+
         print("競艇場別:")
         for stadium, metrics in item["stadium"]["groups"].items():
-            print(stadium, metrics["roi_percent"], metrics["selected_races"])
+            print(
+                stadium,
+                "回収率:", metrics["roi_percent"],
+                "対象:", metrics["selected_races"]
+            )
 
     print("出力:", OUTPUT)
 
