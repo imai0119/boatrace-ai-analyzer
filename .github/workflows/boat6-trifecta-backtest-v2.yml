@@ -1,0 +1,41 @@
+name: Boat 6 Trifecta Backtest V2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boat6-trifecta-backtest-v2
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run improved trifecta backtest
+        run: python scripts/backtest_boat6_trifecta_v2.py
+
+      - name: Upload V2 report
+        uses: actions/upload-artifact@v6
+        with:
+          name: boat6-trifecta-backtest-v2-report
+          path: data/boat6_trifecta_backtest_v2.json
+          if-no-files-found: error
+          retention-days: 14
