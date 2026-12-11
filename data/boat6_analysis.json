@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T08:56:20.628912+09:00",
-  "files_read": 345,
+  "generated_at": "2026-12-12T08:52:44.922775+09:00",
+  "files_read": 346,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 51663,
+  "total_starts": 51664,
   "overall": {
-    "starts": 51663,
+    "starts": 51664,
     "win_count": 1535,
     "top2_count": 5585,
     "top3_count": 13612,
@@ -226,13 +226,13 @@
     },
     {
       "venue": "唐津",
-      "starts": 2223,
+      "starts": 2224,
       "win_count": 65,
       "top2_count": 213,
       "top3_count": 504,
       "win_rate": 2.92,
       "top2_rate": 9.58,
-      "top3_rate": 22.67
+      "top3_rate": 22.66
     },
     {
       "venue": "びわこ",
@@ -293,13 +293,13 @@
       "top3_rate": 55.94
     },
     "5": {
-      "starts": 4689,
+      "starts": 4690,
       "win_count": 378,
       "top2_count": 1103,
       "top3_count": 2133,
       "win_rate": 8.06,
       "top2_rate": 23.52,
-      "top3_rate": 45.49
+      "top3_rate": 45.48
     },
     "6": {
       "starts": 44916,
@@ -620267,16 +620267,28 @@
       "racer_number": 3370,
       "racer_name": "坪内 実",
       "source_file": "20261211.json"
+    },
+    {
+      "date": "2026-12-12",
+      "stadium_number": 23,
+      "venue": "唐津",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 5,
+      "place_number": 5,
+      "racer_number": 4918,
+      "racer_name": "川島 拓郎",
+      "source_file": "20261212.json"
     }
   ],
   "errors": [],
   "diagnostics": {
-    "races_found": 53688,
-    "results_found": 53688,
-    "result_racers_found": 53688,
-    "boat6_found": 53688,
-    "valid_places": 51663,
-    "excluded_places": 2025
+    "races_found": 53856,
+    "results_found": 53856,
+    "result_racers_found": 53856,
+    "boat6_found": 53856,
+    "valid_places": 51664,
+    "excluded_places": 2192
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
