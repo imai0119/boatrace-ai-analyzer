@@ -225,7 +225,7 @@ def load_races():
             continue
 
         places = {
-            b: as_int(results[b].get("place_number))
+            b: as_int(results[b].get("place_number"))
             for b in BOATS
         }
 
