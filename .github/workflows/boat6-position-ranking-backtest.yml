@@ -1,0 +1,42 @@
+
+name: Boat 6 Position Ranking Backtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boat6-position-ranking-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run ranking backtest
+        run: python scripts/backtest_boat6_position_ranking.py
+
+      - name: Upload ranking report
+        uses: actions/upload-artifact@v6
+        with:
+          name: boat6-position-ranking-report
+          path: data/boat6_position_ranking_backtest.json
+          if-no-files-found: error
+          retention-days: 14
