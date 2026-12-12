@@ -195,6 +195,7 @@ def predict_joint_batch(races, models, feature_names):
     return output
 
 
+
 def prepare_cache(races, predictions, method):
     """着順スコア、上位買い目、払戻を先に計算する。"""
     for race in races:
@@ -205,22 +206,15 @@ def prepare_cache(races, predictions, method):
                 prediction, method, position
             )
 
-            if method == "v2":
-                ranked = original.ranked_combinations(
-                    prediction, position
-                )
-                combinations = [
-                    item["combination"] for item in ranked
-                ]
-            else:
-                combinations = [
-                    item["combination"]
-                    for item in prediction["combinations"]
-                    if item["combination"][position - 1] == "6"
-                ]
+            combinations = selective.combinations_for_race(
+                prediction,
+                method,
+                position,
+                max(original.K_VALUES),
+            )
 
             prepared = []
-            for combo in combinations[:max(original.K_VALUES)]:
+            for combo in combinations:
                 prepared.append((
                     combo,
                     payout_for_combo(race["payouts"], combo),
@@ -230,6 +224,7 @@ def prepare_cache(races, predictions, method):
                 "score": score,
                 "combinations": prepared,
             }
+
 
 
 def fast_make_predictions(races, method, models, feature_names):
