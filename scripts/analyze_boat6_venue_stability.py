@@ -226,7 +226,7 @@ def main():
                     if total["selected_races"] >= MIN_DETAILED_RACES
                     else "REFERENCE"
                     if total["selected_races"] >= MIN_REFERENCE_RACES
-                    else "INSUFFICIENT",
+                    else "INSUFFICIENT"
                 ),
             }
 
