@@ -1,0 +1,75 @@
+
+name: Boat6 Fast V1 V2 Same Data Comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run fast v1
+        shell: bash
+        run: |
+          START=$(date +%s)
+
+          python scripts/backtest_boat6_all_venues_fast.py
+
+          END=$(date +%s)
+          ELAPSED=$((END - START))
+
+          cp data/boat6_all_venues_report.json \
+             data/boat6_all_venues_report_fast_v1.json
+
+          echo "## fast v1" >> "$GITHUB_STEP_SUMMARY"
+          echo "実行時間: ${ELAPSED}秒" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run fast v2
+        shell: bash
+        run: |
+          START=$(date +%s)
+
+          python scripts/backtest_boat6_all_venues_fast_v2.py
+
+          END=$(date +%s)
+          ELAPSED=$((END - START))
+
+          cp data/boat6_all_venues_report.json \
+             data/boat6_all_venues_report_fast_v2.json
+
+          echo "## fast v2" >> "$GITHUB_STEP_SUMMARY"
+          echo "実行時間: ${ELAPSED}秒" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare v1 and v2 reports
+        run: |
+          python scripts/compare_boat6_fast_v1_v2.py
+
+      - name: Upload comparison artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boat6-fast-v1-v2-comparison
+          path: |
+            data/boat6_all_venues_report_fast_v1.json
+            data/boat6_all_venues_report_fast_v2.json
+            data/boat6_fast_v1_v2_comparison.json
+          if-no-files-found: warn
+          retention-days: 14
