@@ -1,0 +1,55 @@
+
+name: Boat6 All Venues Comparison
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run baseline backtest
+        run: |
+          python scripts/backtest_boat6_all_venues.py
+          cp data/boat6_all_venues_report.json \
+             data/boat6_all_venues_report_baseline.json
+
+      - name: Run fast backtest
+        run: |
+          python scripts/backtest_boat6_all_venues_fast.py
+          cp data/boat6_all_venues_report.json \
+             data/boat6_all_venues_report_fast.json
+
+      - name: Compare reports
+        run: |
+          python scripts/compare_boat6_backtest_reports.py
+
+      - name: Upload comparison reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boat6-all-venues-comparison
+          path: |
+            data/boat6_all_venues_report_baseline.json
+            data/boat6_all_venues_report_fast.json
+            data/boat6_backtest_comparison.json
+          if-no-files-found: warn
+          retention-days: 14
