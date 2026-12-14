@@ -1,0 +1,61 @@
+
+name: Preview Result Recovery
+
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "対象日（YYYYMMDDをスペース区切り。例: 20261210 20261214）"
+        required: true
+        type: string
+        default: "20261210 20261214"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-result-recovery
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate dates and run read-only preview
+        env:
+          TARGET_DATES: ${{ inputs.dates }}
+        shell: bash
+        run: |
+          read -r -a DATE_ARGS <<< "$TARGET_DATES"
+          if [ "${#DATE_ARGS[@]}" -eq 0 ]; then
+            echo "対象日が指定されていません"
+            exit 1
+          fi
+
+          for date in "${DATE_ARGS[@]}"; do
+            if [[ ! "$date" =~ ^[0-9]{8}$ ]]; then
+              echo "日付形式が不正です: $date"
+              exit 1
+            fi
+          done
+
+          python scripts/preview_result_recovery.py "${DATE_ARGS[@]}"
+
+      - name: Upload recovery preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovery-preview
+          path: audit-output/recovery_preview_*.csv
+          if-no-files-found: warn
+          retention-days: 30
