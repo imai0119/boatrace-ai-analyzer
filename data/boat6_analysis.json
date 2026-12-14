@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T08:46:05.896557+09:00",
-  "files_read": 348,
+  "generated_at": "2026-12-15T08:57:14.647726+09:00",
+  "files_read": 349,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
-  "total_starts": 52027,
+  "total_starts": 52028,
   "overall": {
-    "starts": 52027,
+    "starts": 52028,
     "win_count": 1544,
     "top2_count": 5614,
-    "top3_count": 13702,
+    "top3_count": 13703,
     "win_rate": 2.97,
     "top2_rate": 10.79,
     "top3_rate": 26.34
@@ -66,13 +66,13 @@
     },
     {
       "venue": "鳴門",
-      "starts": 2002,
+      "starts": 2003,
       "win_count": 60,
       "top2_count": 238,
-      "top3_count": 570,
+      "top3_count": 571,
       "win_rate": 3.0,
-      "top2_rate": 11.89,
-      "top3_rate": 28.47
+      "top2_rate": 11.88,
+      "top3_rate": 28.51
     },
     {
       "venue": "江戸川",
@@ -302,10 +302,10 @@
       "top3_rate": 45.53
     },
     "6": {
-      "starts": 45222,
+      "starts": 45223,
       "win_count": 854,
       "top2_count": 3784,
-      "top3_count": 10390,
+      "top3_count": 10391,
       "win_rate": 1.89,
       "top2_rate": 8.37,
       "top3_rate": 22.98
@@ -624635,16 +624635,28 @@
       "racer_number": 4822,
       "racer_name": "百武 翔",
       "source_file": "20261213.json"
+    },
+    {
+      "date": "2026-12-15",
+      "stadium_number": 14,
+      "venue": "鳴門",
+      "race_number": 1,
+      "entry_number": 6,
+      "course_number": 6,
+      "place_number": 3,
+      "racer_number": 5421,
+      "racer_name": "原田 朱理",
+      "source_file": "20261215.json"
     }
   ],
   "errors": [],
   "diagnostics": {
-    "races_found": 54228,
-    "results_found": 54228,
-    "result_racers_found": 54228,
-    "boat6_found": 54228,
-    "valid_places": 52027,
-    "excluded_places": 2201
+    "races_found": 54384,
+    "results_found": 54384,
+    "result_racers_found": 54384,
+    "boat6_found": 54384,
+    "valid_places": 52028,
+    "excluded_places": 2356
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
