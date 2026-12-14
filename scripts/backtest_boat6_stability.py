@@ -6,6 +6,9 @@ from datetime import datetime
 
 import backtest_boat6_model_comparison as comparison
 
+# 差し替え前の元関数を保存
+ORIGINAL_LOAD_RACES = comparison.original.load_races
+
 
 OUTPUT = "data/boat6_stability_report.json"
 
@@ -18,8 +21,7 @@ def load_races_with_date():
     """既存のデータ読込処理を使い、最終データ日を記録する。"""
     global LATEST_DATE, LATEST_MONTH, LATEST_DAY
 
-    races, source_info = comparison.original.load_races()
-
+    races, source_info = ORIGINAL_LOAD_RACES()
     if races:
         LATEST_DATE = max(race["date"] for race in races)
         LATEST_MONTH = LATEST_DATE[:7]
