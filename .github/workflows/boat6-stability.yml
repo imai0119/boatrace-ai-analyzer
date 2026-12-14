@@ -1,0 +1,39 @@
+
+name: Boat6 Stability Backtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run stability backtest
+        run: |
+          python scripts/backtest_boat6_stability.py
+
+      - name: Upload stability report
+        uses: actions/upload-artifact@v4
+        with:
+          name: boat6-stability-report
+          path: data/boat6_stability_report.json
+          if-no-files-found: error
+          retention-days: 14
