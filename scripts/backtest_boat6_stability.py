@@ -8,7 +8,7 @@ import backtest_boat6_model_comparison as comparison
 
 # 差し替え前の元関数を保存
 ORIGINAL_LOAD_RACES = comparison.original.load_races
-
+ORIGINAL_NEW_TOTAL = comparison.new_total
 
 OUTPUT = "data/boat6_stability_report.json"
 
@@ -31,7 +31,7 @@ def load_races_with_date():
 
 
 def new_total():
-    total = comparison.new_total()
+    total = ORIGINAL_NEW_TOTAL()
 
     total.update({
         "complete_tested_months": 0,
