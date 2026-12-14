@@ -1,8 +1,6 @@
-#!/usr/bin/env python3
-"""Read-only monthly audit for BoatRace daily JSON archives.
 
-Source JSON files are never modified. Reports are written to audit-output/.
-"""
+#!/usr/bin/env python3
+"""Read-only monthly audit for BoatRace daily JSON archives."""
 from __future__ import annotations
 
 import csv
@@ -19,7 +17,20 @@ DATA_DIR = ROOT / "data" / "races"
 OUT_DIR = ROOT / "audit-output"
 YEAR = 2026
 
-POPULATED = {"numeric_1_to_6", "numeric_out_of_range", "nonnumeric_status"}
+# Boatrace Open API place_number codes
+STATUS_CODES = {
+    7: "妨害失格",
+    8: "エンスト失格",
+    9: "転覆失格",
+    10: "落水失格",
+    11: "沈没失格",
+    12: "不完走失格",
+    13: "失格",
+    14: "フライング欠場",
+    15: "出遅れ欠場",
+    16: "欠場",
+    99: "その他",
+}
 
 
 def json_text(value: Any) -> str:
@@ -29,326 +40,741 @@ def json_text(value: Any) -> str:
         return repr(value)
 
 
+def load_archive(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def get_races(archive: Any) -> list[tuple[str, str, dict]]:
     if not isinstance(archive, dict):
-        raise TypeError(f"JSONルートがobjectではありません: {type(archive).__name__}")
+        raise TypeError(
+            f"JSONルートがobjectではありません: {type(archive).__name__}"
+        )
+
     data = archive.get("data", archive)
     if not isinstance(data, dict):
         raise TypeError(f"dataがobjectではありません: {type(data).__name__}")
+
     programs = data.get("programs")
     if not isinstance(programs, dict):
         raise KeyError("data.programs が存在しない、またはobjectではありません")
+
     stadiums = programs.get("stadiums")
     if not isinstance(stadiums, dict):
-        raise KeyError("data.programs.stadiums が存在しない、またはobjectではありません")
+        raise KeyError(
+            "data.programs.stadiums が存在しない、またはobjectではありません"
+        )
 
     found = []
     for stadium_key, stadium in stadiums.items():
         if not isinstance(stadium, dict):
             raise TypeError(f"stadium={stadium_key}: 競艇場データがobjectではありません")
+
         races = stadium.get("races")
         if not isinstance(races, dict):
-            raise KeyError(f"stadium={stadium_key}: races が存在しない、またはobjectではありません")
+            raise KeyError(f"stadium={stadium_key}: races がありません")
+
         for race_key, race in races.items():
             if not isinstance(race, dict):
-                raise TypeError(f"stadium={stadium_key}, race={race_key}: レースデータがobjectではありません")
+                raise TypeError(
+                    f"stadium={stadium_key}, race={race_key}: "
+                    "レースデータがobjectではありません"
+                )
             found.append((str(stadium_key), str(race_key), race))
+
     return found
 
 
-def get_rows(result: Any, context: str) -> list[dict]:
+def get_rows(result: Any, context: str) -> list[tuple[str, dict]]:
+    """Return (boat number, racer row), retaining dict keys as fallback."""
     if not isinstance(result, dict):
-        if result in (None, {}):
+        if result is None or result == {}:
             return []
-        raise TypeError(f"{context}: resultがobjectではありません ({type(result).__name__})")
+        raise TypeError(
+            f"{context}: resultがobjectではありません "
+            f"({type(result).__name__})"
+        )
+
     racers = result.get("racers", [])
+    pairs = []
+
     if isinstance(racers, dict):
-        return [v for v in racers.values() if isinstance(v, dict)]
+        for key, value in racers.items():
+            if not isinstance(value, dict):
+                raise TypeError(
+                    f"{context}: racers[{key}] がobjectではありません"
+                )
+            boat = str(value.get("entry_number", key)).strip()
+            pairs.append((boat, value))
+        return pairs
+
     if isinstance(racers, list):
-        return [v for v in racers if isinstance(v, dict)]
-    if racers in (None, ""):
+        for index, value in enumerate(racers):
+            if not isinstance(value, dict):
+                raise TypeError(
+                    f"{context}: racers[{index}] がobjectではありません"
+                )
+            boat = str(value.get("entry_number", "")).strip()
+            pairs.append((boat, value))
+        return pairs
+
+    if racers is None or racers == "":
         return []
-    raise TypeError(f"{context}: result.racers がlist/dictではありません ({type(racers).__name__})")
+
+    raise TypeError(
+        f"{context}: result.racers がlist/dictではありません"
+    )
 
 
-def classify_place(row: dict | None) -> tuple[str, Any]:
-    if row is None:
-        return "boat_missing", None
-    if "place_number" not in row:
-        return "key_missing", None
-    value = row.get("place_number")
-    if value is None:
-        return "null", None
-    if isinstance(value, bool):
-        return "nonnumeric_status", value
-    if isinstance(value, (int, float)):
-        if float(value).is_integer() and 1 <= int(value) <= 6:
-            return "numeric_1_to_6", value
-        return "numeric_out_of_range", value
+def normalize_code(value: Any) -> int | None:
+    """Accept integer-like values, but reject bool and decimal text."""
+    if isinstance(value, bool) or value is None:
+        return None
+
+    if isinstance(value, int):
+        return value
+
+    if isinstance(value, float):
+        return int(value) if value.is_integer() else None
+
     raw = str(value).strip()
-    if not raw:
-        return "blank", value
-    if re.fullmatch(r"[1-6]", raw):
-        return "numeric_1_to_6", value
-    if re.fullmatch(r"-?\d+(?:\.\d+)?", raw):
-        return "numeric_out_of_range", value
-    return "nonnumeric_status", value
+    if re.fullmatch(r"-?\d+", raw):
+        return int(raw)
+
+    return None
 
 
-def cancellation_evidence(race: dict) -> str:
+def classify_place(row: dict | None) -> tuple[str, Any, str]:
+    if row is None:
+        return "boat_missing", None, "艇番の結果レコードがありません"
+
+    if "place_number" not in row:
+        return "key_missing", None, "place_numberキーがありません"
+
+    value = row.get("place_number")
+
+    if value is None:
+        return "null", None, "place_numberがnullです"
+
+    if isinstance(value, str) and not value.strip():
+        return "blank", value, "place_numberが空欄です"
+
+    code = normalize_code(value)
+
+    if code is None:
+        return (
+            "nonnumeric_value",
+            value,
+            "place_numberが整数コードとして解釈できません",
+        )
+
+    if 1 <= code <= 6:
+        return "numeric_finish", value, f"{code}着"
+
+    if code in STATUS_CODES:
+        return "official_status_code", value, STATUS_CODES[code]
+
+    return (
+        "unknown_numeric_code",
+        value,
+        f"未定義の数値コードです: {code}",
+    )
+
+
+def find_cancellation_evidence(value: Any, path: str = "race") -> list[str]:
+    """Heuristic flag only; never declares a race officially cancelled."""
     terms = ("中止", "順延", "打ち切り", "cancel", "abandon", "postpon")
-    hits = []
-    for key, value in race.items():
-        key_text, value_text = str(key).lower(), str(value).lower()
-        if any(term in key_text or term in value_text for term in terms):
-            hits.append(f"{key}={json_text(value)}")
-    return " | ".join(hits[:10])
+    found = []
+
+    def walk(obj: Any, current: str) -> None:
+        if isinstance(obj, dict):
+            for key, child in obj.items():
+                key_text = str(key)
+                child_path = f"{current}.{key_text}"
+
+                if any(term in key_text.lower() for term in terms):
+                    found.append(f"{child_path}={json_text(child)}")
+
+                walk(child, child_path)
+
+        elif isinstance(obj, list):
+            for index, child in enumerate(obj):
+                walk(child, f"{current}[{index}]")
+
+        elif isinstance(obj, (str, int, float)):
+            text = str(obj).lower()
+            if any(term in text for term in terms):
+                found.append(f"{current}={json_text(obj)}")
+
+    walk(value, path)
+    return list(dict.fromkeys(found))[:20]
 
 
-def write_csv(path: Path, rows: list[dict]) -> None:
-    if not rows:
-        path.write_text("該当データなし\n", encoding="utf-8-sig")
-        return
-    fields = list(dict.fromkeys(key for row in rows for key in row))
-    with path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(rows)
+def add_issue(
+    issues: list[dict],
+    *,
+    error_type: str,
+    severity: str,
+    file_name: str,
+    day_text: str,
+    stadium: str = "",
+    race_no: str = "",
+    boat_no: str = "",
+    field: str = "",
+    raw_value: Any = "",
+    detail: str = "",
+    recommended_check: str = "",
+) -> None:
+    issues.append({
+        "error_type": error_type,
+        "severity": severity,
+        "file": file_name,
+        "date": day_text,
+        "stadium": stadium,
+        "race_no": race_no,
+        "boat_no": boat_no,
+        "field": field,
+        "raw_value": json_text(raw_value) if raw_value != "" else "",
+        "detail": detail,
+        "recommended_check": recommended_check,
+    })
 
 
 def audit_file(path: Path) -> tuple[dict, list[dict], list[dict]]:
     match = re.fullmatch(r"(\d{8})\.json", path.name)
     if not match:
         return {}, [], []
+
     day_text = match.group(1)
     date(int(day_text[:4]), int(day_text[4:6]), int(day_text[6:8]))
 
-    with path.open("r", encoding="utf-8") as f:
-        archive = json.load(f)
-
+    archive = load_archive(path)
     races = get_races(archive)
+
     saved_count = archive.get("race_count") if isinstance(archive, dict) else None
+
     summary = {
-        "date": day_text, "file": path.name,
-        "race_count_actual": len(races), "race_count_saved": saved_count,
-        "race_count_mismatch": saved_count is not None and saved_count != len(races),
+        "date": day_text,
+        "file": path.name,
+        "race_count_actual": len(races),
+        "race_count_saved": saved_count,
+        "race_count_mismatch": (
+            saved_count is not None and saved_count != len(races)
+        ),
     }
-    anomalies, error_details = [], []
+
+    race_details = []
+    issues = []
 
     if summary["race_count_mismatch"]:
-        error_details.append({
-            "error_type": "race_count_mismatch", "severity": "warning",
-            "file": path.name, "date": day_text, "stadium": "", "race_no": "",
-            "boat_no": "", "field": "race_count",
-            "raw_value": json_text(saved_count),
-            "detail": f"保存値={saved_count} / 実データ={len(races)}",
-            "recommended_check": "収集時のrace_countとstadiums内の実レース数を照合",
-        })
+        add_issue(
+            issues,
+            error_type="race_count_mismatch",
+            severity="warning",
+            file_name=path.name,
+            day_text=day_text,
+            field="race_count",
+            raw_value=saved_count,
+            detail=f"保存値={saved_count} / 実データ={len(races)}",
+            recommended_check="保存されたrace_countと実際のレース数を照合",
+        )
 
     for stadium, race_no, race in races:
         context = f"{path.name} stadium={stadium} race={race_no}"
-        try:
-            rows = get_rows(race.get("result", {}), context)
-        except Exception as exc:
-            error_details.append({
-                "error_type": "invalid_result_structure", "severity": "error",
-                "file": path.name, "date": day_text, "stadium": stadium,
-                "race_no": race_no, "boat_no": "", "field": "result.racers",
-                "raw_value": json_text(race.get("result")),
-                "detail": f"{type(exc).__name__}: {exc}",
-                "recommended_check": "元JSONのresult.racers構造を確認",
-            })
-            rows = []
 
-        entries = [str(row.get("entry_number", "")).strip() for row in rows]
-        counts = Counter(entries)
-        duplicates = sorted(k for k, count in counts.items() if k and count > 1)
-        by_boat: dict[str, dict] = {}
-        for row in rows:
-            boat = str(row.get("entry_number", "")).strip()
+        try:
+            pairs = get_rows(race.get("result", {}), context)
+        except Exception as exc:
+            add_issue(
+                issues,
+                error_type="invalid_result_structure",
+                severity="error",
+                file_name=path.name,
+                day_text=day_text,
+                stadium=stadium,
+                race_no=race_no,
+                field="result.racers",
+                raw_value=race.get("result"),
+                detail=f"{type(exc).__name__}: {exc}",
+                recommended_check="元JSONのresult.racers構造を確認",
+            )
+            pairs = []
+
+        entries = [boat for boat, _ in pairs]
+        counts = Counter(boat for boat in entries if boat)
+        duplicates = sorted(
+            boat for boat, count in counts.items() if count > 1
+        )
+
+        by_boat = {}
+        for boat, row in pairs:
             if boat and boat not in by_boat:
                 by_boat[boat] = row
 
-        states, raw_values = {}, {}
+        states = {}
+        values = {}
+        descriptions = {}
+
         for n in range(1, 7):
-            state, value = classify_place(by_boat.get(str(n)))
-            states[str(n)] = state
-            raw_values[str(n)] = value
+            state, value, description = classify_place(
+                by_boat.get(str(n))
+            )
 
-            if state != "numeric_1_to_6":
-                descriptions = {
-                    "boat_missing": "艇番データがありません",
-                    "key_missing": "place_numberキーがありません",
-                    "null": "place_numberがnullです",
-                    "blank": "place_numberが空欄です",
-                    "nonnumeric_status": "数値以外の着順・状態コードです。コードの意味確認が必要です",
-                    "numeric_out_of_range": "着順が1〜6の範囲外です",
-                }
-                suggestions = {
-                    "boat_missing": "該当艇の出走・結果レコードが存在するか確認",
-                    "key_missing": "結果未取得か、元データの項目名変更かを確認",
-                    "null": "結果未確定・欠損・中止等の公式状況を確認",
+            key = str(n)
+            states[key] = state
+            values[key] = value
+            descriptions[key] = description
+
+            if state in {
+                "boat_missing",
+                "key_missing",
+                "null",
+                "blank",
+                "nonnumeric_value",
+                "unknown_numeric_code",
+            }:
+                advice = {
+                    "boat_missing": "該当艇の結果レコードが存在するか確認",
+                    "key_missing": "結果未取得か、項目名変更かを確認",
+                    "null": "公式結果・中止・順延・結果未確定を照合",
                     "blank": "空欄の理由と元データを確認",
-                    "nonnumeric_status": "公式の失格・落水等の状態コード一覧と照合",
-                    "numeric_out_of_range": "元データの値と着順仕様を照合。自動で補正しない",
-                }
-                error_details.append({
-                    "error_type": state, "severity": "review",
-                    "file": path.name, "date": day_text, "stadium": stadium,
-                    "race_no": race_no, "boat_no": n, "field": "place_number",
-                    "raw_value": json_text(value),
-                    "detail": descriptions[state],
-                    "recommended_check": suggestions[state],
-                })
+                    "nonnumeric_value": "元データとplace_numberの仕様を確認",
+                    "unknown_numeric_code": "APIコード表と元データを照合",
+                }[state]
 
-        evidence = cancellation_evidence(race)
-        if evidence:
-            error_details.append({
-                "error_type": "cancellation_evidence", "severity": "review",
-                "file": path.name, "date": day_text, "stadium": stadium,
-                "race_no": race_no, "boat_no": "", "field": "race_fields",
-                "raw_value": evidence,
-                "detail": "中止・順延等を示す可能性のある項目を検出（自動確定ではありません）",
-                "recommended_check": "公式開催情報と照合して中止・順延・打ち切りを判定",
-            })
+                add_issue(
+                    issues,
+                    error_type=state,
+                    severity="review",
+                    file_name=path.name,
+                    day_text=day_text,
+                    stadium=stadium,
+                    race_no=race_no,
+                    boat_no=n,
+                    field="place_number",
+                    raw_value=value,
+                    detail=description,
+                    recommended_check=advice,
+                )
+
+        cancellation_flags = find_cancellation_evidence(race)
+
+        if cancellation_flags:
+            add_issue(
+                issues,
+                error_type="cancellation_evidence",
+                severity="review",
+                file_name=path.name,
+                day_text=day_text,
+                stadium=stadium,
+                race_no=race_no,
+                field="race_fields",
+                raw_value=" | ".join(cancellation_flags),
+                detail="中止・順延等の可能性を示す文字列を検出",
+                recommended_check="公式開催情報と照合",
+            )
+
         if duplicates:
-            error_details.append({
-                "error_type": "duplicate_boat", "severity": "error",
-                "file": path.name, "date": day_text, "stadium": stadium,
-                "race_no": race_no, "boat_no": ",".join(duplicates),
-                "field": "entry_number", "raw_value": json_text(entries),
-                "detail": "艇番が重複しています",
-                "recommended_check": "重複レコードの内容と元データを照合",
-            })
+            add_issue(
+                issues,
+                error_type="duplicate_boat",
+                severity="error",
+                file_name=path.name,
+                day_text=day_text,
+                stadium=stadium,
+                race_no=race_no,
+                boat_no=",".join(duplicates),
+                field="entry_number",
+                raw_value=entries,
+                detail="艇番が重複しています",
+                recommended_check="重複レコードと元データを照合",
+            )
 
-        all_present = all(str(n) in by_boat for n in range(1, 7))
-        all_populated = all(states[str(n)] in POPULATED for n in range(1, 7))
-        all_numeric = all(states[str(n)] == "numeric_1_to_6" for n in range(1, 7))
-        anomalies.append({
-            "date": day_text, "file": path.name, "stadium": stadium,
-            "race_no": race_no, "all_boats_present": all_present,
-            "all_six_values_populated": all_populated,
-            "all_six_numeric_1_to_6": all_numeric,
+        all_boats_present = all(
+            str(n) in by_boat for n in range(1, 7)
+        )
+
+        resolved_states = {
+            "numeric_finish",
+            "official_status_code",
+        }
+
+        all_six_resolved = all(
+            states[str(n)] in resolved_states for n in range(1, 7)
+        )
+
+        all_six_numeric = all(
+            states[str(n)] == "numeric_finish" for n in range(1, 7)
+        )
+
+        status_boats = [
+            n for n in range(1, 7)
+            if states[str(n)] == "official_status_code"
+        ]
+
+        null_boats = [
+            n for n in range(1, 7)
+            if states[str(n)] == "null"
+        ]
+
+        all_six_null = len(null_boats) == 6
+
+        race_details.append({
+            "date": day_text,
+            "file": path.name,
+            "stadium": stadium,
+            "race_no": race_no,
+            "all_boats_present": all_boats_present,
+            "all_six_resolved": all_six_resolved,
+            "all_six_numeric_finish": all_six_numeric,
+            "all_six_null": all_six_null,
+            "null_boats": ",".join(map(str, null_boats)),
+            "official_status_boats": ",".join(map(str, status_boats)),
+            "official_status_codes": ",".join(
+                f"{n}:{values[str(n)]}({descriptions[str(n)]})"
+                for n in status_boats
+            ),
             "duplicate_boats": ",".join(duplicates),
-            "cancellation_evidence": evidence,
-            **{f"boat{n}_state": states[str(n)] for n in range(1, 7)},
-            **{f"boat{n}_value": json_text(raw_values[str(n)]) for n in range(1, 7)},
+            "cancellation_evidence": " | ".join(cancellation_flags),
+            **{
+                f"boat{n}_state": states[str(n)]
+                for n in range(1, 7)
+            },
+            **{
+                f"boat{n}_value": json_text(values[str(n)])
+                for n in range(1, 7)
+            },
         })
 
     summary.update({
-        "races_with_rows": sum(1 for x in anomalies if any(x[f"boat{n}_state"] != "boat_missing" for n in range(1, 7))),
-        "races_all_six_populated": sum(x["all_six_values_populated"] for x in anomalies),
-        "races_all_six_numeric": sum(x["all_six_numeric_1_to_6"] for x in anomalies),
-        "races_with_cancellation_evidence": sum(bool(x["cancellation_evidence"]) for x in anomalies),
-        "races_with_duplicate_boats": sum(bool(x["duplicate_boats"]) for x in anomalies),
+        "races_with_result_rows": sum(
+            1 for item in race_details
+            if any(
+                item[f"boat{n}_state"] != "boat_missing"
+                for n in range(1, 7)
+            )
+        ),
+        "races_all_six_resolved": sum(
+            item["all_six_resolved"] for item in race_details
+        ),
+        "races_all_six_numeric_finish": sum(
+            item["all_six_numeric_finish"] for item in race_details
+        ),
+        "races_all_six_null": sum(
+            item["all_six_null"] for item in race_details
+        ),
+        "races_with_any_null": sum(
+            bool(item["null_boats"]) for item in race_details
+        ),
+        "races_with_official_status_codes": sum(
+            bool(item["official_status_boats"]) for item in race_details
+        ),
+        "races_with_cancellation_evidence": sum(
+            bool(item["cancellation_evidence"]) for item in race_details
+        ),
+        "races_with_duplicate_boats": sum(
+            bool(item["duplicate_boats"]) for item in race_details
+        ),
     })
-    for state in ("boat_missing", "key_missing", "null", "blank", "nonnumeric_status", "numeric_out_of_range", "numeric_1_to_6"):
-        summary[f"boat6_{state}"] = sum(x["boat6_state"] == state for x in anomalies)
-    return summary, anomalies, error_details
+
+    for state in (
+        "boat_missing",
+        "key_missing",
+        "null",
+        "blank",
+        "nonnumeric_value",
+        "unknown_numeric_code",
+        "numeric_finish",
+        "official_status_code",
+    ):
+        summary[f"boat6_{state}"] = sum(
+            item["boat6_state"] == state
+            for item in race_details
+        )
+
+    return summary, race_details, issues
+
+
+def write_csv(
+    path: Path,
+    rows: list[dict],
+    fieldnames: list[str],
+) -> None:
+    """Always write a header, including when there are zero errors."""
+    with path.open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=fieldnames,
+            extrasaction="ignore",
+        )
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main() -> None:
+    if not DATA_DIR.is_dir():
+        raise SystemExit(f"データフォルダがありません: {DATA_DIR}")
+
     OUT_DIR.mkdir(exist_ok=True)
-    summaries, races, error_details, file_errors = [], [], [], []
+
+    daily = []
+    races_all = []
+    issues = []
+    file_errors = []
 
     for path in sorted(DATA_DIR.glob("*.json")):
-        stage = "audit_file"
         try:
-            summary, race_rows, details = audit_file(path)
+            summary, race_rows, issue_rows = audit_file(path)
+
             if summary:
-                summaries.append(summary)
-                races.extend(race_rows)
-                error_details.extend(details)
+                daily.append(summary)
+                races_all.extend(race_rows)
+                issues.extend(issue_rows)
+
         except Exception as exc:
             file_errors.append({
                 "file": path.name,
-                "stage": stage,
+                "stage": "audit_file",
                 "error_type": type(exc).__name__,
                 "error_message": str(exc),
                 "traceback": traceback.format_exc(),
             })
-            error_details.append({
-                "error_type": "file_processing_error", "severity": "error",
-                "file": path.name, "date": path.stem, "stadium": "",
-                "race_no": "", "boat_no": "", "field": stage,
-                "raw_value": "",
-                "detail": f"{type(exc).__name__}: {exc}",
-                "recommended_check": "traceback列と元JSONの構造・文字コード・JSON形式を確認",
-            })
 
-    months = defaultdict(list)
-    for row in summaries:
-        if row.get("date", "").startswith(str(YEAR)):
-            months[row["date"][:6]].append(row)
+            add_issue(
+                issues,
+                error_type="file_processing_error",
+                severity="error",
+                file_name=path.name,
+                day_text=path.stem,
+                field="audit_file",
+                detail=f"{type(exc).__name__}: {exc}",
+                recommended_check="file_errors.csvのtracebackと元JSONを確認",
+            )
+
+    by_month = defaultdict(list)
+
+    for item in daily:
+        if item.get("date", "").startswith(str(YEAR)):
+            by_month[item["date"][:6]].append(item)
 
     monthly = []
-    for month, items in sorted(months.items()):
-        latest = max(int(x["date"][6:8]) for x in items)
-        expected = set(range(1, latest + 1))
-        found = {int(x["date"][6:8]) for x in items}
-        result = {
-            "month": month, "files_found": len(items),
-            "days_expected_through_latest_file": latest,
-            "missing_days": ",".join(map(str, sorted(expected - found))),
-            "file_coverage_complete_through_latest": expected == found,
-            "races": sum(x.get("race_count_actual", 0) for x in items),
-        }
-        fields = ["races_all_six_populated", "races_all_six_numeric",
-                  "races_with_cancellation_evidence", "races_with_duplicate_boats"]
-        fields += [f"boat6_{s}" for s in ("boat_missing", "key_missing", "null", "blank",
-                                           "nonnumeric_status", "numeric_out_of_range", "numeric_1_to_6")]
-        for field in fields:
-            result[field] = sum(x.get(field, 0) for x in items)
-        monthly.append(result)
 
-    write_csv(OUT_DIR / "daily_audit.csv", summaries)
-    write_csv(OUT_DIR / "race_anomalies.csv", [
-        x for x in races if not x["all_six_numeric_1_to_6"]
-        or x["duplicate_boats"] or x["cancellation_evidence"]
-    ])
-    write_csv(OUT_DIR / "monthly_summary.csv", monthly)
-    write_csv(OUT_DIR / "file_errors.csv", file_errors)
-    write_csv(OUT_DIR / "error_details.csv", error_details)
+    monthly_fields = [
+        "races_all_six_resolved",
+        "races_all_six_numeric_finish",
+        "races_all_six_null",
+        "races_with_any_null",
+        "races_with_official_status_codes",
+        "races_with_cancellation_evidence",
+        "races_with_duplicate_boats",
+    ]
+
+    monthly_fields += [
+        f"boat6_{state}"
+        for state in (
+            "boat_missing",
+            "key_missing",
+            "null",
+            "blank",
+            "nonnumeric_value",
+            "unknown_numeric_code",
+            "numeric_finish",
+            "official_status_code",
+        )
+    ]
+
+    for month, items in sorted(by_month.items()):
+        latest_day = max(
+            int(item["date"][6:8]) for item in items
+        )
+
+        expected_days = set(range(1, latest_day + 1))
+        found_days = {
+            int(item["date"][6:8]) for item in items
+        }
+
+        row = {
+            "month": month,
+            "files_found": len(items),
+            "days_expected_through_latest_file": latest_day,
+            "missing_days": ",".join(
+                map(str, sorted(expected_days - found_days))
+            ),
+            "file_coverage_complete_through_latest": (
+                expected_days == found_days
+            ),
+            "races": sum(
+                item["race_count_actual"] for item in items
+            ),
+        }
+
+        for field in monthly_fields:
+            row[field] = sum(
+                item.get(field, 0) for item in items
+            )
+
+        monthly.append(row)
+
+    daily_fields = sorted({
+        key for row in daily for key in row
+    })
+
+    race_fields = sorted({
+        key for row in races_all for key in row
+    })
+
+    issue_fields = [
+        "error_type",
+        "severity",
+        "file",
+        "date",
+        "stadium",
+        "race_no",
+        "boat_no",
+        "field",
+        "raw_value",
+        "detail",
+        "recommended_check",
+    ]
+
+    file_error_fields = [
+        "file",
+        "stage",
+        "error_type",
+        "error_message",
+        "traceback",
+    ]
+
+    monthly_csv_fields = sorted({
+        key for row in monthly for key in row
+    })
+
+    write_csv(
+        OUT_DIR / "daily_audit.csv",
+        daily,
+        daily_fields or ["date", "file"],
+    )
+
+    write_csv(
+        OUT_DIR / "monthly_summary.csv",
+        monthly,
+        monthly_csv_fields or ["month"],
+    )
+
+    write_csv(
+        OUT_DIR / "error_details.csv",
+        issues,
+        issue_fields,
+    )
+
+    write_csv(
+        OUT_DIR / "file_errors.csv",
+        file_errors,
+        file_error_fields,
+    )
+
+    review_rows = [
+        item for item in races_all
+        if (
+            not item["all_six_resolved"]
+            or item["official_status_boats"]
+            or item["cancellation_evidence"]
+            or item["duplicate_boats"]
+        )
+    ]
+
+    write_csv(
+        OUT_DIR / "race_anomalies.csv",
+        review_rows,
+        race_fields or ["date", "stadium", "race_no"],
+    )
 
     report = {
         "year": YEAR,
-        "files_found": len(summaries),
+        "files_found": len(daily),
         "file_error_count": len(file_errors),
         "file_errors": file_errors,
-        "detail_issue_count": len(error_details),
-        "error_details_file": "error_details.csv",
+        "detail_issue_count": len(issues),
+        "race_detail_count": len(races_all),
+        "status_code_definition": STATUS_CODES,
         "monthly_summary": monthly,
-        "race_detail_count": len(races),
-        "note": "file_errorsはファイル単位の処理失敗。error_detailsはレース・艇単位の異常と確認事項。異常値を自動修正しません。",
+        "interpretation": (
+            "place_number 1-6 is a numeric finishing place. "
+            "Codes 7-16 and 99 are recognized result/status codes, "
+            "not out-of-range errors. Null/missing/unknown values "
+            "remain unresolved. Cancellation text is only a review "
+            "flag, not an official cancellation verdict. "
+            "Source JSON is never modified."
+        ),
+        "error_details_file": "error_details.csv",
     }
+
     (OUT_DIR / "audit_report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2),
+        encoding="utf-8",
     )
 
-    md = [
-        "# BoatRace monthly data audit", "",
-        f"- Year: {YEAR}", f"- Daily JSON files audited: {len(summaries)}",
+    readme = [
+        "# BoatRace monthly data audit",
+        "",
+        f"- Year: {YEAR}",
+        f"- Daily JSON files audited: {len(daily)}",
         f"- File processing errors: {len(file_errors)}",
-        f"- Detailed data issues: {len(error_details)}", "",
-        "See `file_errors.csv` for file-level failures and `error_details.csv` for race/boat-level details.", "",
-        "| Month | Files | Days covered | Races | All six populated | All six numeric | Cancellation flags |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        f"- Detailed review items: {len(issues)}",
+        f"- Race records: {len(races_all)}",
+        "",
+        "## Classification",
+        "- numeric_finish: place_number 1-6",
+        "- official_status_code: place_number 7-16 or 99",
+        "- null / key_missing / blank: unresolved",
+        "- unknown_numeric_code: not listed in API code table",
+        "- cancellation text: review flag only",
+        "",
+        "See error_details.csv for boat-level details.",
+        "See file_errors.csv for file-processing failures.",
+        "",
+        "| Month | Files | Days | Races | All six resolved | "
+        "All six numeric | All six null | Status-code races |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
-    for m in monthly:
-        md.append(
-            f"| {m['month']} | {m['files_found']} | {m['days_expected_through_latest_file']} "
-            f"| {m['races']} | {m['races_all_six_populated']} | {m['races_all_six_numeric']} "
-            f"| {m['races_with_cancellation_evidence']} |"
+
+    for item in monthly:
+        readme.append(
+            f"| {item['month']} | {item['files_found']} | "
+            f"{item['days_expected_through_latest_file']} | "
+            f"{item['races']} | "
+            f"{item['races_all_six_resolved']} | "
+            f"{item['races_all_six_numeric_finish']} | "
+            f"{item['races_all_six_null']} | "
+            f"{item['races_with_official_status_codes']} |"
         )
-    (OUT_DIR / "README.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    (OUT_DIR / "README.md").write_text(
+        "\n".join(readme) + "\n",
+        encoding="utf-8",
+    )
 
     print(json.dumps({
-        "files_audited": len(summaries),
+        "files_audited": len(daily),
         "file_processing_errors": len(file_errors),
-        "detailed_data_issues": len(error_details),
-        "race_rows": len(races),
-        "reports": ["audit_report.json", "error_details.csv", "file_errors.csv",
-                    "race_anomalies.csv", "monthly_summary.csv", "daily_audit.csv"],
+        "race_records": len(races_all),
+        "detailed_review_items": len(issues),
+        "all_six_null_races": sum(
+            item["races_all_six_null"] for item in daily
+        ),
+        "status_code_races": sum(
+            item["races_with_official_status_codes"]
+            for item in daily
+        ),
+        "reports": [
+            "audit_report.json",
+            "daily_audit.csv",
+            "monthly_summary.csv",
+            "race_anomalies.csv",
+            "error_details.csv",
+            "file_errors.csv",
+            "README.md",
+        ],
     }, ensure_ascii=False, indent=2))
 
     if file_errors:
