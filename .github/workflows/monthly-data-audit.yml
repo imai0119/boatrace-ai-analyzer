@@ -1,0 +1,45 @@
+
+name: Monthly Race Data Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/races/**"
+      - "scripts/audit_monthly_race_data.py"
+      - ".github/workflows/monthly-data-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-race-data-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run read-only audit
+        run: python scripts/audit_monthly_race_data.py
+
+      - name: Upload audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-race-data-audit
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 30
