@@ -40,7 +40,35 @@ jobs:
         run: python scripts/archive_boat6_recommendations.py
       
       - name: Save analysis results
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          commit_message: "Update boat 6 race analysis data"
-          file_pattern: "data/races/*.json data/boat6_analysis.json data/boat6_recommendations.json data/recommendation_history/*.json"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/races/*.json
+          git add data/boat6_analysis.json
+          git add data/boat6_recommendations.json
+          git add data/recommendation_history/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update boat 6 race analysis data"
+          fi
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Rebase conflict. Manual review required."
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Push completed successfully."
+              exit 0
+            fi
+
+            echo "Push retry: ${attempt}/3"
+          done
+
+          echo "Push failed after 3 attempts."
+          exit 1
