@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T23:34:21.159759+09:00",
-  "files_read": 349,
+  "generated_at": "2026-12-16T00:05:18.253894+09:00",
+  "files_read": 350,
   "boat_number": 6,
   "definition": "枠番6の艇を対象。本番の進入コースはresult.racersのcourse_numberを使用。",
   "total_starts": 52181,
@@ -626487,12 +626487,12 @@
   ],
   "errors": [],
   "diagnostics": {
-    "races_found": 54384,
-    "results_found": 54384,
-    "result_racers_found": 54384,
-    "boat6_found": 54384,
+    "races_found": 54540,
+    "results_found": 54540,
+    "result_racers_found": 54540,
+    "boat6_found": 54540,
     "valid_places": 52181,
-    "excluded_places": 2203
+    "excluded_places": 2205
   },
   "notes": [
     "6号艇は枠番(entry_number)6として集計。",
