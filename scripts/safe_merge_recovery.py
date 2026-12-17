@@ -138,10 +138,15 @@ def inspect_date(date_text):
     path = DATA_DIR / f"{date_text}.json"
     if not path.is_file():
         raise RuntimeError(f"Existing JSON not found: {path}")
-
+    original_sha256 = file_sha256(path)
     with path.open("r", encoding="utf-8") as f:
         original = json.load(f)
-
+    
+    if file_sha256(path) != original_sha256:
+        raise RuntimeError(
+            f"{date_text}: original JSON changed during inspection"
+        )
+    
     api_payload = fetch_json(date_text)
     old_stadiums = unwrap(original)
     api_stadiums = unwrap(api_payload)
@@ -229,7 +234,7 @@ def inspect_date(date_text):
             f"got {complete}"
         )
 
-        return (
+    return (
         path, original, planned, changes,
         candidate_count, complete, original_sha256
     )
@@ -237,23 +242,29 @@ def inspect_date(date_text):
 
 def write_temp(path, payload):
     fd, temp_name = tempfile.mkstemp(
-        prefix=".recovery_", suffix=".json", dir=str(path.parent)
+        prefix=".recovery_",
+        suffix=".json",
+        dir=str(path.parent)
     )
+
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
             f.write("\n")
-                with open(temp_name, "r", encoding="utf-8") as f:
+
+        with open(temp_name, "r", encoding="utf-8") as f:
             written = json.load(f)
+
         if written != payload:
             raise RuntimeError(
                 f"Temporary JSON verification failed: {path}"
             )
+
         return Path(temp_name)
+
     except Exception:
         Path(temp_name).unlink(missing_ok=True)
         raise
-
 
 def verify_saved(path, changes, expected_payload):
     with path.open("r", encoding="utf-8") as f:
@@ -330,7 +341,7 @@ def main():
         print("DRY RUN: 元JSONは変更していません。")
         return
 
-        BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
 
     for path, _, _, _, _, _, _ in inspected:
         backup = BACKUP_DIR / path.name
