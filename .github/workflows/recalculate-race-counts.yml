@@ -1,0 +1,177 @@
+
+name: Recalculate race result counters
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "false = report only, true = update and commit"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  recalculate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Recalculate and verify counters
+        env:
+          APPLY: ${{ inputs.apply }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          expected = {
+              "20261210": {
+                  "race_count": 144,
+                  "races_with_results": 144,
+                  "races_with_boat6_numeric_place": 142,
+              },
+              "20261211": {
+                  "race_count": 156,
+                  "races_with_results": 156,
+                  "races_with_boat6_numeric_place": 154,
+              },
+              "20261214": {
+                  "race_count": 168,
+                  "races_with_results": 168,
+                  "races_with_boat6_numeric_place": 165,
+              },
+          }
+
+          apply = os.environ["APPLY"].lower() == "true"
+          plans = []
+
+          for date, expected_counts in expected.items():
+              path = pathlib.Path("data/races") / f"{date}.json"
+
+              if not path.is_file():
+                  raise SystemExit(f"Missing file: {path}")
+
+              original_text = path.read_text(encoding="utf-8")
+              doc = json.loads(original_text)
+
+              expected_date = f"{date[:4]}-{date[4:6]}-{date[6:8]}"
+              if doc.get("date") != expected_date:
+                  raise SystemExit(
+                      f"Date mismatch: {path} = {doc.get('date')}"
+                  )
+
+              original_data = json.dumps(
+                  doc.get("data"), ensure_ascii=False, sort_keys=True
+              )
+
+              stadiums = (
+                  doc.get("data", {})
+                     .get("programs", {})
+                     .get("stadiums", {})
+              )
+
+              race_rows = []
+
+              for stadium in stadiums.values():
+                  for race in stadium.get("races", {}).values():
+                      result = race.get("result") or {}
+                      racers = result.get("racers") or {}
+
+                      places = [
+                          racers.get(str(n), {}).get("place_number")
+                          for n in range(1, 7)
+                      ]
+
+                      all_six = all(v is not None for v in places)
+
+                      boat6 = places[5]
+                      numeric6 = (
+                          isinstance(boat6, int)
+                          and not isinstance(boat6, bool)
+                          and 1 <= boat6 <= 6
+                      )
+
+                      race_rows.append((all_six, numeric6))
+
+              actual = {
+                  "race_count": len(race_rows),
+                  "races_with_results": sum(
+                      all_six for all_six, _ in race_rows
+                  ),
+                  "races_with_boat6_numeric_place": sum(
+                      numeric6 for _, numeric6 in race_rows
+                  ),
+              }
+
+              if actual != expected_counts:
+                  raise SystemExit(
+                      f"Unexpected counts in {path}: "
+                      f"expected={expected_counts}, actual={actual}"
+                  )
+
+              plans.append((path, doc, actual, original_data))
+              print(f"VERIFIED: {path} {actual}")
+
+          if not apply:
+              print("REPORT ONLY: no files changed.")
+              raise SystemExit(0)
+
+          for path, doc, counts, original_data in plans:
+              for key, value in counts.items():
+                  doc[key] = value
+
+              if json.dumps(
+                  doc.get("data"), ensure_ascii=False, sort_keys=True
+              ) != original_data:
+                  raise SystemExit(
+                      f"Race data changed unexpectedly: {path}"
+                  )
+
+              path.write_text(
+                  json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8"
+              )
+
+              check = json.loads(path.read_text(encoding="utf-8"))
+
+              for key, value in counts.items():
+                  if check.get(key) != value:
+                      raise SystemExit(
+                          f"Post-write verification failed: {path} {key}"
+                      )
+
+              if json.dumps(
+                  check.get("data"), ensure_ascii=False, sort_keys=True
+              ) != original_data:
+                  raise SystemExit(
+                      f"Race data verification failed: {path}"
+                  )
+
+              print(f"UPDATED AND VERIFIED: {path}")
+
+          print("ALL THREE FILES VERIFIED SUCCESSFULLY.")
+          PY
+
+      - name: Commit recalculated counters
+        if: ${{ inputs.apply }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add \
+            data/races/20261210.json \
+            data/races/20261211.json \
+            data/races/20261214.json
+
+          if git diff --cached --quiet; then
+            echo "No counter changes required."
+          else
+            git commit -m "Recalculate race result counters"
+            git push
+          fi
