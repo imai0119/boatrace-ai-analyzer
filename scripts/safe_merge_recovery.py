@@ -6,6 +6,7 @@ import argparse
 import copy
 import csv
 import json
+import hashlib
 import os
 import shutil
 import tempfile
@@ -35,6 +36,14 @@ def fetch_json(date_text):
     with urllib.request.urlopen(req, timeout=60) as res:
         return json.loads(res.read().decode("utf-8"))
 
+def file_sha256(path):
+    digest = hashlib.sha256()
+
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            digest.update(chunk)
+
+    return digest.hexdigest()
 
 def unwrap(payload):
     if not isinstance(payload, dict):
@@ -220,7 +229,10 @@ def inspect_date(date_text):
             f"got {complete}"
         )
 
-    return path, original, planned, changes, candidate_count, complete
+        return (
+        path, original, planned, changes,
+        candidate_count, complete, original_sha256
+    )
 
 
 def write_temp(path, payload):
@@ -231,17 +243,25 @@ def write_temp(path, payload):
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
             f.write("\n")
-        with open(temp_name, "r", encoding="utf-8") as f:
-            json.load(f)
+                with open(temp_name, "r", encoding="utf-8") as f:
+            written = json.load(f)
+        if written != payload:
+            raise RuntimeError(
+                f"Temporary JSON verification failed: {path}"
+            )
         return Path(temp_name)
     except Exception:
         Path(temp_name).unlink(missing_ok=True)
         raise
 
 
-def verify_saved(path, changes):
+def verify_saved(path, changes, expected_payload):
     with path.open("r", encoding="utf-8") as f:
         saved = json.load(f)
+
+    if saved != expected_payload:
+        raise RuntimeError(f"Full JSON verification failed: {path}")
+
     stadiums = unwrap(saved)
 
     for item in changes:
@@ -310,46 +330,91 @@ def main():
         print("DRY RUN: 元JSONは変更していません。")
         return
 
-    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-    for path, _, _, _, _, _ in inspected:
+        BACKUP_DIR.mkdir(parents=True, exist_ok=True)
+
+    for path, _, _, _, _, _, _ in inspected:
         backup = BACKUP_DIR / path.name
         if backup.exists():
             raise RuntimeError(f"Backup already exists: {backup}")
 
     temps = []
-    backups = []
     replaced = []
 
     try:
         # 全ファイルの一時JSONを先に作成・検証
-        for path, _, planned, _, _, _ in inspected:
+        for path, _, planned, _, _, _, _ in inspected:
             temps.append((path, write_temp(path, planned)))
 
-        # 全バックアップを先に作成
-        for path, _, _, _, _, _ in inspected:
+        # 元ファイルが読み込み後に変更されていないか確認
+        for path, _, _, _, _, _, original_sha256 in inspected:
+            if file_sha256(path) != original_sha256:
+                raise RuntimeError(
+                    f"Original JSON changed after inspection: {path}"
+                )
+
+        # バックアップを作成して原本との完全一致を確認
+        for path, _, _, _, _, _, original_sha256 in inspected:
             backup = BACKUP_DIR / path.name
             shutil.copy2(path, backup)
-            backups.append((path, backup))
+            if file_sha256(backup) != original_sha256:
+                raise RuntimeError(
+                    f"Backup verification failed: {backup}"
+                )
+
+        # 置換直前にも原本を再確認
+        for path, _, _, _, _, _, original_sha256 in inspected:
+            if file_sha256(path) != original_sha256:
+                raise RuntimeError(
+                    f"Original JSON changed before replace: {path}"
+                )
 
         # 3ファイルを順次置換
         for path, temp_path in temps:
             os.replace(temp_path, path)
             replaced.append(path)
 
-        # 保存後の全艇データを再確認
-        for path, _, _, changes, _, _ in inspected:
-            verify_saved(path, changes)
+        # JSON全体と補完した値を再確認
+        for path, _, planned, changes, _, _, _ in inspected:
+            verify_saved(path, changes, planned)
 
-        print("復旧反映と保存後検証が完了しました。")
+        print("復旧反映と保存後の全JSON検証が完了しました。")
 
     except Exception:
-        # 途中失敗時は、置換済みファイルをバックアップから復元
+        # 失敗時はバックアップから原本を復元
         for path in reversed(replaced):
             backup = BACKUP_DIR / path.name
-            if backup.exists():
-                shutil.copy2(backup, path)
-        raise
+            expected_hash = next(
+                digest
+                for original_path, _, _, _, _, _, digest in inspected
+                if original_path == path
+            )
 
+            if backup.exists():
+                fd, restore_name = tempfile.mkstemp(
+                    prefix=".restore_",
+                    suffix=".json",
+                    dir=str(path.parent)
+                )
+                os.close(fd)
+
+                try:
+                    shutil.copy2(backup, restore_name)
+
+                    if file_sha256(Path(restore_name)) != expected_hash:
+                        raise RuntimeError(
+                            f"Restore copy verification failed: {path}"
+                        )
+
+                    os.replace(restore_name, path)
+
+                    if file_sha256(path) != expected_hash:
+                        raise RuntimeError(
+                            f"Restored original verification failed: {path}"
+                        )
+                finally:
+                    Path(restore_name).unlink(missing_ok=True)
+
+        raise
     finally:
         for _, temp_path in temps:
             temp_path.unlink(missing_ok=True)
