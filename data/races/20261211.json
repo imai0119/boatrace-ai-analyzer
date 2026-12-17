@@ -3,8 +3,8 @@
   "source": "https://boatraceopenapi.github.io/api/v1/today.json",
   "date": "2026-12-11",
   "race_count": 156,
-  "races_with_results": 1,
-  "races_with_boat6_numeric_place": 1,
+  "races_with_results": 156,
+  "races_with_boat6_numeric_place": 154,
   "preserved_completed_results": 0,
   "data": {
     "programs": {
