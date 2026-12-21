@@ -19,10 +19,27 @@ DATA_DIR = Path("data/races")
 BACKUP_DIR = Path("audit-output/recovery-backups")
 REPORT_DIR = Path("audit-output")
 
+# Race counts, NULL candidates, wrong-date candidates, verified cancellations.
 EXPECTED = {
-    "20261210": (144, 144),
-    "20261211": (156, 155),
-    "20261214": (168, 168),
+    "20261202": (144, 108, 0, 12),
+    "20261203": (144, 19, 41, 0),
+    "20261209": (120, 120, 0, 0),
+}
+# Previously checked against official results. Abort on any changed input
+# or output, including changes outside the finishing places.
+VERIFIED = {
+    "20261202": (
+        "a3eabce7807f575a88a149d5e052735c36237c122c2910bd60106d6ebcad9555",
+        "369e89850e7d4dc3b04ed0677e3e028a38995d6111fc7ae19a8e8584a1bfca80",
+    ),
+    "20261203": (
+        "30459713a0c9f8e19875b62b2b71a5b7174dbb800f6556731b7008bd17ca6ea0",
+        "1128643b6336f1417d0066dd1d32f897da4cd2bc53a932f1f2885638e758a364",
+    ),
+    "20261209": (
+        "00852bd2f1d75a06bfd310a9b8460bcd9e63939fa17fafd7feb5b9593d6895f3",
+        "b572cf8e6fb9d3c41239f904cd791216c04c3d823fce46e6a30aea580a25e0e1",
+    ),
 }
 STATUS_CODES = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 99}
 VALID_CODES = set(range(1, 7)) | STATUS_CODES
@@ -134,110 +151,104 @@ def race_keys(stadiums):
     return output
 
 
+def payload_digest(payload):
+    return hashlib.sha256(json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")).hexdigest()
+
+
 def inspect_date(date_text):
     path = DATA_DIR / f"{date_text}.json"
-    if not path.is_file():
-        raise RuntimeError(f"Existing JSON not found: {path}")
     original_sha256 = file_sha256(path)
+    expected_sha, expected_output = VERIFIED[date_text]
+    if original_sha256 != expected_sha:
+        raise RuntimeError(f"{date_text}: original differs from verified snapshot; re-audit required")
     with path.open("r", encoding="utf-8") as f:
         original = json.load(f)
-    
     if file_sha256(path) != original_sha256:
-        raise RuntimeError(
-            f"{date_text}: original JSON changed during inspection"
-        )
-    
+        raise RuntimeError(f"{date_text}: file changed during inspection")
     api_payload = fetch_json(date_text)
-    old_stadiums = unwrap(original)
-    api_stadiums = unwrap(api_payload)
-
-    old_keys = race_keys(old_stadiums)
-    api_keys = race_keys(api_stadiums)
-    if old_keys != api_keys:
-        raise RuntimeError(
-            f"{date_text}: old/API race-key sets differ "
-            f"(old-only={len(old_keys-api_keys)}, "
-            f"API-only={len(api_keys-old_keys)})"
-        )
-
-    total_expected, candidates_expected = EXPECTED[date_text]
-    if len(old_keys) != total_expected:
-        raise RuntimeError(
-            f"{date_text}: expected {total_expected} races, got {len(old_keys)}"
-        )
-
+    old_stadiums, api_stadiums = unwrap(original), unwrap(api_payload)
+    old_keys, api_keys = race_keys(old_stadiums), race_keys(api_stadiums)
+    total, missing_expected, wrong_expected, cancelled_expected = EXPECTED[date_text]
+    if old_keys != api_keys or len(old_keys) != total:
+        raise RuntimeError(f"{date_text}: race keys/count differ")
     planned = copy.deepcopy(original)
     planned_stadiums = unwrap(planned)
     changes = []
-    complete = 0
+    complete = missing = wrong = cancelled = boat6_numeric = 0
+    day = datetime.strptime(date_text, "%Y%m%d").strftime("%Y-%m-%d")
 
     for sid, race_no in sorted(old_keys):
-        old_race = get_races(planned_stadiums[sid])[race_no]
-        api_race = get_races(api_stadiums[sid])[race_no]
-        old_rows = racer_map(old_race)
-        api_rows = racer_map(api_race)
+        o = get_races(planned_stadiums[sid])[race_no]
+        a = get_races(api_stadiums[sid])[race_no]
+        race_id = (day, int(sid), int(race_no))
+        def identity(r):
+            return (r["date"], r["stadium_number"], r["race_number"])
+        if identity(o) != race_id or identity(a) != race_id:
+            raise RuntimeError(f"{date_text} {sid}/{race_no}: program identity mismatch")
+        old_rows, api_rows = racer_map(o), racer_map(a)
+        old_values = [value_state(old_rows[b]) for b in "123456"]
+        api_values = [value_state(api_rows[b]) for b in "123456"]
+        if identity(a["result"]) != race_id:
+            raise RuntimeError(f"{date_text} {sid}/{race_no}: API result identity mismatch")
 
-        old_values = {b: value_state(old_rows[b]) for b in "123456"}
-        api_values = {b: value_state(api_rows[b]) for b in "123456"}
+        old_null = all(row[0] == "null" for row in old_values)
+        if (date_text == "20261202" and sid == "11"):
+            if not old_null or not all(row[0] == "null" for row in api_values):
+                raise RuntimeError(f"{date_text} {sid}/{race_no}: cancelled race changed")
+            if identity(o["result"]) != race_id:
+                raise RuntimeError("Cancelled race identity mismatch")
+            cancelled += 1
+            continue
 
-        if any(api_values[b][0] != "valid" for b in "123456"):
-            raise RuntimeError(
-                f"{date_text} {sid}/{race_no}: API has unknown or missing value"
-            )
-
-        if all(old_values[b][0] == "valid" for b in "123456"):
+        if not all(row[0] == "valid" for row in api_values):
+            raise RuntimeError(f"{date_text} {sid}/{race_no}: incomplete API result")
+        for b in "123456":
+            if o["racers"][b]["number"] != a["racers"][b]["number"] or o["racers"][b]["number"] != api_rows[b]["number"]:
+                raise RuntimeError(f"{date_text} {sid}/{race_no}: racer registration mismatch")
+        if 1 <= api_values[5][1] <= 6:
+            boat6_numeric += 1
+        old_id = identity(o["result"])
+        if old_id != race_id:
+            if (date_text != "20261203" or old_id != ("2026-12-02", int(sid), int(race_no))
+                    or not all(row[0] == "valid" for row in old_values)):
+                raise RuntimeError(f"{date_text} {sid}/{race_no}: unapproved wrong-date result")
+            wrong += 1
+            action = "REPLACE_WRONG_DATE_RESULT"
+        elif old_null:
+            missing += 1
+            action = "FILL_NULL_RESULT"
+        else:
+            if not all(row[0] == "valid" for row in old_values) or o["result"] != a["result"]:
+                raise RuntimeError(f"{date_text} {sid}/{race_no}: existing result conflict")
             complete += 1
-            for b in "123456":
-                if old_values[b][1] != api_values[b][1]:
-                    raise RuntimeError(
-                        f"{date_text} {sid}/{race_no}: completed value conflict "
-                        f"at boat {b}"
-                    )
             continue
 
         for b in "123456":
-            if old_values[b][0] not in {"null", "missing", "blank"}:
-                raise RuntimeError(
-                    f"{date_text} {sid}/{race_no}: old value needs review "
-                    f"at boat {b}"
-                )
-
-        for b in "123456":
-            old_row = old_rows[b]
-            api_row = api_rows[b]
-            old_raw = old_row.get("place_number", None)
-            new_raw = api_row["place_number"]
-
-            old_row["place_number"] = new_raw
             changes.append({
-                "date": date_text,
-                "stadium_id": sid,
-                "race_no": race_no,
-                "boat": b,
-                "old_value": old_raw,
-                "new_value": new_raw,
+                "date": date_text, "stadium_id": sid, "race_no": race_no,
+                "boat": b, "action": action, "old_result_date": old_id[0],
+                "new_result_date": day,
+                "old_value": old_rows[b]["place_number"],
+                "new_value": api_rows[b]["place_number"],
             })
+        # Copy the verified result object as a unit (including raw status,
+        # racer identity, course, start timing, and payout); leave programs
+        # and previews intact.
+        o["result"] = copy.deepcopy(a["result"])
 
-    candidate_count = len(changes) // 6
-    if len(changes) % 6:
-        raise RuntimeError("Change count is not divisible by six")
-    if candidate_count != candidates_expected:
-        raise RuntimeError(
-            f"{date_text}: expected {candidates_expected} candidates, "
-            f"got {candidate_count}"
-        )
-
-    expected_complete = total_expected - candidates_expected
-    if complete != expected_complete:
-        raise RuntimeError(
-            f"{date_text}: expected {expected_complete} complete races, "
-            f"got {complete}"
-        )
-
-    return (
-        path, original, planned, changes,
-        candidate_count, complete, original_sha256
-    )
+    if (missing, wrong, cancelled, complete) != (
+        missing_expected, wrong_expected, cancelled_expected,
+        total - missing_expected - wrong_expected - cancelled_expected,
+    ):
+        raise RuntimeError(f"{date_text}: candidate counts differ")
+    planned["races_with_results"] = total - cancelled
+    planned["races_with_boat6_numeric_place"] = boat6_numeric
+    if payload_digest(planned) != expected_output:
+        raise RuntimeError(f"{date_text}: output differs from officially cross-checked snapshot; re-audit required")
+    print(f"{date_text}: NULL={missing}, wrong-date={wrong}, cancelled={cancelled}, protected={complete}, verified snapshot=OK")
+    return (path, original, planned, changes, missing + wrong, complete, original_sha256)
 
 
 def write_temp(path, payload):
@@ -316,9 +327,9 @@ def main():
             "already_complete=", result[5],
         )
 
-    if len(all_changes) != 467 * 6:
+    if len(all_changes) != 288 * 6:
         raise RuntimeError(
-            f"Expected 2802 boat fields, got {len(all_changes)}"
+            f"Expected 1728 boat rows, got {len(all_changes)}"
         )
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -327,13 +338,13 @@ def main():
         writer = csv.DictWriter(
             f, fieldnames=[
                 "date", "stadium_id", "race_no", "boat",
-                "old_value", "new_value"
+                "action", "old_result_date", "new_result_date", "old_value", "new_value"
             ]
         )
         writer.writeheader()
         writer.writerows(all_changes)
 
-    print("全日付の事前検証成功。補完候補467レース。")
+    print("全日付の事前検証成功。復旧候補288レース。")
     print("変更予定の艇データ:", len(all_changes))
     print("計画レポート:", report_path)
 
@@ -433,3 +444,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
