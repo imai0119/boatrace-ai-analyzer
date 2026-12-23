@@ -1,4 +1,3 @@
-
 name: Safe Result Recovery
 
 on:
@@ -14,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: safe-result-recovery
+  group: shared-data-writes
   cancel-in-progress: false
 
 jobs:
@@ -52,11 +51,11 @@ jobs:
 
             echo "バックアップ作成後、復旧を反映します"
             python scripts/safe_merge_recovery.py \
-              20261210 20261211 20261214 --apply
+              20261202 20261203 20261209 --apply
           else
             echo "DRY RUN：元JSONは変更しません"
             python scripts/safe_merge_recovery.py \
-              20261210 20261211 20261214
+              20261202 20261203 20261209
           fi
 
       - name: Check changed files
@@ -86,12 +85,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add \
-            data/races/20261210.json \
-            data/races/20261211.json \
-            data/races/20261214.json \
-            audit-output/recovery-backups/20261210.json \
-            audit-output/recovery-backups/20261211.json \
-            audit-output/recovery-backups/20261214.json \
+            data/races/20261202.json \
+            data/races/20261203.json \
+            data/races/20261209.json \
+            audit-output/recovery-backups/20261202.json \
+            audit-output/recovery-backups/20261203.json \
+            audit-output/recovery-backups/20261209.json \
             audit-output/safe_recovery_plan.csv
 
           if git diff --cached --quiet; then
