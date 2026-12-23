@@ -61,7 +61,7 @@ jobs:
       - name: Check changed files
         if: ${{ inputs.apply }}
         run: |
-          git diff --check
+          git -c core.whitespace=cr-at-eol diff --check
           git status --short
 
       - name: Upload recovery reports and backups
