@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Strict, date-limited BoatRace result recovery."""
 
@@ -21,24 +20,14 @@ REPORT_DIR = Path("audit-output")
 
 # Race counts, NULL candidates, wrong-date candidates, verified cancellations.
 EXPECTED = {
-    "20261202": (144, 108, 0, 12),
-    "20261203": (144, 19, 41, 0),
-    "20261209": (120, 120, 0, 0),
+    "20261201": (144, 14, 0, 0),
 }
 # Previously checked against official results. Abort on any changed input
 # or output, including changes outside the finishing places.
 VERIFIED = {
-    "20261202": (
-        "a3eabce7807f575a88a149d5e052735c36237c122c2910bd60106d6ebcad9555",
-        "369e89850e7d4dc3b04ed0677e3e028a38995d6111fc7ae19a8e8584a1bfca80",
-    ),
-    "20261203": (
-        "30459713a0c9f8e19875b62b2b71a5b7174dbb800f6556731b7008bd17ca6ea0",
-        "1128643b6336f1417d0066dd1d32f897da4cd2bc53a932f1f2885638e758a364",
-    ),
-    "20261209": (
-        "00852bd2f1d75a06bfd310a9b8460bcd9e63939fa17fafd7feb5b9593d6895f3",
-        "b572cf8e6fb9d3c41239f904cd791216c04c3d823fce46e6a30aea580a25e0e1",
+    "20261201": (
+        "37e1587e0d24eeb127b008b1feaa8ca9915f36bdbfc8af7085f6cc2c53522920",
+        "6bb491074f7e2c617539578cf2911a7d1cdfe0ee95f98f36c9dedd94c3d4bf99",
     ),
 }
 STATUS_CODES = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 99}
@@ -308,7 +297,7 @@ def main():
     if len(set(args.dates)) != len(args.dates):
         raise SystemExit("Duplicate dates are not allowed")
     if set(args.dates) != set(EXPECTED):
-        raise SystemExit("All three approved dates must be supplied together")
+        raise SystemExit("Only the approved date 20261201 is allowed")
 
     for date_text in args.dates:
         datetime.strptime(date_text, "%Y%m%d")
@@ -327,16 +316,16 @@ def main():
             "already_complete=", result[5],
         )
 
-    if len(all_changes) != 288 * 6:
+    if len(all_changes) != 14 * 6:
         raise RuntimeError(
-            f"Expected 1728 boat rows, got {len(all_changes)}"
+            f"Expected 84 boat rows, got {len(all_changes)}"
         )
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     report_path = REPORT_DIR / "safe_recovery_plan.csv"
     with report_path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(
-            f, fieldnames=[
+            f, lineterminator="\n", fieldnames=[
                 "date", "stadium_id", "race_no", "boat",
                 "action", "old_result_date", "new_result_date", "old_value", "new_value"
             ]
@@ -344,7 +333,7 @@ def main():
         writer.writeheader()
         writer.writerows(all_changes)
 
-    print("全日付の事前検証成功。復旧候補288レース。")
+    print("全日付の事前検証成功。復旧候補14レース。")
     print("変更予定の艇データ:", len(all_changes))
     print("計画レポート:", report_path)
 
@@ -444,4 +433,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
