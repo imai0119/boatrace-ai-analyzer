@@ -1,437 +1,251 @@
 #!/usr/bin/env python3
-"""Strict, date-limited BoatRace result recovery."""
-
+"""Recover only verified missing 2026-12 result/preview fields."""
 import argparse
 import copy
 import csv
-import json
 import hashlib
+import json
 import os
-import shutil
+from pathlib import Path
 import tempfile
 import urllib.request
-from datetime import datetime
-from pathlib import Path
 
-BASE_URL = "https://boatraceopenapi.github.io/api/v1"
-DATA_DIR = Path("data/races")
-BACKUP_DIR = Path("audit-output/recovery-backups")
-REPORT_DIR = Path("audit-output")
-
-# Race counts, NULL candidates, wrong-date candidates, verified cancellations.
-EXPECTED = {
-    "20261201": (144, 14, 0, 0),
-}
-# Previously checked against official results. Abort on any changed input
-# or output, including changes outside the finishing places.
+BASE = "https://boatraceopenapi.github.io/api/v1/2026"
+DATA = Path("data/races")
+AUDIT = Path("audit-output")
+BACKUP = AUDIT / "recovery-backups" / "detail-preview-202612"
+REPORT = AUDIT / "safe_recovery_details_plan.csv"
+# Each row: total, cancelled, result targets, preview targets, union,
+# original file SHA256, canonical API SHA256, canonical planned SHA256.
 VERIFIED = {
-    "20261201": (
-        "37e1587e0d24eeb127b008b1feaa8ca9915f36bdbfc8af7085f6cc2c53522920",
-        "6bb491074f7e2c617539578cf2911a7d1cdfe0ee95f98f36c9dedd94c3d4bf99",
-    ),
+    '20261201': (144, 0, 0, 9, 9, '958410b22454cbc194de621ac65a1ec3b63c43e6dc3448175ef8ef3321f78ce9', '00dbde239fa79a6eee1d11da56b6994d9703a96bb5f9f53dbd1c66fc318e446e', '772d5f9bb94934a495e5b3949b906414eae8ed97b93aa1eb49f2f4311b90f9f9'),
+    '20261202': (144, 12, 0, 101, 101, '413de9dbdb46d83e3671856c57e83cf17fcd34686134a9a0789e565aa8a53a70', 'a5e3a8cd883cdb78fecec0074b1d320d45244a6e301905669265956ff67b7cea', 'a9e828fc2cfba8018b7044ff3435541c749b0b08585579b54d04ffb13e9720c6'),
+    '20261203': (144, 0, 0, 48, 48, 'a709bda02eae1a4d78713264ac212f359c60cebcbf00b6a23fd2bdb702361996', '29f2ef03fdc0fa2771c7999dc349ef153471ffa09fa3d603ab81beb2bb14d81f', '94a9c97421086e87b3e973e59761012a4b420d85aa169b7f1104cd9640d12200'),
+    '20261209': (120, 0, 0, 118, 118, 'dc94e53ac3d0aac637527532b05804f96ae7eb8b880050e2211982d4ee69c464', '3f386df9345c228679989912399bfc0028ec45034f4f84c62e156df195127103', 'e256602165bf6061b9db5a7ce7366a4ff6432f077ea132b9d99977ea2c677633'),
+    '20261210': (144, 0, 144, 141, 144, '7b818780e67395bc53af76592a713aa9a3c51b15b10c595af562dea153b079d3', '8c036cac955835b08173a86c8e3cac70541b23b13949c64ac6263c1d6e7fe36c', 'd45fc6f0f6b6c397f6073fb1ecf6f62f51724b2950dcbf9708124e233aa1406a'),
+    '20261211': (156, 0, 155, 152, 155, '25e4b7ea803f21b4be3e97618ce17883e26606a3136f72596409edd6815f4e5a', 'c618f554bdfb62e961368666cf375f6ab74b31f49d0ce35f4e5d0b140f8e8887', 'c4543b378d2ba3cd17158e2a51ed6c4e28cda9a70f4fed46a08fd099ac3721f2'),
+    '20261214': (168, 0, 168, 166, 168, 'c36ad2b41fae8aa06336f8f80d6e4d3e37dfc0cb889efd5e2f1b3ce0297fe4f9', '31a55845ca9265d61058c7fffef8e7c5a466fdaade6b29a1dc558417f669a768', '8d9002c4cccb8290e93f6d60847be7067c30325e083152656f3659d3bb723777'),
 }
-STATUS_CODES = {7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 99}
-VALID_CODES = set(range(1, 7)) | STATUS_CODES
+BOATS = set("123456")
+CODES = set(range(1, 17)) | {99}
 
 
-def fetch_json(date_text):
-    url = f"{BASE_URL}/{date_text[:4]}/{date_text}.json"
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "BoatraceAIAnalyzer/1.0"}
-    )
-    with urllib.request.urlopen(req, timeout=60) as res:
-        return json.loads(res.read().decode("utf-8"))
-
-def file_sha256(path):
-    digest = hashlib.sha256()
-
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            digest.update(chunk)
-
-    return digest.hexdigest()
-
-def unwrap(payload):
-    if not isinstance(payload, dict):
-        raise ValueError("JSON root is not an object")
-    data = payload.get("data", payload)
-    if not isinstance(data, dict):
-        raise ValueError("data is not an object")
-    programs = data.get("programs")
-    if not isinstance(programs, dict):
-        raise ValueError("programs is missing")
-    stadiums = programs.get("stadiums")
-    if not isinstance(stadiums, dict):
-        raise ValueError("stadiums is missing")
-    return stadiums
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
 
 
-def get_races(stadium):
-    if not isinstance(stadium, dict):
-        raise ValueError("stadium is not an object")
-    races = stadium.get("races")
-    if not isinstance(races, dict):
-        raise ValueError("races is missing or invalid")
-    return races
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
 
 
-def racer_map(race):
-    if not isinstance(race, dict):
-        raise ValueError("race is not an object")
-    result = race.get("result")
-    if not isinstance(result, dict):
-        raise ValueError("result is missing")
-    racers = result.get("racers")
-    if isinstance(racers, dict):
-        items = racers.items()
-    elif isinstance(racers, list):
-        items = [(None, x) for x in racers]
-    else:
-        raise ValueError("racers is missing or invalid")
+def digest(obj):
+    return sha(json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                          separators=(",", ":")).encode("utf-8"))
 
-    rows = {}
-    for key, row in items:
-        if not isinstance(row, dict):
-            raise ValueError("racer row is not an object")
-        boat = str(row.get("entry_number", key or "")).strip()
-        if boat not in {"1", "2", "3", "4", "5", "6"}:
-            continue
-        if boat in rows:
-            raise ValueError(f"duplicate boat number: {boat}")
-        rows[boat] = row
 
-    if set(rows) != set("123456"):
-        raise ValueError("not exactly six distinct boat rows")
+def races(payload):
+    return {(int(s), int(n)): r
+            for s, st in payload.get("data", payload)["programs"]["stadiums"].items()
+            for n, r in st["races"].items()}
+
+
+def identity(obj):
+    return (obj["date"], obj["stadium_number"], obj["race_number"])
+
+
+def racers(obj):
+    rows = obj["racers"]
+    require(set(rows) == BOATS, "Unexpected boat keys")
+    for b, row in rows.items():
+        require(row["entry_number"] == int(b), "Wrong boat number")
     return rows
 
 
-def value_state(row):
-    if "place_number" not in row:
-        return "missing", None
-    raw = row["place_number"]
-    if raw is None:
-        return "null", None
-    if isinstance(raw, bool):
-        return "unknown", None
-    if isinstance(raw, int):
-        number = raw
-    elif isinstance(raw, float) and raw.is_integer():
-        number = int(raw)
-    elif isinstance(raw, str):
-        raw_text = raw.strip()
-        if not raw_text:
-            return "blank", None
-        if not raw_text.lstrip("-").isdigit():
-            return "unknown", None
-        number = int(raw_text)
-    else:
-        return "unknown", None
-
-    if number not in VALID_CODES:
-        return "unknown", number
-    return "valid", number
+def fetch(day):
+    request = urllib.request.Request(
+        f"{BASE}/{day}.json", headers={"User-Agent": "BoatraceAIAnalyzer/1.0"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return json.load(response)
 
 
-def race_keys(stadiums):
-    output = set()
-    for sid, stadium in stadiums.items():
-        for race_no in get_races(stadium):
-            output.add((str(sid), str(race_no)))
-    return output
+def fill(old, source, *, allow_empty_lists=False, prefix="", changes=None):
+    """Fill nulls only; existing values (including zero/False) never change."""
+    require(isinstance(old, dict) and isinstance(source, dict), "Bad field object")
+    if changes is None:
+        changes = []
+    for key, value in old.items():
+        if key not in source:
+            continue
+        fresh = source[key]
+        field = f"{prefix}/{key}"
+        if isinstance(value, dict):
+            require(isinstance(fresh, dict), f"Invalid source type {field}")
+            fill(value, fresh, allow_empty_lists=allow_empty_lists,
+                 prefix=field, changes=changes)
+        elif (value is None and fresh is not None) or (
+            allow_empty_lists and value == [] and isinstance(fresh, list) and fresh
+            and (field.startswith("/payouts/") or field == "/refunds")
+        ):
+            old[key] = copy.deepcopy(fresh)
+            changes.append(field)
+    return changes
 
 
-def payload_digest(payload):
-    return hashlib.sha256(json.dumps(
-        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
-    ).encode("utf-8")).hexdigest()
+def protect(old, new, path="", allowed_lists=False):
+    """Verify no existing values are changed, removed, or new keys added."""
+    if isinstance(old, dict):
+        require(isinstance(new, dict) and old.keys() == new.keys(),
+                f"Existing keys changed: {path}")
+        for k, v in old.items():
+            protect(v, new[k], path + "/" + k, allowed_lists)
+    elif old is not None and not (
+        allowed_lists and old == [] and
+        (path.startswith("/payouts/") or path == "/refunds")
+    ):
+        require(type(old) == type(new) and old == new, f"Protected value changed: {path}")
 
 
-def inspect_date(date_text):
-    path = DATA_DIR / f"{date_text}.json"
-    original_sha256 = file_sha256(path)
-    expected_sha, expected_output = VERIFIED[date_text]
-    if original_sha256 != expected_sha:
-        raise RuntimeError(f"{date_text}: original differs from verified snapshot; re-audit required")
-    with path.open("r", encoding="utf-8") as f:
-        original = json.load(f)
-    if file_sha256(path) != original_sha256:
-        raise RuntimeError(f"{date_text}: file changed during inspection")
-    api_payload = fetch_json(date_text)
-    old_stadiums, api_stadiums = unwrap(original), unwrap(api_payload)
-    old_keys, api_keys = race_keys(old_stadiums), race_keys(api_stadiums)
-    total, missing_expected, wrong_expected, cancelled_expected = EXPECTED[date_text]
-    if old_keys != api_keys or len(old_keys) != total:
-        raise RuntimeError(f"{date_text}: race keys/count differ")
+def make_plan(day, original, source):
     planned = copy.deepcopy(original)
-    planned_stadiums = unwrap(planned)
-    changes = []
-    complete = missing = wrong = cancelled = boat6_numeric = 0
-    day = datetime.strptime(date_text, "%Y%m%d").strftime("%Y-%m-%d")
-
-    for sid, race_no in sorted(old_keys):
-        o = get_races(planned_stadiums[sid])[race_no]
-        a = get_races(api_stadiums[sid])[race_no]
-        race_id = (day, int(sid), int(race_no))
-        def identity(r):
-            return (r["date"], r["stadium_number"], r["race_number"])
-        if identity(o) != race_id or identity(a) != race_id:
-            raise RuntimeError(f"{date_text} {sid}/{race_no}: program identity mismatch")
-        old_rows, api_rows = racer_map(o), racer_map(a)
-        old_values = [value_state(old_rows[b]) for b in "123456"]
-        api_values = [value_state(api_rows[b]) for b in "123456"]
-        if identity(a["result"]) != race_id:
-            raise RuntimeError(f"{date_text} {sid}/{race_no}: API result identity mismatch")
-
-        old_null = all(row[0] == "null" for row in old_values)
-        if (date_text == "20261202" and sid == "11"):
-            if not old_null or not all(row[0] == "null" for row in api_values):
-                raise RuntimeError(f"{date_text} {sid}/{race_no}: cancelled race changed")
-            if identity(o["result"]) != race_id:
-                raise RuntimeError("Cancelled race identity mismatch")
+    old, api, out = races(original), races(source), races(planned)
+    require(old.keys() == api.keys(), f"{day}: race keys changed")
+    logs = []
+    result_count = preview_count = cancelled = union = 0
+    date = f"{day[:4]}-{day[4:6]}-{day[6:]}"
+    for key, race in sorted(old.items()):
+        a, o = api[key], out[key]
+        rid = (date, *key)
+        for obj in (race, a, race["result"], a["result"], race["preview"], a["preview"]):
+            require(identity(obj) == rid, f"{day} {key}: wrong race/date")
+        br, ar = racers(race["result"]), racers(a["result"])
+        bp, ap = racers(race["preview"]), racers(a["preview"])
+        old_places = [br[b]["place_number"] for b in sorted(BOATS)]
+        api_places = [ar[b]["place_number"] for b in sorted(BOATS)]
+        require(old_places == api_places, f"{day} {key}: finishing places changed")
+        if all(p is None for p in old_places):
+            require(day == "20261202" and key[0] == 11,
+                    f"{day} {key}: unexpected cancelled race")
             cancelled += 1
             continue
+        require(all(type(p) is int and p in CODES for p in old_places),
+                f"{day} {key}: unexpected finishing place")
+        for b in BOATS:
+            number = racers(race)[b]["number"]
+            require(number == racers(a)[b]["number"] == ar[b]["number"],
+                    f"{day} {key}/{b}: registration mismatch")
+            require(br[b]["number"] in (None, number),
+                    f"{day} {key}/{b}: existing registration mismatch")
 
-        if not all(row[0] == "valid" for row in api_values):
-            raise RuntimeError(f"{date_text} {sid}/{race_no}: incomplete API result")
-        for b in "123456":
-            if o["racers"][b]["number"] != a["racers"][b]["number"] or o["racers"][b]["number"] != api_rows[b]["number"]:
-                raise RuntimeError(f"{date_text} {sid}/{race_no}: racer registration mismatch")
-        if 1 <= api_values[5][1] <= 6:
-            boat6_numeric += 1
-        old_id = identity(o["result"])
-        if old_id != race_id:
-            if (date_text != "20261203" or old_id != ("2026-12-02", int(sid), int(race_no))
-                    or not all(row[0] == "valid" for row in old_values)):
-                raise RuntimeError(f"{date_text} {sid}/{race_no}: unapproved wrong-date result")
-            wrong += 1
-            action = "REPLACE_WRONG_DATE_RESULT"
-        elif old_null:
-            missing += 1
-            action = "FILL_NULL_RESULT"
-        else:
-            if not all(row[0] == "valid" for row in old_values) or o["result"] != a["result"]:
-                raise RuntimeError(f"{date_text} {sid}/{race_no}: existing result conflict")
-            complete += 1
+        rm = any(br[b]["number"] is None for b in BOATS)
+        pm = any(bp[b]["exhibition_time"] is None and
+                 ap[b]["exhibition_time"] is not None for b in BOATS)
+        if not (rm or pm):
             continue
+        result_changes = preview_changes = []
+        if rm:
+            result_changes = fill(o["result"], a["result"], allow_empty_lists=True)
+            protect(race["result"], o["result"], allowed_lists=True)
+            require(all(x["number"] is not None for x in racers(o["result"]).values()),
+                    f"{day} {key}: result still incomplete")
+        if pm:
+            # Existing weather values and parts lists remain untouched.
+            preview_changes = fill(o["preview"], a["preview"])
+            protect(race["preview"], o["preview"])
+            for b in BOATS:
+                require(ap[b]["exhibition_time"] is None or
+                        racers(o["preview"])[b]["exhibition_time"] ==
+                        ap[b]["exhibition_time"], f"{day} {key}: exhibition mismatch")
+        require([racers(o["result"])[b]["place_number"] for b in sorted(BOATS)] ==
+                old_places, f"{day} {key}: protected finishing place changed")
+        require(not rm or bool(result_changes), "Empty result patch")
+        require(not pm or bool(preview_changes), "Empty preview patch")
+        result_count += rm
+        preview_count += pm
+        union += 1
+        logs.append((day, *key, int(rm), int(pm),
+                     len(result_changes), len(preview_changes)))
+    return planned, (len(old), cancelled, result_count, preview_count, union), logs
 
-        for b in "123456":
-            changes.append({
-                "date": date_text, "stadium_id": sid, "race_no": race_no,
-                "boat": b, "action": action, "old_result_date": old_id[0],
-                "new_result_date": day,
-                "old_value": old_rows[b]["place_number"],
-                "new_value": api_rows[b]["place_number"],
-            })
-        # Copy the verified result object as a unit (including raw status,
-        # racer identity, course, start timing, and payout); leave programs
-        # and previews intact.
-        o["result"] = copy.deepcopy(a["result"])
 
-    if (missing, wrong, cancelled, complete) != (
-        missing_expected, wrong_expected, cancelled_expected,
-        total - missing_expected - wrong_expected - cancelled_expected,
-    ):
-        raise RuntimeError(f"{date_text}: candidate counts differ")
-    planned["races_with_results"] = total - cancelled
-    planned["races_with_boat6_numeric_place"] = boat6_numeric
-    if payload_digest(planned) != expected_output:
-        raise RuntimeError(f"{date_text}: output differs from officially cross-checked snapshot; re-audit required")
-    print(f"{date_text}: NULL={missing}, wrong-date={wrong}, cancelled={cancelled}, protected={complete}, verified snapshot=OK")
-    return (path, original, planned, changes, missing + wrong, complete, original_sha256)
-
-
-def write_temp(path, payload):
-    fd, temp_name = tempfile.mkstemp(
-        prefix=".recovery_",
-        suffix=".json",
-        dir=str(path.parent)
-    )
-
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-            f.write("\n")
-
-        with open(temp_name, "r", encoding="utf-8") as f:
-            written = json.load(f)
-
-        if written != payload:
-            raise RuntimeError(
-                f"Temporary JSON verification failed: {path}"
-            )
-
-        return Path(temp_name)
-
-    except Exception:
-        Path(temp_name).unlink(missing_ok=True)
-        raise
-
-def verify_saved(path, changes, expected_payload):
-    with path.open("r", encoding="utf-8") as f:
-        saved = json.load(f)
-
-    if saved != expected_payload:
-        raise RuntimeError(f"Full JSON verification failed: {path}")
-
-    stadiums = unwrap(saved)
-
-    for item in changes:
-        race = get_races(stadiums[item["stadium_id"]])[item["race_no"]]
-        rows = racer_map(race)
-        state, value = value_state(rows[item["boat"]])
-        expected_state, expected_value = value_state(
-            {"place_number": item["new_value"]}
-        )
-        if state != expected_state or value != expected_value:
-            raise RuntimeError(
-                f"Post-save verification failed: {item}"
-            )
+def stage(path, raw):
+    fd, name = tempfile.mkstemp(prefix=".recovery-", dir=path.parent)
+    with os.fdopen(fd, "wb") as f:
+        f.write(raw)
+    return Path(name)
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("dates", nargs="*", default=sorted(EXPECTED))
-    parser.add_argument("--apply", action="store_true")
-    args = parser.parse_args()
-
-    if len(set(args.dates)) != len(args.dates):
-        raise SystemExit("Duplicate dates are not allowed")
-    if set(args.dates) != set(EXPECTED):
-        raise SystemExit("Only the approved date 20261201 is allowed")
-
-    for date_text in args.dates:
-        datetime.strptime(date_text, "%Y%m%d")
-
-    # 全日付を先に検証。1日でも失敗すれば書き込みなし。
-    inspected = []
-    all_changes = []
-    for date_text in args.dates:
-        result = inspect_date(date_text)
-        inspected.append(result)
-        all_changes.extend(result[3])
-        print(
-            date_text,
-            "races=", EXPECTED[date_text][0],
-            "candidates=", result[4],
-            "already_complete=", result[5],
-        )
-
-    if len(all_changes) != 14 * 6:
-        raise RuntimeError(
-            f"Expected 84 boat rows, got {len(all_changes)}"
-        )
-
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    report_path = REPORT_DIR / "safe_recovery_plan.csv"
-    with report_path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(
-            f, lineterminator="\n", fieldnames=[
-                "date", "stadium_id", "race_no", "boat",
-                "action", "old_result_date", "new_result_date", "old_value", "new_value"
-            ]
-        )
-        writer.writeheader()
-        writer.writerows(all_changes)
-
-    print("全日付の事前検証成功。復旧候補14レース。")
-    print("変更予定の艇データ:", len(all_changes))
-    print("計画レポート:", report_path)
-
+    p = argparse.ArgumentParser()
+    p.add_argument("dates", nargs="+")
+    p.add_argument("--apply", action="store_true")
+    args = p.parse_args()
+    require(args.dates == sorted(VERIFIED), "All seven approved dates must be supplied")
+    plans = []
+    logs = []
+    for day in args.dates:
+        total, cancelled, rc, pc, uc, old_hash, source_hash, output_hash = VERIFIED[day]
+        path = DATA / f"{day}.json"
+        raw = path.read_bytes()
+        require(sha(raw) == old_hash, f"{day}: original file changed, re-audit required")
+        old = json.loads(raw)
+        source = fetch(day)
+        require(digest(source) == source_hash, f"{day}: API changed, re-audit required")
+        planned, counts, rows = make_plan(day, old, source)
+        require(counts == (total, cancelled, rc, pc, uc), f"{day}: counts changed")
+        require(digest(planned) == output_hash, f"{day}: planned output changed")
+        raw_new = (json.dumps(planned, ensure_ascii=False, indent=2) + "\n").encode()
+        require(json.loads(raw_new) == planned, f"{day}: output validation failed")
+        plans.append((path, raw, raw_new))
+        logs.extend(rows)
+        print(f"{day}: result={rc}, preview={pc}, unique={uc}, cancelled={cancelled}, VERIFIED")
+    require(len(logs) == 743 and sum(x[3] for x in logs) == 467 and
+            sum(x[4] for x in logs) == 735, "Unexpected grand totals")
+    AUDIT.mkdir(exist_ok=True)
+    with REPORT.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(("date", "stadium_id", "race_no", "result_missing",
+                         "preview_missing", "result_fields_filled", "preview_fields_filled"))
+        writer.writerows(logs)
+    print("TOTAL: result=467, preview=735, unique=743")
     if not args.apply:
-        print("DRY RUN: 元JSONは変更していません。")
+        print("DRY RUN: all JSON files untouched")
         return
-
-    BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-
-    for path, _, _, _, _, _, _ in inspected:
-        backup = BACKUP_DIR / path.name
-        if backup.exists():
-            raise RuntimeError(f"Backup already exists: {backup}")
-
-    temps = []
+    # Preflight the entire batch before writing any backup or race file.
+    for path, raw, _ in plans:
+        require(path.read_bytes() == raw, f"Original changed during validation: {path}")
+        backup = BACKUP / path.name
+        require(not backup.exists() or backup.read_bytes() == raw,
+                f"An unrelated backup would be overwritten: {backup}")
+    BACKUP.mkdir(parents=True, exist_ok=True)
+    for path, raw, _ in plans:
+        backup = BACKUP / path.name
+        if not backup.exists():
+            with backup.open("xb") as f:
+                f.write(raw)
+        require(backup.read_bytes() == raw, f"Backup validation failed: {backup}")
+    staged = []
     replaced = []
-
     try:
-        # 全ファイルの一時JSONを先に作成・検証
-        for path, _, planned, _, _, _, _ in inspected:
-            temps.append((path, write_temp(path, planned)))
-
-        # 元ファイルが読み込み後に変更されていないか確認
-        for path, _, _, _, _, _, original_sha256 in inspected:
-            if file_sha256(path) != original_sha256:
-                raise RuntimeError(
-                    f"Original JSON changed after inspection: {path}"
-                )
-
-        # バックアップを作成して原本との完全一致を確認
-        for path, _, _, _, _, _, original_sha256 in inspected:
-            backup = BACKUP_DIR / path.name
-            shutil.copy2(path, backup)
-            if file_sha256(backup) != original_sha256:
-                raise RuntimeError(
-                    f"Backup verification failed: {backup}"
-                )
-
-        # 置換直前にも原本を再確認
-        for path, _, _, _, _, _, original_sha256 in inspected:
-            if file_sha256(path) != original_sha256:
-                raise RuntimeError(
-                    f"Original JSON changed before replace: {path}"
-                )
-
-        # 3ファイルを順次置換
-        for path, temp_path in temps:
-            os.replace(temp_path, path)
-            replaced.append(path)
-
-        # JSON全体と補完した値を再確認
-        for path, _, planned, changes, _, _, _ in inspected:
-            verify_saved(path, changes, planned)
-
-        print("復旧反映と保存後の全JSON検証が完了しました。")
-
-    except Exception:
-        # 失敗時はバックアップから原本を復元
-        for path in reversed(replaced):
-            backup = BACKUP_DIR / path.name
-            expected_hash = next(
-                digest
-                for original_path, _, _, _, _, _, digest in inspected
-                if original_path == path
-            )
-
-            if backup.exists():
-                fd, restore_name = tempfile.mkstemp(
-                    prefix=".restore_",
-                    suffix=".json",
-                    dir=str(path.parent)
-                )
-                os.close(fd)
-
-                try:
-                    shutil.copy2(backup, restore_name)
-
-                    if file_sha256(Path(restore_name)) != expected_hash:
-                        raise RuntimeError(
-                            f"Restore copy verification failed: {path}"
-                        )
-
-                    os.replace(restore_name, path)
-
-                    if file_sha256(path) != expected_hash:
-                        raise RuntimeError(
-                            f"Restored original verification failed: {path}"
-                        )
-                finally:
-                    Path(restore_name).unlink(missing_ok=True)
-
+        for path, raw, new in plans:
+            temp = stage(path, new)
+            staged.append((path, raw, temp))
+            require(temp.read_bytes() == new, "Staged output changed")
+        for path, raw, temp in staged:
+            require(path.read_bytes() == raw, f"Original changed before apply: {path}")
+            os.replace(temp, path)
+            replaced.append((path, raw))
+        for path, _, new in plans:
+            require(path.read_bytes() == new, f"Write validation failed: {path}")
+    except BaseException:
+        for path, raw in reversed(replaced):
+            os.replace(stage(path, raw), path)
         raise
     finally:
-        for _, temp_path in temps:
-            temp_path.unlink(missing_ok=True)
+        for _, _, temp in staged:
+            temp.unlink(missing_ok=True)
+    print("APPLY: seven backups verified and seven JSON files recovered")
 
 
 if __name__ == "__main__":
     main()
-
-
